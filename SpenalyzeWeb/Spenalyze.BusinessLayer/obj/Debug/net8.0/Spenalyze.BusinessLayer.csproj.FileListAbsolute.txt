@@ -1,0 +1,15 @@
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\bin\Debug\net8.0\Spenalyze.BusinessLayer.deps.json
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\bin\Debug\net8.0\Spenalyze.BusinessLayer.dll
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\bin\Debug\net8.0\Spenalyze.BusinessLayer.pdb
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\bin\Debug\net8.0\Spenalyze.Models.dll
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\bin\Debug\net8.0\Spenalyze.Models.pdb
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\Spenalyze.BusinessLayer.csproj.AssemblyReference.cache
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\Spenalyze.BusinessLayer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\Spenalyze.BusinessLayer.AssemblyInfoInputs.cache
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\Spenalyze.BusinessLayer.AssemblyInfo.cs
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\Spenalyze.BusinessLayer.csproj.CoreCompileInputs.cache
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\Spenalyz.399E9C9F.Up2Date
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\Spenalyze.BusinessLayer.dll
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\refint\Spenalyze.BusinessLayer.dll
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\Spenalyze.BusinessLayer.pdb
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\ref\Spenalyze.BusinessLayer.dll

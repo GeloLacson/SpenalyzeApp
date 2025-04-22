@@ -1,0 +1,76 @@
+.section_wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center !important;
+    height: 100%;
+}
+
+.form-wrapper {
+    position: relative;
+    padding-block: 1rem;
+    padding-inline: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+    width: 100%;
+    max-width: 400px;
+    background-color: white;
+    border: 0;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        transform: translate(0);
+        z-index: -1;
+        opacity: .5;
+        background: linear-gradient(135deg, var(--glow-stop-1) 0, var(--glow-stop-2) 25%, var(--glow-stop-3) 50%, var(--glow-stop-4) 75%, var(--glow-stop-5) 100%);
+        border-radius: 8px;
+        animation: glow-enter-blur 1s ease .5s;
+        animation-fill-mode: both;
+    }
+
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        transform: translate(0);
+        z-index: -1;
+        opacity: .5;
+        background: linear-gradient(135deg, transparent 0, transparent 34%, transparent 49%, #fff 57%, #fff 64%, var(--glow-stop-1) 66%, var(--glow-stop-2) 75%, var(--glow-stop-3) 83%, var(--glow-stop-4) 92%, var(--glow-stop-5) 100%);
+        background-size: 300% 300%;
+        background-position: 0 0;
+        background-repeat: no-repeat;
+        transition: background-position .8s ease;
+        border-radius: 9px;
+        animation: glow-enter-stroke .5s ease .5s;
+        animation-fill-mode: both;
+    }
+
+    .mat-toolbar {
+        padding-inline: 0;
+    }
+}
+
+.mat-toolbar {
+    background-color: transparent;
+}
+
+.login_button.mdc-button {
+    border-radius: 4px;
+    color: white;
+    min-height: 55px;
+    transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
+    will-change: transform;
+
+    &:hover {
+        box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px;
+        transform: translateY(-2px);
+    }
+}
+
+.mat-mdc-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}

@@ -1,0 +1,19 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs/SpenalyzeApp/v17/.wsuo
+/.vs/VSWorkspaceState.json
+/SpenalyzeWeb/.vs/SpenalyzeWeb/FileContentIndex
+/SpenalyzeWeb/.vs/SpenalyzeWeb/v17/.suo
+/SpenalyzeWeb/.vs/SpenalyzeWeb/v17
+/SpenalyzeWeb/Spenalyze.BusinessLayer/bin/Debug/net8.0
+/SpenalyzeWeb/Spenalyze.Models/bin/Debug/net8.0
+/SpenalyzeWeb/Spenalyze.Models/obj
+/SpenalyzeWeb/SpenalyzeWeb/bin/Debug/net8.0
+/SpenalyzeWeb/SpenalyzeWeb/obj
+/SpenalyzeAngular/Spenalyze/.vscode
+/SpenalyzeWeb/.vs/SpenalyzeWeb/DesignTimeBuild
+/SpenalyzeAngular/Spenalyze/.angular/cache/19.2.8/Spenalyze
+/SpenalyzeAngular/Spenalyze/node_modules
+/SpenalyzeAngular/Spenalyze/node_modules/.bin/acorn

@@ -1,0 +1,41 @@
+<section class="section_wrapper flex flex-col">
+  <div class="form-wrapper">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col">
+      <mat-toolbar color="primary" class="flex flex-col">
+        <span>LOGIN</span>
+      </mat-toolbar>
+
+      <mat-card-content>
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <input type="text" matInput formControlName="strUsername" placeholder="Enter Username" />
+          @if(loginForm.controls['strUsername'].touched && loginForm.controls['strUsername'].invalid) {
+          <mat-error>Username is Required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input type="password" matInput formControlName="strPassword" placeholder="Enter Password" />
+          @if(loginForm.controls['strPassword'].touched && loginForm.controls['strPassword'].invalid) {
+          <mat-error>Password is Required</mat-error>
+          }
+        </mat-form-field>
+        <button mat-flat-button class="login_button" type="submit" [disabled]="isButtonClicked$()">
+          @if(isButtonClicked$()){
+            <mat-spinner diameter="20" [strokeWidth]="3"></mat-spinner>
+          }
+          @else{
+            Login
+          }          
+        </button>
+      </mat-card-content>
+
+      <mat-card-footer>
+        <p style="padding-top: 1rem; text-align: center;">Don't have an account? <a routerLink="/register">Register</a>
+        </p>
+      </mat-card-footer>
+    </form>
+  </div>
+</section>
+<router-outlet />

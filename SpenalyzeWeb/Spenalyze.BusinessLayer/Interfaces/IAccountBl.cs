@@ -1,0 +1,11 @@
+﻿using Spenalyze.Model;
+
+namespace Spenalyze.BusinessLayer
+{
+    public interface IAccountBl
+    {
+        Task<UserDto> LoginAsync(LoginDto loginDto);
+        Task<UserDto> RegisterAsync(RegisterDto registerDto);
+        Task<UserDto> AuthenticateAsync(string token);
+    }
+}

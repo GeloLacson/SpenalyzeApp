@@ -1,0 +1,36 @@
+.dashboard_wrapper {
+
+    .site_logo {
+        display: flex;
+        height: 32px;
+        max-width: 150px;
+        max-height: 32px;
+
+        * {
+            width: max-content;
+        }
+    }
+
+    .dashboard_toolbar {
+        z-index: 2;
+    }
+
+    .dashboard_toolbar_right {
+        margin-inline-start: auto;
+    }
+}
+
+.mat-toolbar-row,
+.mat-toolbar-single-row {
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -2px;
+}
+
+.mat-sidenav-container {
+    height: calc(100dvh - 64px);
+    padding: 1.5rem;
+}
+
+.navigation__link__icon {
+    height: 32px;
+    width: auto;
+}
