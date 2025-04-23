@@ -15,6 +15,11 @@
         z-index: 2;
     }
 
+    .dashboard_toolbar_left {
+        display: flex;
+        align-items: center; 
+    }
+
     .dashboard_toolbar_right {
         margin-inline-start: auto;
     }

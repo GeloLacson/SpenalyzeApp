@@ -11,7 +11,8 @@ export const routes: Routes = [
         component: MainLayoutComponent,
         canActivate: [authChecker],
         children: [
-           { path: '', component: PlannerComponent }
+           { path: 'planner', component: PlannerComponent },
+           { path: '', redirectTo: 'planner', pathMatch: 'full' },
         ]
       },
 ];
