@@ -39,3 +39,23 @@
     height: 32px;
     width: auto;
 }
+
+.user-section {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+  }
+  
+  .user-profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover; /* Make sure the profile picture is well-cropped */
+    margin-right: 10px;
+  }
+  
+  .user-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333; /* You can adjust color to match your design */
+  }

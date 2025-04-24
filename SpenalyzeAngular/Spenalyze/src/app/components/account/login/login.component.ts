@@ -32,18 +32,21 @@ export class LoginComponent implements OnInit, OnDestroy {
   loginForm = this.fb.nonNullable.group({
     strUsername: ['', Validators.required],
     strPassword: ['', Validators.required],
+    ysnRememberMe: [false]
   });
 
-  isButtonClicked$ = signal(false);
+  isLoggingIn$ = signal(false);
 
   public ngOnInit(): void {
     this.apiLoginUrl = this.apiEndPointService.getFullApiUrl('/account/login');
+    this.checkRememberMe();
   }
 
   public onSubmit() {
-    this.isButtonClicked$.set(true);
+    this.isLoggingIn$.set(true);
     this.loginForm.markAllAsTouched();
     if (this.loginForm.valid) {
+      const formData = this.loginForm.value;
       this.dataSubscription = this.authenticateUser()
         .pipe(
           map((res: { user: authDto }) => this.loadUserAuthentication(res)),
@@ -51,9 +54,19 @@ export class LoginComponent implements OnInit, OnDestroy {
           catchError((error: Error) => of(this.loadUserAuthenticationError(error)))          
         )
         .subscribe();
+        if (formData.ysnRememberMe){
+          localStorage.setItem('strUsername', formData.strUsername?? "");
+          localStorage.setItem('strPassword', formData.strPassword?? "");
+          localStorage.setItem('ysnRememberMe', 'true');
+        }
+        else{
+          localStorage.removeItem('strUsername');
+          localStorage.removeItem('strPassword');
+          localStorage.removeItem('ysnRememberMe');
+        }
     }
     else {
-      this.isButtonClicked$.set(false);
+      this.isLoggingIn$.set(false);
     }
   }
 
@@ -68,13 +81,13 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
 
   public loadUserAuthenticationComplete(): void {
-    this.isButtonClicked$.set(false);
+    this.isLoggingIn$.set(false);
     this.cancelDataSubscription();
     this.router.navigate(['/']);
   }
 
   public loadUserAuthenticationError(error: Error): null {    
-    this.isButtonClicked$.set(false);
+    this.isLoggingIn$.set(false);
     if (error instanceof HttpErrorResponse) {
       if (error.status === 401){
         alert(`${error.error?.message}: ${error.error?.details}`); //to replace this with a global component for errors
@@ -103,6 +116,21 @@ export class LoginComponent implements OnInit, OnDestroy {
     }
     this.dataSubscription.unsubscribe();
     this.dataSubscription = undefined;
+  }
+
+  private checkRememberMe(){
+    const rememberedUsername = localStorage.getItem('strUsername');
+    const rememberedPassword = localStorage.getItem('strPassword');
+    const rememberMe = localStorage.getItem('ysnRememberMe') === 'true';
+
+    if (rememberMe && rememberedUsername) {
+      // Pre-fill the form with saved username and password
+      this.loginForm.patchValue({
+        strUsername: rememberedUsername,
+        strPassword: rememberedPassword?? "",
+        ysnRememberMe: true
+      });
+    }
   }
 
   public ngOnDestroy(): void {

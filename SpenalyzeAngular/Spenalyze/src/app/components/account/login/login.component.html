@@ -1,11 +1,15 @@
 <section class="section_wrapper flex flex-col">
+  
   <div class="form-wrapper">
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col">
-      <mat-toolbar color="primary" class="flex flex-col">
-        <span>LOGIN</span>
+      
+      <mat-toolbar color="primary" class="flex flex-col toolbar-center" >
+        <img src="assets/main-logo-transparent.png" alt="Spenalyzer Logo" class="navigation__link__icon" />
+        
       </mat-toolbar>
 
       <mat-card-content>
+        <span>LOGIN</span>
         <mat-form-field appearance="outline">
           <mat-label>Username</mat-label>
           <input type="text" matInput formControlName="strUsername" placeholder="Enter Username" />
@@ -21,8 +25,12 @@
           <mat-error>Password is Required</mat-error>
           }
         </mat-form-field>
-        <button mat-flat-button class="login_button" type="submit" [disabled]="isButtonClicked$()">
-          @if(isButtonClicked$()){
+        
+        <mat-checkbox formControlName="ysnRememberMe">
+          Remember Me
+        </mat-checkbox>
+        <button mat-flat-button class="login_button" type="submit" [disabled]="isLoggingIn$()">
+          @if(isLoggingIn$()){
             <mat-spinner diameter="20" [strokeWidth]="3"></mat-spinner>
           }
           @else{

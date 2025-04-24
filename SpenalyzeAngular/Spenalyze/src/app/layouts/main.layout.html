@@ -19,6 +19,12 @@
             </button>
         </div>
         <mat-menu #userMenu="matMenu">
+            <div class="user-section">
+                <img src="assets/dummy_user.png" alt="User Profile" class="user-profile-pic" />
+                <span class="user-name">Hi, {{authService._user()?.strFirstname}}!</span>
+              </div>
+            
+              <mat-divider></mat-divider>
             <button mat-menu-item>
                 <mat-icon>settings</mat-icon>
                 <span>Settings</span>
