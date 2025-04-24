@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Spenalyze.Model.Configuration;
+using Spenalyze.Model;
 
 namespace Spenalyze.Model
 {
@@ -11,11 +11,13 @@ namespace Spenalyze.Model
         {
             modelBuilder.ApplyConfiguration(new UserCredentialsConfig());
             modelBuilder.ApplyConfiguration(new UserConfig());
+            modelBuilder.ApplyConfiguration(new IncomeConfig());
 
             base.OnModelCreating(modelBuilder);
         }
         public DbSet<tblUser> tblUsers { get; set; }
         public DbSet<tblUserCredentials> tblUserCredentials { get; set; }
+        public DbSet<tblIncome> tblIncomes { get; set; }
 
     }
 }

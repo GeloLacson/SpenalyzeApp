@@ -4,10 +4,11 @@ import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { catchError, finalize, map, Observable, of, Subscription } from 'rxjs';
-import { authDto, loginDto } from '../../../models/authentication/auth.interface';
+import { user } from '../../../models/authentication/user.interface';
 import { MaterialModule } from '../../../material.module';
 import { ApiEndpointService } from '../../../services/common/api-endpoint.service';
 import { AuthenticateService } from '../../../services/authentication/authenticate.service';
+import { HttpParamValueInterface } from '../../../models/common/api.interface';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -47,9 +48,9 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.loginForm.markAllAsTouched();
     if (this.loginForm.valid) {
       const formData = this.loginForm.value;
-      this.dataSubscription = this.authenticateUser()
+      this.dataSubscription = this.authenticateUser(<HttpParamValueInterface>this.loginForm.getRawValue())
         .pipe(
-          map((res: { user: authDto }) => this.loadUserAuthentication(res)),
+          map((res: { user: user }) => this.loadUserAuthentication(res)),
           finalize(() => this.loadUserAuthenticationComplete()),
           catchError((error: Error) => of(this.loadUserAuthenticationError(error)))          
         )
@@ -70,7 +71,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     }
   }
 
-  public loadUserAuthentication(response: { user: authDto }): void {
+  private loadUserAuthentication(response: { user: user }): void {
       if (response?.user) {
         this.authService.Login(response?.user);                
       }
@@ -80,13 +81,13 @@ export class LoginComponent implements OnInit, OnDestroy {
       }      
   }
 
-  public loadUserAuthenticationComplete(): void {
+  private loadUserAuthenticationComplete(): void {
     this.isLoggingIn$.set(false);
     this.cancelDataSubscription();
     this.router.navigate(['/']);
   }
 
-  public loadUserAuthenticationError(error: Error): null {    
+  private loadUserAuthenticationError(error: Error): null {    
     this.isLoggingIn$.set(false);
     if (error instanceof HttpErrorResponse) {
       if (error.status === 401){
@@ -101,12 +102,11 @@ export class LoginComponent implements OnInit, OnDestroy {
     return null;
   }
 
-  private authenticateUser(): Observable<{ user: authDto }> {
-    let body: loginDto = <loginDto>this.loginForm.getRawValue();
-    return this.apiEndPointService.executeQuery<{ user: authDto }>(
+  private authenticateUser(data: HttpParamValueInterface): Observable<any> {
+    return this.apiEndPointService.executeQuery<{ user: user }>(
       'post',
       this.apiLoginUrl,
-      body
+      data
     );
   }
 

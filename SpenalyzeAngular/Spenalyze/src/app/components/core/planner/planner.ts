@@ -20,38 +20,27 @@ export class PlannerComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.apiUrl = this.apiEndPointService.getFullApiUrl('/Home/');
-    this.dataSubscription = this.getWelcomeHeader().pipe(
-              map((res: {message: string}) => this.WelcomeHeader = res.message),
-              catchError((error: Error) => {
+    // this.dataSubscription = this.getWelcomeHeader().pipe(
+    //           map((res: {message: string}) => this.WelcomeHeader = res.message),
+    //           catchError((error: Error) => {
                 
-                if (error instanceof HttpErrorResponse) {
-                  if (error.status === 401){
-                    this.authService.Logout();
-                  }
-                  else {
-                    alert(error.message);
-                  }
-                }
-                else {
-                  alert(error.message);
-                }
-                return of(error);
-              }),
-              finalize(() => this.cancelDataSubscription())
-            )
-            .subscribe();
+    //             if (error instanceof HttpErrorResponse) {
+    //               if (error.status === 401){
+    //                 this.authService.Logout();
+    //               }
+    //               else {
+    //                 alert(error.message);
+    //               }
+    //             }
+    //             else {
+    //               alert(error.message);
+    //             }
+    //             return of(error);
+    //           }),
+    //           finalize(() => this.cancelDataSubscription())
+    //         )
+    //         .subscribe();
 
-  }
-
-  private getWelcomeHeader() : Observable<{message: string}> {
-    const token = localStorage.getItem('auth_token');
-    return this.apiEndPointService.executeQuery<{message: string}>(
-          'get',
-          this.apiUrl,
-          null,
-          null,
-          token
-        );
   }
 
   private cancelDataSubscription(): void {

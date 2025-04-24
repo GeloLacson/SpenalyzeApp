@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Spenalyze.Model.Configuration
+namespace Spenalyze.Model
 {
     public class UserCredentialsConfig : IEntityTypeConfiguration<tblUserCredentials>
     {

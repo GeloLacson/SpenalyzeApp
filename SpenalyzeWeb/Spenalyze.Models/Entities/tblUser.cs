@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
 
 namespace Spenalyze.Model
 {
@@ -12,6 +13,7 @@ namespace Spenalyze.Model
         public DateTime dtmCreatedDate { get; set; }
 
         public virtual tblUserCredentials tblUserCredentials { get; set; }
+        public virtual List<tblIncome> tblIncomes { get; set; }
 
     }
 }

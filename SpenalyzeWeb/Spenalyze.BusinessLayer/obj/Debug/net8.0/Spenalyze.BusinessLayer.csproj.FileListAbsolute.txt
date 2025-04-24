@@ -13,3 +13,4 @@ C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer
 C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\refint\Spenalyze.BusinessLayer.dll
 C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\Spenalyze.BusinessLayer.pdb
 C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\ref\Spenalyze.BusinessLayer.dll
+C:\Users\Gelo\Documents\Github\SpenalyzeApp\SpenalyzeWeb\Spenalyze.BusinessLayer\obj\Debug\net8.0\Spenalyze.BusinessLayer.sourcelink.json

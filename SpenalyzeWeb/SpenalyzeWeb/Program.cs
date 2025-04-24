@@ -6,7 +6,9 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Newtonsoft.Json;
 using Spenalyze.BusinessLayer;
+using Spenalyze.BusinessLayer.Implementation;
 using Spenalyze.Model;
+using Spenalyze.Models.Implementation;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -69,7 +71,11 @@ builder.Services.AddCors(options =>
 
 #region Dependency Injection
 builder.Services.AddScoped<IAccountRepository, AccountRepository>();
+builder.Services.AddScoped<IIncomeRepository, IncomeRepository>();
+
 builder.Services.AddScoped<IAccountBl, AccountBl>();
+builder.Services.AddScoped<IIncomeBl, IncomeBl>();
+
 builder.Services.AddScoped<JwtService>(provider =>
     new JwtService(builder.Configuration["Jwt:SecretKey"] ?? string.Empty, builder.Configuration["Jwt:Issuer"] ?? string.Empty, builder.Configuration["Jwt:Audience"] ?? string.Empty));
 builder.Services.AddHttpContextAccessor();

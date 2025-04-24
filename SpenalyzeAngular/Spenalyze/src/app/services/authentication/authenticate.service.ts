@@ -1,5 +1,5 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
-import { authDto } from '../../models/authentication/auth.interface';
+import { user } from '../../models/authentication/user.interface';
 import { ApiEndpointService } from '../../services/common/api-endpoint.service';
 import { catchError, map, of } from 'rxjs';
 
@@ -7,11 +7,11 @@ import { catchError, map, of } from 'rxjs';
   providedIn: 'root',
 })
 export class AuthenticateService {
-  public _user = signal<authDto | null>(null);
+  public _user = signal<user | null>(null);
 
   apiEndPointService = inject(ApiEndpointService);
 
-  public Login(user: authDto) {
+  public Login(user: user) {
     localStorage.setItem('auth_token', user.strToken ?? '');
     this._user.set(user);
   }
@@ -33,7 +33,7 @@ export class AuthenticateService {
     );
 
     return this.apiEndPointService
-      .executeQuery<{ user: authDto }>('get', apiValidateUrl, null)
+      .executeQuery<{ user: user }>('get', apiValidateUrl, null)
       .pipe(
         map((res) => { 
           this._user.set(res.user);        
