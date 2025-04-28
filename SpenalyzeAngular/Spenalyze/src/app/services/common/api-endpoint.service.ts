@@ -8,7 +8,10 @@ import {
 import { Injectable, inject } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { HttpParamValueInterface } from '../../models/common/api.interface';
+import {
+  ApiResponse,
+  HttpParamValueInterface,
+} from '../../models/common/api.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -29,7 +32,7 @@ export class ApiEndpointService {
     requestBody: any,
     filter?: any,
     authToken?: any
-  ): Observable<T> {
+  ): Observable<ApiResponse<T>> {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       Authorization: authToken ? `Bearer ${authToken}` : '',
@@ -41,15 +44,34 @@ export class ApiEndpointService {
 
     const requestOptions = { headers: headers, params: params };
 
-    switch (method) {
+    switch (method.toLowerCase()) {
       case 'post':
-        return this.http.post<T>(url, requestBody, requestOptions).pipe(
+        return this.http
+          .post<ApiResponse<T>>(url, requestBody, requestOptions)
+          .pipe(
+            catchError((err: HttpErrorResponse) => {
+              return throwError(() => err);
+            })
+          );
+      case 'put':
+        return this.http
+          .put<ApiResponse<T>>(url, requestBody, requestOptions)
+          .pipe(
+            catchError((err: HttpErrorResponse) => {
+              return throwError(() => err);
+            })
+          );
+
+      case 'delete':
+        return this.http.delete<ApiResponse<T>>(url, requestOptions).pipe(
           catchError((err: HttpErrorResponse) => {
             return throwError(() => err);
           })
         );
+
+      case 'get':
       default:
-        return this.http.get<T>(url, requestOptions).pipe(
+        return this.http.get<ApiResponse<T>>(url, requestOptions).pipe(
           catchError((err: HttpErrorResponse) => {
             return throwError(() => err);
           })

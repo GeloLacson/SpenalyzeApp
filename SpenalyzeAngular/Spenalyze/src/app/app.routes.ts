@@ -3,6 +3,7 @@ import { LoginComponent } from  './components/account/login/login.component'
 import { MainLayoutComponent } from './layouts/main.layout'
 import { authChecker } from './services/authentication/auth.checker';
 import { PlannerComponent } from './components/core/planner/planner';
+import { IncomeComponent } from './components/core/income/income';
 
 export const routes: Routes = [
     {path: 'login', component: LoginComponent},
@@ -12,7 +13,8 @@ export const routes: Routes = [
         canActivate: [authChecker],
         children: [
            { path: 'planner', component: PlannerComponent },
-           { path: '', redirectTo: 'planner', pathMatch: 'full' },
+           { path: 'income', component: IncomeComponent },
+           { path: '', redirectTo: 'income', pathMatch: 'full' },
         ]
       },
 ];

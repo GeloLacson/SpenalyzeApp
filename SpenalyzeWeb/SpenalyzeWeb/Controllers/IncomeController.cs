@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Spenalyze.BusinessLayer;
 using Spenalyze.Model;
 using System.Security.Claims;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SpenalyzeWeb.Controllers
 {
@@ -18,13 +19,52 @@ namespace SpenalyzeWeb.Controllers
         {
             _incomeBl = incomeBl;
         }
-        [HttpGet]
-        public IActionResult GetUserIncome()
+        [HttpGet("getuserincome")]
+        public async Task<IActionResult> GetUserIncome()
         {
-            string guidString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            return Ok(new { message = $"Welcome {User.Identity.Name}! Successfully Logged in and Authorized" });
+            try
+            {
+                string guidString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                if (Guid.TryParse(guidString, out Guid guid))
+                {
+                    var userIncomes = await _incomeBl.GetUserIncomes(guid);
+                    return Ok(new APIResponseModel<object>
+                    {
+                        StatusCode = 200,
+                        Success = true,
+                        Message = "",
+                        Data = userIncomes,
+                        Errors = null,
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
+                }
+                else
+                {
+                    return Unauthorized(new APIResponseModel<object>
+                    {
+                        StatusCode = 401,
+                        Success = false,
+                        Message = "Invalid or missing NameIdentifier claim.",
+                        Data = null,
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new APIResponseModel<object>
+                {
+                    StatusCode = 500,
+                    Success = false,
+                    Message = "Error in creating income",
+                    Data = null,
+                    Errors = new List<string> { ex.Message, ex.StackTrace, ex.InnerException?.Message },
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                });
+            }
+
         }
-        [HttpPost]
+        [HttpPost("addincome")]
         public async Task<IActionResult> AddIncome(IncomeDto incomeDto)
         {
             try
@@ -32,19 +72,73 @@ namespace SpenalyzeWeb.Controllers
                 string guidString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 if (Guid.TryParse(guidString, out Guid guid))
                 {
-                    await _incomeBl.AddIncomeAsync(incomeDto, guid);
+                    var incomeCreated = await _incomeBl.AddIncomeAsync(incomeDto, guid);
+                    return StatusCode(201, new APIResponseModel<IncomeDto>
+                    {
+                        StatusCode = 201,
+                        Success = true,
+                        Message = "Insert Successful",
+                        Data = incomeCreated,
+                        Errors = null,
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
                 }
                 else
                 {
-                    return Unauthorized("Invalid or missing NameIdentifier claim.");
+                    return Unauthorized(new APIResponseModel<object>
+                    {
+                        StatusCode = 401,
+                        Success = false,
+                        Message = "Invalid or missing NameIdentifier claim.",
+                        Data = null,
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
                 }
             }
             catch (Exception ex)
             {
-                return StatusCode(500, ex.Message + ex.InnerException);
+                return StatusCode(500, new APIResponseModel<object>
+                {
+                    StatusCode = 500,
+                    Success = false,
+                    Message = "Error",
+                    Data = null,
+                    Errors = new List<string> { ex.Message, ex.StackTrace, ex.InnerException?.Message },
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                });
             }
-            
-            return StatusCode(201);
+
+        }
+
+        [HttpPut("editincome")]
+        public async Task<IActionResult> EditIncome(IncomeDto incomeDto)
+        {
+            try
+            {
+                var incomeUpdated = await _incomeBl.EditIncomeAsync(incomeDto);
+                return Ok(new APIResponseModel<IncomeDto>
+                {
+                    StatusCode = 200,
+                    Success = true,
+                    Message = "Update Successful",
+                    Data = incomeUpdated,
+                    Errors = null,
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new APIResponseModel<object>
+                {
+                    StatusCode = 500,
+                    Success = false,
+                    Message = "Error",
+                    Data = null,
+                    Errors = new List<string> { ex.Message, ex.StackTrace, ex.InnerException?.Message },
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                });
+            }
+
         }
     }
 }

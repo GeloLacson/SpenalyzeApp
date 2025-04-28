@@ -4,6 +4,8 @@ namespace Spenalyze.BusinessLayer
 {
     public interface IIncomeBl
     {
-        Task AddIncomeAsync(IncomeDto incomeDto, Guid guiUserId);
+        Task<IncomeDto> AddIncomeAsync(IncomeDto incomeDto, Guid guiUserId);
+        Task<List<IncomeDto>> GetUserIncomes(Guid userId);
+        Task<IncomeDto> EditIncomeAsync(IncomeDto incomeDto);
     }
 }

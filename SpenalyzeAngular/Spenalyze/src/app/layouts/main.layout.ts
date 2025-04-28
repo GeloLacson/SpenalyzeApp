@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { MaterialModule } from '../material.module';
+import { MaterialModule } from '../libraries/material.module';
 import { RouterModule } from '@angular/router';
 import { AuthenticateService } from '../services/authentication/authenticate.service';
 import { Router } from '@angular/router';

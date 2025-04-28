@@ -2,6 +2,7 @@ import { Injectable, inject, signal, computed } from '@angular/core';
 import { user } from '../../models/authentication/user.interface';
 import { ApiEndpointService } from '../../services/common/api-endpoint.service';
 import { catchError, map, of } from 'rxjs';
+import { ApiResponse } from '../../models/common/api.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -33,11 +34,11 @@ export class AuthenticateService {
     );
 
     return this.apiEndPointService
-      .executeQuery<{ user: user }>('get', apiValidateUrl, null)
+      .executeQuery<ApiResponse<any>>('get', apiValidateUrl, null)
       .pipe(
         map((res) => { 
-          this._user.set(res.user);        
-          return res.user;
+          this._user.set(<user>res.Data);        
+          return <user>res.Data;
         }),
         catchError((error) => {
           this._user.set(null);

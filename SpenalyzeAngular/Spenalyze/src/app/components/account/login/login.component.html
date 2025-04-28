@@ -29,8 +29,8 @@
         <mat-checkbox formControlName="ysnRememberMe">
           Remember Me
         </mat-checkbox>
-        <button mat-flat-button class="login_button" type="submit" [disabled]="isLoggingIn$()">
-          @if(isLoggingIn$()){
+        <button mat-flat-button class="login_button" type="submit" [disabled]="isProcessing$()">
+          @if(isProcessing$()){
             <mat-spinner diameter="20" [strokeWidth]="3"></mat-spinner>
           }
           @else{

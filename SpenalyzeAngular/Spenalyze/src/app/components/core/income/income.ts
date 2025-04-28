@@ -11,25 +11,33 @@ import {
 import { ApiEndpointService } from '../../../services/common/api-endpoint.service';
 import { AuthenticateService } from '../../../services/authentication/authenticate.service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { HttpParamValueInterface } from '../../../models/common/api.interface';
+import { ApiResponse, HttpParamValueInterface } from '../../../models/common/api.interface';
+import { income } from '../../../models/core/income.interface';
+import { MaterialModule } from '../../../libraries/material.module';
+import { CurrencyPipe } from '@angular/common';
+import {
+  MatDialog,
+} from '@angular/material/dialog';
+import { IncomeDialogComponent } from './income-modal';
 
 @Component({
   selector: 'income',
-  imports: [],
+  imports: [MaterialModule],
   templateUrl: './income.html',
+  providers: [CurrencyPipe]
 })
 export class IncomeComponent implements OnInit, OnDestroy {
-  apiEndpointService = inject(ApiEndpointService);
-  dataSubscription: Subscription | undefined;
-  apiIncomeAddUrl: string = '';
-  apiIncomeEditUrl: string = '';
-  apiIncomeGetUrl: string = '';
 
-  ngOnInit(): void {
-    this.apiIncomeAddUrl = this.apiEndpointService.getFullApiUrl('/income/AddIncome');
-    this.apiIncomeGetUrl = this.apiEndpointService.getFullApiUrl('/income/GetUserIncome')
-    this.apiIncomeEditUrl = this.apiEndpointService.getFullApiUrl('/income/EditIncome');
-  }
+  private apiEndpointService = inject(ApiEndpointService);
+  private dialog = inject(MatDialog);
+  private currencyPipe = inject(CurrencyPipe);
+
+  private dataSubscription: Subscription | undefined;
+  private apiIncomeGetUrl: string = '';
+  private readonly authToken = localStorage.getItem('auth_token');
+
+  
+  
   private cancelDataSubscription(): void {
     if (!this.dataSubscription) {
       return;
@@ -38,14 +46,67 @@ export class IncomeComponent implements OnInit, OnDestroy {
     this.dataSubscription = undefined;
   }
 
-//   private getUserIncome(data: HttpParamValueInterface) :  Observable<any> {
-//       return this.apiEndpointService.executeQuery<{ user: authDto }>(
-//         'get',
-//         this.apiIncomeGetUrl,
-//         data
-//       );
-//   }
+  private getUserIncome(data: HttpParamValueInterface | null): Observable<any> {
+    localStorage.getItem('auth_token')
+    return this.apiEndpointService.executeQuery<{ income: income }>(
+      'get',
+      this.apiIncomeGetUrl,
+      data,
+      null,
+      this.authToken
+    );
+  }
 
+  private loadIncomeTable(data: income[]) : void {
+    this.incomeData = data.map(item => {
+      item.dblAmount = this.currencyPipe.transform(item.dblAmount, 'PHP', 'symbol', '1.0-2') || '';
+      return item;
+    });
+  }
+
+  private loadIncomeTableError(error: Error) : null {
+    if (error instanceof HttpErrorResponse) {
+      if (error.status === 401){
+        alert(`${error.error.Message}`); //to replace this with a global component for errors
+      }
+      else {
+        alert(error.message);
+      }
+    }
+      return null;
+  }
+
+
+  private loadIncomeTableComplete(): void {
+    this.cancelDataSubscription();
+  }
+  
+
+  public displayedColumns: string[] = ['strMonth', 'strYear', 'strCutoff', 'dblAmount', 'actions'];
+  public incomeData: income[] = [];
+
+  public openDialog(data?: any): void {
+    const dialogRef = this.dialog.open(IncomeDialogComponent, {
+      width: '400px',
+      disableClose: true, 
+      data: data
+    });
+  }
+
+  ngOnInit(): void {
+   
+    this.apiIncomeGetUrl = this.apiEndpointService.getFullApiUrl(
+      '/income/getuserincome'
+    );
+
+    this.dataSubscription = this.getUserIncome(null).pipe(
+      map((res: ApiResponse<any>) => this.loadIncomeTable(res.Data)),
+      finalize(() => this.loadIncomeTableComplete()),
+      catchError((error: Error) => of(this.loadIncomeTableError(error)))
+    
+    ).subscribe();
+  }
+  
   ngOnDestroy(): void {
     this.cancelDataSubscription();
   }

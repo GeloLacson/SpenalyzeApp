@@ -1,0 +1,34 @@
+<h2 mat-dialog-title>{{ data ? 'Edit' : 'Add' }} Income</h2>
+<mat-dialog-content>
+  <form [formGroup]="incomeForm">
+    <input type="hidden" formControlName="intIncomeId">
+    <mat-form-field>
+      <mat-label>Income Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="dtmDateSelected">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <app-error-message [control]="incomeForm.get('dtmDateSelected')"></app-error-message>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Amount</mat-label>
+      <input matInput formControlName="dblAmount" type="text" (input)="onAmountInput($event)"
+        (blur)="onAmountInputBlur($event)" (focus)="onAmountInputFocus()" />
+      <app-error-message [control]="incomeForm.get('dblAmount')"></app-error-message>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+
+  <button mat-button (click)="onClose()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isProcessing$()">
+    @if(isProcessing$()){
+    <mat-spinner diameter="20" [strokeWidth]="3"></mat-spinner>
+    }
+    @else{
+    Save
+    }
+  </button>
+</mat-dialog-actions>

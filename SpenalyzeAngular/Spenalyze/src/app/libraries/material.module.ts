@@ -41,9 +41,13 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
+import { MatNativeDateModule } from '@angular/material/core';
+
 
 @NgModule({
   declarations: [],
+  imports: [
+  ],
   exports: [
     MatAutocompleteModule,
     MatCheckboxModule,
@@ -80,6 +84,7 @@ import { MatTableModule } from '@angular/material/table';
     MatPaginatorModule,
     MatSortModule,
     MatTableModule,
+    MatNativeDateModule
   ],
 })
 export class MaterialModule {}

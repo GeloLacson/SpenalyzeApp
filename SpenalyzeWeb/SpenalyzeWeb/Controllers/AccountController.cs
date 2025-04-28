@@ -22,11 +22,24 @@ namespace SpenalyzeWeb.Controllers
             try
             {
                 var user = await _accountBl.LoginAsync(loginDto);
-                return Ok(new { user });
+                return Ok(new APIResponseModel<object> {
+                    StatusCode = 200,
+                    Success = true,
+                    Message = "Successfully Login",
+                    Data = user,
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                });
             }
             catch (Exception ex)
             {
-                return Unauthorized(new { message = "Login failed", details = ex.Message });
+                return Unauthorized(new APIResponseModel<object>
+                {
+                    StatusCode = 401,
+                    Success = false,
+                    Message = $"Login failed. { ex.Message }",
+                    Data = null,
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                });
             }
         }
 
@@ -54,11 +67,25 @@ namespace SpenalyzeWeb.Controllers
             try
             {
                 var user = await _accountBl.AuthenticateAsync(token);
-                return Ok(new { user });
+                return Ok(new APIResponseModel<object>
+                {
+                    StatusCode = 200,
+                    Success = true,
+                    Message = "Successfully Login",
+                    Data = user,
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                }); 
             }
             catch (Exception ex)
             {
-                return Unauthorized(new { message = ex.Message });
+                return Unauthorized(new APIResponseModel<object>
+                {
+                    StatusCode = 401,
+                    Success = false,
+                    Message = $"Authenticate failed. {ex.Message}",
+                    Data = null,
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                });
             }
         }
     }

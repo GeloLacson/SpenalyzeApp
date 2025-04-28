@@ -15,6 +15,7 @@ namespace Spenalyze.Model
         public string strYear { get; set; }
         public string strCutoff { get; set; }
         public decimal dblAmount { get; set; }
+        public DateTime dtmIncomeDate{ get; set; }
         public DateTime dtmAddedDate { get; set; }
 
         public virtual tblUser tblUser { get; set; }
