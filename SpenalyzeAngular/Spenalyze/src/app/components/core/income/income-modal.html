@@ -7,14 +7,14 @@
       <input matInput [matDatepicker]="picker" formControlName="dtmDateSelected">
       <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
-      <app-error-message [control]="incomeForm.get('dtmDateSelected')"></app-error-message>
+      <mat-error><app-error-message [control]="incomeForm.get('dtmDateSelected')"></app-error-message></mat-error>
     </mat-form-field>
 
     <mat-form-field>
       <mat-label>Amount</mat-label>
       <input matInput formControlName="dblAmount" type="text" (input)="onAmountInput($event)"
         (blur)="onAmountInputBlur($event)" (focus)="onAmountInputFocus()" />
-      <app-error-message [control]="incomeForm.get('dblAmount')"></app-error-message>
+        <mat-error><app-error-message [control]="incomeForm.get('dblAmount')"></app-error-message></mat-error>
     </mat-form-field>
 
   </form>

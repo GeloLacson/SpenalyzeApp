@@ -8,6 +8,7 @@ import { user } from '../../../models/authentication/user.interface';
 import { MaterialModule } from '../../../libraries/material.module';
 import { ApiEndpointService } from '../../../services/common/api-endpoint.service';
 import { AuthenticateService } from '../../../services/authentication/authenticate.service';
+import { ErrorMessageComponent } from '../../../libraries/error.component';
 import {
   ApiResponse,
   HttpParamValueInterface,
@@ -21,6 +22,7 @@ import {
     MaterialModule,
     CommonModule,
     RouterLink,
+    ErrorMessageComponent
   ],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],

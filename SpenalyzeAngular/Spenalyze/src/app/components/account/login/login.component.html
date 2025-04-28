@@ -13,17 +13,13 @@
         <mat-form-field appearance="outline">
           <mat-label>Username</mat-label>
           <input type="text" matInput formControlName="strUsername" placeholder="Enter Username" />
-          @if(loginForm.controls['strUsername'].touched && loginForm.controls['strUsername'].invalid) {
-          <mat-error>Username is Required</mat-error>
-          }
+          <mat-error><app-error-message [control]="loginForm.get('strUsername')"></app-error-message></mat-error>
         </mat-form-field>
 
         <mat-form-field appearance="outline">
           <mat-label>Password</mat-label>
           <input type="password" matInput formControlName="strPassword" placeholder="Enter Password" />
-          @if(loginForm.controls['strPassword'].touched && loginForm.controls['strPassword'].invalid) {
-          <mat-error>Password is Required</mat-error>
-          }
+          <mat-error><app-error-message [control]="loginForm.get('strPassword')"></app-error-message></mat-error>
         </mat-form-field>
         
         <mat-checkbox formControlName="ysnRememberMe">
