@@ -43,7 +43,7 @@ export class IncomeComponent implements OnInit, OnDestroy {
       return;
     }
     this.dataSubscription.unsubscribe();
-    this.dataSubscription = undefined;
+    // this.dataSubscription = undefined;
   }
 
   private getUserIncome(data: HttpParamValueInterface | null): Observable<any> {
@@ -80,6 +80,15 @@ export class IncomeComponent implements OnInit, OnDestroy {
   private loadIncomeTableComplete(): void {
     this.cancelDataSubscription();
   }
+
+  private loadData () : void {
+    this.dataSubscription = this.getUserIncome(null).pipe(
+      map((res: ApiResponse<any>) => this.loadIncomeTable(res.Data)),
+      finalize(() => this.loadIncomeTableComplete()),
+      catchError((error: Error) => of(this.loadIncomeTableError(error)))
+    
+    ).subscribe();
+  }
   
 
   public displayedColumns: string[] = ['strMonth', 'strYear', 'strCutoff', 'dblAmount', 'actions'];
@@ -91,6 +100,9 @@ export class IncomeComponent implements OnInit, OnDestroy {
       disableClose: true, 
       data: data
     });
+
+    dialogRef.afterClosed().subscribe(()=>this.loadData());
+
   }
 
   ngOnInit(): void {
@@ -99,12 +111,9 @@ export class IncomeComponent implements OnInit, OnDestroy {
       '/income/getuserincome'
     );
 
-    this.dataSubscription = this.getUserIncome(null).pipe(
-      map((res: ApiResponse<any>) => this.loadIncomeTable(res.Data)),
-      finalize(() => this.loadIncomeTableComplete()),
-      catchError((error: Error) => of(this.loadIncomeTableError(error)))
+    this.loadData();
+
     
-    ).subscribe();
   }
   
   ngOnDestroy(): void {

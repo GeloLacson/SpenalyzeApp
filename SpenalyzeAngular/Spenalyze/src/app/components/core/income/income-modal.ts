@@ -101,7 +101,7 @@ export class IncomeDialogComponent implements OnInit, OnDestroy {
         Validators.pattern('^₱?\\d+(?:,\\d{3})*(\\.\\d{1,4})?$'),
       ],
     ],
-    intIncomeId: this.data ? this.data.intIncomeId : null,
+    intIncomeId: this.data ? this.data.intIncomeId : 0,
   });
 
   public onAmountInput(event: any): void {
