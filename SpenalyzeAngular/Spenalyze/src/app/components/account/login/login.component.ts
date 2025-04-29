@@ -113,7 +113,7 @@ export class LoginComponent implements OnInit, OnDestroy {
         <HttpParamValueInterface>this.loginForm.getRawValue()
       )
         .pipe(
-          map((res: ApiResponse<any>) => this.loadUserAuthentication(res.Data)),
+          map((res: ApiResponse) => this.loadUserAuthentication(res.Data)),
           finalize(() => this.loadUserAuthenticationComplete()),
           catchError((error: Error) =>
             of(this.loadUserAuthenticationError(error))

@@ -1,0 +1,32 @@
+.income-detail-wrapper {
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: 0fr;
+    grid-template-columns: 100%;
+    transition: grid-template-rows 225ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .income-detail-wrapper-expanded {
+    grid-template-rows: 1fr;
+  }
+  
+  .income-detail {
+    display: flex;
+    min-height: 0;
+  }
+  
+  .income-toggle-button {
+    transition: transform 225ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .income-toggle-button-expanded {
+    transform: rotate(180deg);
+  }
+
+  tr.income-detail-row {
+    display: none;
+  }
+  tr.income-detail-row-expanded {
+    display: table-row;
+  }
+

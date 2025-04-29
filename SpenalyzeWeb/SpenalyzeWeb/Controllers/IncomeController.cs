@@ -28,12 +28,23 @@ namespace SpenalyzeWeb.Controllers
                 if (Guid.TryParse(guidString, out Guid guid))
                 {
                     var userIncomes = await _incomeBl.GetUserIncomes(guid);
+                    var groupedIncome = userIncomes.GroupBy(
+                        income => new { income.strMonth, income.strYear, income.strCutoff },
+                        income => income,
+                        (key, group) => new
+                        {
+                            key.strMonth,
+                            key.strYear,
+                            key.strCutoff,
+                            dblTotalAmount = group.Sum(i => i.dblAmount),
+                            Details = group.ToList()
+                        }).ToList();
                     return Ok(new APIResponseModel<object>
                     {
                         StatusCode = 200,
                         Success = true,
                         Message = "",
-                        Data = userIncomes,
+                        Data = groupedIncome,
                         Errors = null,
                         Timestamp = DateTime.UtcNow.ToString("o")
                     });
