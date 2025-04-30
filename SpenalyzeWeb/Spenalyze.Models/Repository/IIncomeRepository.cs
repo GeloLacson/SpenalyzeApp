@@ -7,5 +7,6 @@ namespace Spenalyze.Model
         Task AddIncomeAsync(tblIncome income);
         Task<List<IncomeDto>> GetIncomeByUser(Guid userId);
         Task EditIncomeAsync(IncomeDto income);
+        Task SaveAsync();
     }
 }

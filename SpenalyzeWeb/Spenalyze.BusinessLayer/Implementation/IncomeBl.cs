@@ -35,6 +35,7 @@ namespace Spenalyze.BusinessLayer.Implementation
                     dtmAddedDate = DateTime.Now
                 };
                 await _incomeRepository.AddIncomeAsync(income);
+                await _incomeRepository.SaveAsync();
                 return incomeDto;
             }
             catch (Exception ex)

@@ -19,8 +19,7 @@ namespace Spenalyze.Models.Implementation
 
         public async Task AddIncomeAsync(tblIncome income)
         {
-             _context.tblIncomes.Add(income);
-            await _context.SaveChangesAsync();
+            await _context.tblIncomes.AddAsync(income);
         }
 
         public async Task EditIncomeAsync(IncomeDto income)
@@ -31,7 +30,7 @@ namespace Spenalyze.Models.Implementation
             incomeSelected.strYear = income.strYear;
             incomeSelected.strCutoff = income.strCutoff;
             incomeSelected.dblAmount = income.dblAmount;
-            await _context.SaveChangesAsync();
+            await SaveAsync();
         }
 
         public async Task<List<IncomeDto>> GetIncomeByUser(Guid userId)
@@ -46,6 +45,11 @@ namespace Spenalyze.Models.Implementation
                    dblAmount = i.dblAmount,
                    dtmIncomeDate = i.dtmIncomeDate,
                 }).OrderBy(x=>x.dtmIncomeDate).ToListAsync();
+        }
+
+        public async Task SaveAsync()
+        {
+            await _context.SaveChangesAsync();
         }
 
     }
