@@ -159,8 +159,6 @@ export class IncomeComponent implements OnInit, OnDestroy {
   }
 
   public isExpanded(row: groupedIncome): boolean {
-    console.log('Checking if expanded: ', this.expandedElement === row);
-    console.log(row);
     return this.expandedElement === row;
   }
 

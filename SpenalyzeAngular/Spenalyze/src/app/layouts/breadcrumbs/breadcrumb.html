@@ -1,0 +1,19 @@
+<nav *ngIf="breadcrumbs.length > 0" class="breadcrumb-nav">
+    <mat-nav-list>
+      <ng-container *ngFor="let breadcrumb of breadcrumbs; let last = last">
+        <ng-container *ngIf="!last">
+          <mat-list-item [routerLink]="breadcrumb.url">
+            <mat-icon mat-list-icon>home</mat-icon>
+            <span>{{ breadcrumb.label }}</span>
+          </mat-list-item>
+        </ng-container>
+        <ng-container *ngIf="last">
+          <mat-list-item>
+            <mat-icon mat-list-icon>navigate_next</mat-icon>
+            <span>{{ breadcrumb.label }}</span>
+          </mat-list-item>
+        </ng-container>
+      </ng-container>
+    </mat-nav-list>
+  </nav>
+  

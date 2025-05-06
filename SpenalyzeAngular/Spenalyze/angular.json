@@ -33,7 +33,7 @@
             ],
             "styles": [
               "src/styles.scss",
-              "src/_theme-colors.scss"
+              "src/theme-colors.scss"
             ],
             "scripts": []
           },

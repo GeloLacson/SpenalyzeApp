@@ -1,0 +1,44 @@
+.breadcrumb-nav {
+    display: flex;
+    align-items: center;
+    padding: 8px 8px;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+    font-size: 8px; /* Even smaller font size */
+  }
+  
+  .mat-list-item {
+    color: #8bc34a; /* Primary color */
+    font-size: 12px; /* Smaller font size */
+    padding: 2px 6px; /* Reduced padding for more compactness */
+    display: flex;
+    align-items: center; /* Align icon and text vertically */
+  }
+  
+  .mat-list-item:hover {
+    background-color: #e0e0e0;
+  }
+  
+  .mat-icon {
+    margin-right: 4px; /* Reduced margin between icon and text */
+    font-size: 12px; /* Smaller icon size */
+  }
+  
+  span {
+    font-weight: 400; /* Regular weight for text */
+    font-size: 12px; /* Ensuring consistent small text */
+  }
+  
+  .mat-list-item:last-child {
+    color: #424242; /* Darker color for the last breadcrumb */
+  }
+  
+  .mat-list-item mat-icon.mat-icon {
+    font-size: 16px; /* Matching icon size */
+    margin-right: 4px; /* Maintain consistent margin between icon and text */
+  }
+  
+  .mat-list-item.mat-list-item:last-child .mat-icon {
+    display: none; /* Remove icon on the last item */
+  }
+  

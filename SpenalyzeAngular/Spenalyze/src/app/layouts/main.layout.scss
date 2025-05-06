@@ -1,61 +1,71 @@
 .dashboard_wrapper {
+  .site_logo {
+    height: 32px;
+    width: auto;
 
-    .site_logo {
-        display: flex;
-        height: 32px;
-        max-width: 150px;
-        max-height: 32px;
-
-        * {
-            width: max-content;
-        }
+    * {
+      width: max-content;
     }
+  }
 
-    .dashboard_toolbar {
-        z-index: 2;
-    }
+  .dashboard_toolbar {
+    height: 64px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+  }
 
-    .dashboard_toolbar_left {
-        display: flex;
-        align-items: center; 
-    }
+  .dashboard_toolbar_left {
+    display: flex;
+    align-items: center;
+  }
 
-    .dashboard_toolbar_right {
-        margin-inline-start: auto;
-    }
+  .dashboard_toolbar_right {
+    margin-inline-start: auto;
+  }
 }
 
 .mat-toolbar-row,
 .mat-toolbar-single-row {
-    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -2px;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -2px;
 }
 
 .mat-sidenav-container {
-    height: calc(100dvh - 64px);
+  height: calc(100dvh - 64px);
+
+}
+
+.mat-sidenav {
+  box-shadow: 4px 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.mat-sidenav-content {
     padding: 1.5rem;
+    background-color: #f3f4f6;
+    min-height: calc(100vh - 64px);
 }
 
 .navigation__link__icon {
-    height: 32px;
-    width: auto;
+  height: 32px;
+  width: auto;
 }
 
 .user-section {
-    display: flex;
-    align-items: center;
-    padding: 12px;
-  }
-  
-  .user-profile-pic {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover; /* Make sure the profile picture is well-cropped */
-    margin-right: 10px;
-  }
-  
-  .user-name {
-    font-size: 16px;
-    font-weight: 500;
-    color: #333; /* You can adjust color to match your design */
-  }
+  display: flex;
+  align-items: center;
+  padding: 12px;
+}
+
+.user-profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover; /* Make sure the profile picture is well-cropped */
+  margin-right: 10px;
+}
+
+.user-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333; /* You can adjust color to match your design */
+}
