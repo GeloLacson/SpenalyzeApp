@@ -28,6 +28,21 @@ export class MainLayoutComponent implements OnInit {
 
     }
 
+    public onMenuClick() : void {
+      this.dataSubscription = this.breakpointObserver.observe([Breakpoints.Small, Breakpoints.XSmall])
+      .pipe(
+        map((res: any)=> {
+        if (res.matches) {
+          this.sidenavMode = 'over';
+          this.isSidenavOpen = false;
+        } else {
+          this.sidenavMode = 'side';
+          this.isSidenavOpen = true;
+        }
+      })
+      ).subscribe();
+    }
+
     private cancelDataSubscription(): void {
       if (!this.dataSubscription) {
         return;

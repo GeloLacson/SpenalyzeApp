@@ -14,11 +14,13 @@ namespace Spenalyze.Model
         public async Task AddUserAsync(tblUser user)
         {
             await _context.tblUsers.AddAsync(user);
+            await SaveAsync();
         }
 
         public async Task AddUserCredentialsAsync(tblUserCredentials userCredentials)
         {
             await _context.tblUserCredentials.AddAsync(userCredentials);
+            await SaveAsync();
         }
 
         public async Task<tblUserCredentials> GetByUsernameAsync(string username)
@@ -39,6 +41,13 @@ namespace Spenalyze.Model
             var user = await _context.tblUsers.Include(uc => uc.tblUserCredentials)
                                  .FirstOrDefaultAsync(u => u.guiUserId == guiUserId);
             return user;
+        }
+
+        public async Task AddUserCutoff(tblUserCutoff userCutoff)
+        {
+            await _context.tblUserCutOffs.AddAsync(userCutoff);
+            await SaveAsync();
+            
         }
 
         public async Task SaveAsync()

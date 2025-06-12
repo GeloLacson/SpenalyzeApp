@@ -87,5 +87,25 @@ namespace Spenalyze.BusinessLayer
             };
         }
 
+        public async Task<CutoffDto> AddCutOff(CutoffDto cutoff, Guid guiUserId)
+        {
+            try
+            {
+                var tblUserCutoff = new tblUserCutoff
+                {
+                    dtmCreatedDate = DateTime.Now,
+                    int1stCutoffDay = cutoff.int1stCutoffDay,
+                    int2ndCutoffDay = cutoff.int2ndCutOffDay,
+                    guiUserId = guiUserId
+                };
+                await _userRepository.AddUserCutoff(tblUserCutoff);
+                return cutoff;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
     }
 }

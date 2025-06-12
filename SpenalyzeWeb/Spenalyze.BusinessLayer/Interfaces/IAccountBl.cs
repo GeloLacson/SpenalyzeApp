@@ -7,5 +7,6 @@ namespace Spenalyze.BusinessLayer
         Task<UserDto> LoginAsync(LoginDto loginDto);
         Task<UserDto> RegisterAsync(RegisterDto registerDto);
         Task<UserDto> AuthenticateAsync(string token);
+        Task<CutoffDto> AddCutOff(CutoffDto cutoff, Guid guiUserId);
     }
 }

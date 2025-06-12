@@ -7,9 +7,9 @@
 html {
   @include mat.theme((
     color: (
-      theme-type: light,
+      theme-type: color-scheme,
       primary: new-theme.$primary-palette,
-      tertiary: new-theme.$tertiary-palette,
+      tertiary: new-theme.$tertiary-palette
     ),
     typography: Roboto,
     density: 0,
@@ -18,5 +18,4 @@ html {
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-
 

@@ -37,12 +37,25 @@
 
 .mat-sidenav {
   box-shadow: 4px 0 6px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+}
+
+mat-sidenav a.mat-list-item {
+  color: white;
+}
+
+mat-sidenav a.mat-list-item:hover {
+  background-color: rgba(255, 255, 255, 0.1); /* optional hover effect */
 }
 
 .mat-sidenav-content {
     padding: 1.5rem;
-    background-color: #f3f4f6;
+    background-color: #ffffff;
     min-height: calc(100vh - 64px);
+}
+
+.mat-list-item {
+  color: white;
 }
 
 .navigation__link__icon {
@@ -68,4 +81,12 @@
   font-size: 16px;
   font-weight: 500;
   color: #333; /* You can adjust color to match your design */
+}
+
+.content-card {
+  padding: 20px;
+}
+
+.mat-mdc-table {
+  background-color: white !important;
 }

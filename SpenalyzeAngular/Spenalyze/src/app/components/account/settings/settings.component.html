@@ -1,0 +1,42 @@
+<h1>Account Settings</h1>
+<mat-divider></mat-divider>
+<div class="form-wrapper">
+<!-- <form [formGroup]="settingsForm" (ngSubmit)="onSubmit()" class="flex flex-col"> -->
+<form class="flex flex-col">
+    <mat-accordion multi>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>User Profile</mat-panel-title>
+            </mat-expansion-panel-header>
+            <mat-form-field appearance="outline">
+                <mat-label>First Name</mat-label>
+                <input type="text" matInput placeholder="Enter First name" />
+                <!-- <mat-error><app-error-message [control]="loginForm.get('strUsername')"></app-error-message></mat-error> -->
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Last Name</mat-label>
+                <input type="text" matInput placeholder="Enter Last name" />
+            </mat-form-field>
+        </mat-expansion-panel>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>Cutoff Settings</mat-panel-title>
+            </mat-expansion-panel-header>
+            <mat-form-field appearance="outline">
+                <mat-label>Day of First Cutoff</mat-label>
+                <input type="number" min="1" max="30" matInput placeholder="Enter Day of the month" />
+                <!-- <mat-error><app-error-message [control]="loginForm.get('strUsername')"></app-error-message></mat-error> -->
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Day of Second Cutoff</mat-label>
+                <input type="number" min="1" max="30" matInput placeholder="Enter Day of the month" />
+            </mat-form-field>
+        </mat-expansion-panel>
+    </mat-accordion>
+    <br>
+    <div>
+        <button mat-flat-button class="login_button" type="submit">Save</button>
+        <button mat-stroked-button class="login_button" type="cancel">Cancel Changes</button>    
+    </div>
+</form>
+</div>

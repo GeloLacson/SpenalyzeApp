@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Spenalyze.BusinessLayer;
+using System.Security.Claims;
 using Spenalyze.Model;
+using System;
 
 namespace SpenalyzeWeb.Controllers
 {
@@ -22,7 +24,8 @@ namespace SpenalyzeWeb.Controllers
             try
             {
                 var user = await _accountBl.LoginAsync(loginDto);
-                return Ok(new APIResponseModel<object> {
+                return Ok(new APIResponseModel<object>
+                {
                     StatusCode = 200,
                     Success = true,
                     Message = "Successfully Login",
@@ -36,7 +39,7 @@ namespace SpenalyzeWeb.Controllers
                 {
                     StatusCode = 401,
                     Success = false,
-                    Message = $"Login failed. { ex.Message }",
+                    Message = $"Login failed. {ex.Message}",
                     Data = null,
                     Timestamp = DateTime.UtcNow.ToString("o")
                 });
@@ -74,7 +77,7 @@ namespace SpenalyzeWeb.Controllers
                     Message = "Successfully Login",
                     Data = user,
                     Timestamp = DateTime.UtcNow.ToString("o")
-                }); 
+                });
             }
             catch (Exception ex)
             {
@@ -84,6 +87,51 @@ namespace SpenalyzeWeb.Controllers
                     Success = false,
                     Message = $"Authenticate failed. {ex.Message}",
                     Data = null,
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                });
+            }
+        }
+
+        [HttpPost("savecutoff")]
+        public async Task<IActionResult> SaveCutoff(CutoffDto cutoff)
+        {
+            try
+            {
+                string guidString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                if (Guid.TryParse(guidString, out Guid guid))
+                {
+                    var cutoffCreated = await _accountBl.AddCutOff(cutoff, guid);
+                    return StatusCode(201, new APIResponseModel<CutoffDto>
+                    {
+                        StatusCode = 201,
+                        Success = true,
+                        Message = "Insert Successful",
+                        Data = cutoffCreated,
+                        Errors = null,
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
+                }
+                else
+                {
+                    return Unauthorized(new APIResponseModel<object>
+                    {
+                        StatusCode = 401,
+                        Success = false,
+                        Message = "Invalid or missing NameIdentifier claim.",
+                        Data = null,
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new APIResponseModel<object>
+                {
+                    StatusCode = 500,
+                    Success = false,
+                    Message = "Error",
+                    Data = null,
+                    Errors = new List<string> { ex.Message, ex.StackTrace, ex.InnerException?.Message },
                     Timestamp = DateTime.UtcNow.ToString("o")
                 });
             }

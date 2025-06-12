@@ -12,12 +12,14 @@ namespace Spenalyze.Model
             modelBuilder.ApplyConfiguration(new UserCredentialsConfig());
             modelBuilder.ApplyConfiguration(new UserConfig());
             modelBuilder.ApplyConfiguration(new IncomeConfig());
+            modelBuilder.ApplyConfiguration(new UserCutoffConfig());
 
             base.OnModelCreating(modelBuilder);
         }
         public DbSet<tblUser> tblUsers { get; set; }
         public DbSet<tblUserCredentials> tblUserCredentials { get; set; }
         public DbSet<tblIncome> tblIncomes { get; set; }
+        public DbSet<tblUserCutoff> tblUserCutOffs { get; set; }
 
     }
 }

@@ -22,14 +22,12 @@ namespace Spenalyze.BusinessLayer.Implementation
             {
                 string strMonth = incomeDto.strMonth;
                 string strYear = incomeDto.strYear;
-                string strCutoff = incomeDto.strCutoff;
                 decimal dblAmount = incomeDto.dblAmount;
                 var income = new tblIncome()
                 {
                     guiUserId = guiUserId,
                     strMonth = strMonth,
                     strYear = strYear,
-                    strCutoff = strCutoff,
                     dblAmount = dblAmount,
                     dtmIncomeDate = incomeDto.dtmIncomeDate,
                     dtmAddedDate = DateTime.Now

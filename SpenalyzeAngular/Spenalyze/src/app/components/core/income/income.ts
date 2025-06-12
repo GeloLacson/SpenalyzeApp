@@ -60,7 +60,6 @@ export class IncomeComponent implements OnInit, OnDestroy {
       // Transform group total amount
       group.dblTotalAmount = this.currencyPipe.transform(group.dblTotalAmount, 'PHP', 'symbol', '1.0-2') || '';
   
-      // Now loop through Details and apply transformation to each detail's amount
       group.Details.map(d => {
         d.dblAmount = this.currencyPipe.transform(d.dblAmount, 'PHP', 'symbol', '1.0-2') || '';
       });
@@ -77,7 +76,6 @@ export class IncomeComponent implements OnInit, OnDestroy {
 
   private groupData(data: income[]): any[] {
     const grouped = data.reduce((acc: { [key: string]: any }, curr: income) => {
-      // Creating a key using strMonth, strYear, and strCutoff
       const key = `${curr.strMonth}-${curr.strYear}-${curr.strCutoff}`;
   
       // If the group doesn't exist yet, initialize it
@@ -86,15 +84,14 @@ export class IncomeComponent implements OnInit, OnDestroy {
           strMonth: curr.strMonth,
           strYear: curr.strYear,
           strCutoff: curr.strCutoff,
-          dblAmount: 0, // Initialize the total amount to 0
-          details: []   // Initialize the details array
+          dblAmount: 0,
+          details: [] 
         };
       }
   
-      // Add the current income's amount to the total and push the details
       const amount = parseFloat(curr.dblAmount?.toString() || '0');
       acc[key].dblAmount += amount;
-      acc[key].details.push(curr);  // Store the detailed record
+      acc[key].details.push(curr); 
   
       return acc;
     }, {});
@@ -128,8 +125,7 @@ export class IncomeComponent implements OnInit, OnDestroy {
   }
 
   public displayedColumnsDetails: string[] = [ 
-    'strMonth',
-    'strYear',
+    'strDate',
     'strCutoff',
     'dblAmount',
     'actions'

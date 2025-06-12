@@ -24,27 +24,51 @@ namespace Spenalyze.Models.Implementation
 
         public async Task EditIncomeAsync(IncomeDto income)
         {
-            var incomeSelected = _context.tblIncomes.SingleOrDefault(i=>i.intIncomeId == income.intIncomeId);
+            var incomeSelected = _context.tblIncomes.SingleOrDefault(i => i.intIncomeId == income.intIncomeId);
             incomeSelected.dtmIncomeDate = income.dtmIncomeDate;
             incomeSelected.strMonth = income.strMonth;
             incomeSelected.strYear = income.strYear;
-            incomeSelected.strCutoff = income.strCutoff;
             incomeSelected.dblAmount = income.dblAmount;
             await SaveAsync();
         }
 
         public async Task<List<IncomeDto>> GetIncomeByUser(Guid userId)
         {
-            return await _context.tblIncomes.Where(i => i.guiUserId == userId)
-                .Select( i => new IncomeDto
+            var cutoff = await _context.tblUserCutOffs.Where(c => c.guiUserId == userId)
+                .OrderByDescending(c => c.dtmCreatedDate).FirstOrDefaultAsync();
+
+            if (cutoff == null)
+            {
+                throw new Exception("Cutoff settings not found for user.");
+            }
+
+            var incomes = await _context.tblIncomes.Where(i => i.guiUserId == userId)
+                .OrderBy(i => i.dtmIncomeDate).ToListAsync();
+
+            var result = incomes.Select(i =>
+            {
+                int day = i.dtmIncomeDate.Day;
+                string cutoffLabel;
+
+                if (day <= cutoff.int1stCutoffDay)
+                    cutoffLabel = "1st";
+                else if (day <= cutoff.int2ndCutoffDay)
+                    cutoffLabel = "2nd";
+                else
+                    cutoffLabel = "1st";
+
+                return new IncomeDto
                 {
-                   intIncomeId = i.intIncomeId,
-                   strMonth = i.strMonth,
-                   strYear = i.strYear,
-                   strCutoff = i.strCutoff,
-                   dblAmount = i.dblAmount,
-                   dtmIncomeDate = i.dtmIncomeDate,
-                }).OrderBy(x=>x.dtmIncomeDate).ToListAsync();
+                    intIncomeId = i.intIncomeId,
+                    strMonth = i.strMonth,
+                    strYear = i.strYear,
+                    strCutoff = cutoffLabel,
+                    dblAmount = i.dblAmount,
+                    dtmIncomeDate = i.dtmIncomeDate
+                };
+            }).ToList();
+
+            return result;
         }
 
         public async Task SaveAsync()
