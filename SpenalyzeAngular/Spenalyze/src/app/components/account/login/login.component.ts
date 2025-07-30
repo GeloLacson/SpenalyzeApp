@@ -1,18 +1,17 @@
 import { CommonModule } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { catchError, finalize, map, Observable, of, Subscription } from 'rxjs';
 import { user } from '../../../models/authentication/user.interface';
 import { MaterialModule } from '../../../libraries/material.module';
-import { ApiEndpointService } from '../../../services/common/api-endpoint.service';
 import { AuthenticateService } from '../../../services/authentication/authenticate.service';
 import { ErrorMessageComponent } from '../../../libraries/error.component';
 import {
   ApiResponse,
   HttpParamValueInterface,
 } from '../../../models/common/api.interface';
+import { BaseComponent } from '../../base/base.component';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -22,19 +21,20 @@ import {
     MaterialModule,
     CommonModule,
     RouterLink,
-    ErrorMessageComponent
+    ErrorMessageComponent,
   ],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements OnInit, OnDestroy {
+export class LoginComponent extends BaseComponent {
+  constructor() {
+    super();
+  }
   private fb = inject(FormBuilder);
-  private apiEndPointService = inject(ApiEndpointService);
   private authService = inject(AuthenticateService);
   private router = inject(Router);
 
   private apiLoginUrl: string = '';
-  private dataSubscription: Subscription | undefined;
 
   private loadUserAuthentication(response: { user: user }): void {
     if (response) {
@@ -51,34 +51,12 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.router.navigate(['/']);
   }
 
-  private loadUserAuthenticationError(error: Error): null {
-    this.isProcessing$.set(false);
-    if (error instanceof HttpErrorResponse) {
-      if (error.status === 401) {
-        alert(`${error.error.Message}`); //to replace this with a global component for errors
-      } else {
-        alert(error.message);
-      }
-    }
-    this.authService.Logout();
-
-    return null;
-  }
-
   private authenticateUser(data: HttpParamValueInterface): Observable<any> {
-    return this.apiEndPointService.executeQuery<any>(
+    return this.apiEndpointService.executeQuery<any>(
       'post',
       this.apiLoginUrl,
       data
     );
-  }
-
-  private cancelDataSubscription(): void {
-    if (!this.dataSubscription) {
-      return;
-    }
-    this.dataSubscription.unsubscribe();
-    this.dataSubscription = undefined;
   }
 
   private checkRememberMe() {
@@ -102,8 +80,6 @@ export class LoginComponent implements OnInit, OnDestroy {
     ysnRememberMe: [false],
   });
 
-  public isProcessing$ = signal(false);
-
   public onSubmit() {
     this.isProcessing$.set(true);
     this.loginForm.markAllAsTouched();
@@ -116,7 +92,7 @@ export class LoginComponent implements OnInit, OnDestroy {
           map((res: ApiResponse) => this.loadUserAuthentication(res.Data)),
           finalize(() => this.loadUserAuthenticationComplete()),
           catchError((error: Error) =>
-            of(this.loadUserAuthenticationError(error))
+            of(this.throwApiError(error))
           )
         )
         .subscribe();
@@ -134,12 +110,8 @@ export class LoginComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnInit(): void {
-    this.apiLoginUrl = this.apiEndPointService.getFullApiUrl('/account/login');
+  override ngOnInit(): void {
+    this.apiLoginUrl = this.apiEndpointService.getFullApiUrl('/account/login');
     this.checkRememberMe();
-  }
-
-  ngOnDestroy(): void {
-    this.cancelDataSubscription();
   }
 }

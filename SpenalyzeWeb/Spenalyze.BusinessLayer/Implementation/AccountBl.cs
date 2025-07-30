@@ -94,8 +94,8 @@ namespace Spenalyze.BusinessLayer
                 var tblUserCutoff = new tblUserCutoff
                 {
                     dtmCreatedDate = DateTime.Now,
-                    int1stCutoffDay = cutoff.int1stCutoffDay,
-                    int2ndCutoffDay = cutoff.int2ndCutOffDay,
+                    int1stCutoffDay = cutoff.intFirstCutOff,
+                    int2ndCutoffDay = cutoff.intSecondCutOff,
                     guiUserId = guiUserId
                 };
                 await _userRepository.AddUserCutoff(tblUserCutoff);

@@ -1,6 +1,5 @@
 import { Component, inject, signal, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
 import { MaterialModule } from '../../../libraries/material.module';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
@@ -9,7 +8,6 @@ import {
   ApiResponse,
   HttpParamValueInterface,
 } from '../../../models/common/api.interface';
-import { ApiEndpointService } from '../../../services/common/api-endpoint.service';
 import { income } from '../../../models/core/income.interface';
 import { convertToUTC } from '../../../models/common/app.constants';
 import {
@@ -21,6 +19,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { BaseComponent } from '../../base/base.component';
 
 @Component({
   selector: 'income-modal',
@@ -33,15 +32,15 @@ import {
   templateUrl: './income-modal.html',
   providers: [CurrencyPipe],
 })
-export class IncomeDialogComponent implements OnInit, OnDestroy {
+export class IncomeDialogComponent extends BaseComponent {
+  constructor() {
+    super();
+  }
   private apiIncomeAddUrl: string = '';
   private apiIncomeEditUrl: string = '';
-  private readonly authToken = localStorage.getItem('auth_token');
 
-  private apiEndpointService = inject(ApiEndpointService);
   private dialogRef = inject(MatDialogRef<IncomeDialogComponent>);
   private fb = inject(FormBuilder);
-  private dataSubscription: Subscription | undefined;
 
   private currencyPipe = inject(CurrencyPipe);
 
@@ -55,26 +54,6 @@ export class IncomeDialogComponent implements OnInit, OnDestroy {
     this.onClose();
   }
 
-  private ProcessIncomeSavingError(error: Error): null {
-    this.isProcessing$.set(false);
-    if (error instanceof HttpErrorResponse) {
-      if (error.status === 401) {
-        alert(`${error.error.Message}`); //to replace this with a global component for errors
-      } else {
-        alert(error.message);
-      }
-    }
-    return null;
-  }
-
-  private cancelDataSubscription(): void {
-    if (!this.dataSubscription) {
-      return;
-    }
-    this.dataSubscription.unsubscribe();
-    this.dataSubscription = undefined;
-  }
-
   private saveIncome(data: HttpParamValueInterface): Observable<any> {
     return this.apiEndpointService.executeQuery<any>(
       this.data ? 'put' : 'post',
@@ -86,7 +65,6 @@ export class IncomeDialogComponent implements OnInit, OnDestroy {
   }
 
   public data = inject(MAT_DIALOG_DATA);
-  public isProcessing$ = signal(false);
 
   public incomeForm = this.fb.nonNullable.group({
     dtmDateSelected: [
@@ -164,7 +142,7 @@ export class IncomeDialogComponent implements OnInit, OnDestroy {
         .pipe(
           map((res: ApiResponse<any>) => this.ProcessIncomeSaving(res.Data)),
           finalize(() => this.ProcessIncomeSavingComplete()),
-          catchError((error: Error) => of(this.ProcessIncomeSavingError(error)))
+          catchError((error: Error) => of(this.throwApiError(error)))
         )
         .subscribe();
       console.log(params);
@@ -173,14 +151,10 @@ export class IncomeDialogComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnInit(): void {
+  override ngOnInit(): void {
     this.apiIncomeAddUrl =
       this.apiEndpointService.getFullApiUrl('/income/AddIncome');
     this.apiIncomeEditUrl =
       this.apiEndpointService.getFullApiUrl('/income/EditIncome');
-  }
-  
-  ngOnDestroy(): void {
-    this.cancelDataSubscription();
   }
 }

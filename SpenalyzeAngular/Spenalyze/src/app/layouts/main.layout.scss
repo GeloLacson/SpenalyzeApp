@@ -90,3 +90,10 @@ mat-sidenav a.mat-list-item:hover {
 .mat-mdc-table {
   background-color: white !important;
 }
+
+.mat-mdc-snack-bar-container .mdc-snackbar__label {
+  text-align: center;      
+  display: flex;
+  justify-content: center;  
+  align-items: center;   
+}

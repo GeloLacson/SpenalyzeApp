@@ -19,6 +19,7 @@ import { CurrencyPipe } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { IncomeDialogComponent } from './income-modal';
 import { CommonModule } from '@angular/common';
+import { BaseComponent } from '../../base/base.component';
 
 @Component({
   selector: 'income',
@@ -27,22 +28,14 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./income.scss'],
   providers: [CurrencyPipe],
 })
-export class IncomeComponent implements OnInit, OnDestroy {
-  private apiEndpointService = inject(ApiEndpointService);
+export class IncomeComponent extends BaseComponent {
+  constructor() {
+    super();
+  }
   private dialog = inject(MatDialog);
   private currencyPipe = inject(CurrencyPipe);
 
-  private dataSubscription: Subscription | undefined;
   private apiIncomeGetUrl: string = '';
-  private readonly authToken = localStorage.getItem('auth_token');
-
-  private cancelDataSubscription(): void {
-    if (!this.dataSubscription) {
-      return;
-    }
-    this.dataSubscription.unsubscribe();
-    this.dataSubscription = undefined;
-  }
 
   private getUserIncome(data: HttpParamValueInterface | null): Observable<ApiResponse<any>> {
     localStorage.getItem('auth_token');
@@ -99,17 +92,6 @@ export class IncomeComponent implements OnInit, OnDestroy {
     return Object.values(grouped);
   }
 
-  private loadIncomeTableError(error: Error): null {
-    if (error instanceof HttpErrorResponse) {
-      if (error.status === 401) {
-        alert(`${error.error.Message}`); //to replace this with a global component for errors
-      } else {
-        alert(error.message);
-      }
-    }
-    return null;
-  }
-
   private loadIncomeTableComplete(): void {
     this.cancelDataSubscription();
   }
@@ -119,7 +101,7 @@ export class IncomeComponent implements OnInit, OnDestroy {
       .pipe(
         map((res: ApiResponse<any>) => this.loadIncomeTable(res.Data)),
         finalize(() => this.loadIncomeTableComplete()),
-        catchError((error: Error) => of(this.loadIncomeTableError(error)))
+        catchError((error: Error) => of(this.throwApiError(error)))
       )
       .subscribe();
   }
@@ -162,15 +144,11 @@ export class IncomeComponent implements OnInit, OnDestroy {
     this.expandedElement = this.isExpanded(row) ? null : row;
   }
 
-  ngOnInit(): void {
+  override ngOnInit(): void {
     this.apiIncomeGetUrl = this.apiEndpointService.getFullApiUrl(
       '/income/getuserincome'
     );
 
     this.loadData();
-  }
-
-  ngOnDestroy(): void {
-    this.cancelDataSubscription();
   }
 }

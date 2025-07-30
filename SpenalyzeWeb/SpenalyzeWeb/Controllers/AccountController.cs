@@ -4,6 +4,7 @@ using Spenalyze.BusinessLayer;
 using System.Security.Claims;
 using Spenalyze.Model;
 using System;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SpenalyzeWeb.Controllers
 {
@@ -93,6 +94,7 @@ namespace SpenalyzeWeb.Controllers
         }
 
         [HttpPost("savecutoff")]
+        [Authorize]
         public async Task<IActionResult> SaveCutoff(CutoffDto cutoff)
         {
             try
@@ -107,7 +109,6 @@ namespace SpenalyzeWeb.Controllers
                         Success = true,
                         Message = "Insert Successful",
                         Data = cutoffCreated,
-                        Errors = null,
                         Timestamp = DateTime.UtcNow.ToString("o")
                     });
                 }
@@ -118,7 +119,6 @@ namespace SpenalyzeWeb.Controllers
                         StatusCode = 401,
                         Success = false,
                         Message = "Invalid or missing NameIdentifier claim.",
-                        Data = null,
                         Timestamp = DateTime.UtcNow.ToString("o")
                     });
                 }
@@ -130,7 +130,6 @@ namespace SpenalyzeWeb.Controllers
                     StatusCode = 500,
                     Success = false,
                     Message = "Error",
-                    Data = null,
                     Errors = new List<string> { ex.Message, ex.StackTrace, ex.InnerException?.Message },
                     Timestamp = DateTime.UtcNow.ToString("o")
                 });
