@@ -34,9 +34,10 @@ export class BaseComponent implements OnInit, OnDestroy {
     this.isProcessing$.set(false);
     if (error instanceof HttpErrorResponse) {
       if (error.status === 401) {
-        alert(`${error.error.Message}`); //to replace this with a global component for errors
+        alert(`${error.error.Message}`);
       } else {
-        alert(error.message);
+        console.log(error.message);
+        alert("Unable to connect API Server network");
       }
     }
     this.cancelDataSubscription();

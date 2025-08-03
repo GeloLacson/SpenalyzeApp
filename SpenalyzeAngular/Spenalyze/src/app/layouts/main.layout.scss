@@ -19,10 +19,10 @@
 
 .sidenav-menu {
   position: fixed;
-  top: 64px; /* height ng toolbar, adjust if needed */
+  top: 64px;
   left: 0;
-  height: calc(100vh - 64px); /* full height minus toolbar height */
-  z-index: 999; /* sa ilalim ng toolbar */
+  height: calc(100vh - 64px); 
+  z-index: 999; 
 }
 
   .dashboard_toolbar_left {
@@ -58,6 +58,7 @@ mat-sidenav a.mat-list-item:hover {
     background-color: #ffffff;
     min-height: calc(100vh - 64px);
     margin-top: 64px;
+    margin-bottom: 45px;
 }
 
 .mat-list-item {
