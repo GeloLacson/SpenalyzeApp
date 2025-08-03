@@ -14,6 +14,7 @@ namespace SpenalyzeWeb.Controllers
     public class IncomeController : ControllerBase
     {
         private readonly IIncomeBl _incomeBl;
+        private static string guidString = "";
 
         public IncomeController(IIncomeBl incomeBl)
         {
@@ -24,7 +25,7 @@ namespace SpenalyzeWeb.Controllers
         {
             try
             {
-                string guidString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                guidString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 if (Guid.TryParse(guidString, out Guid guid))
                 {
                     var userIncomes = await _incomeBl.GetUserIncomes(guid);
@@ -80,7 +81,6 @@ namespace SpenalyzeWeb.Controllers
         {
             try
             {
-                string guidString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 if (Guid.TryParse(guidString, out Guid guid))
                 {
                     var incomeCreated = await _incomeBl.AddIncomeAsync(incomeDto, guid);
@@ -126,16 +126,30 @@ namespace SpenalyzeWeb.Controllers
         {
             try
             {
-                var incomeUpdated = await _incomeBl.EditIncomeAsync(incomeDto);
-                return Ok(new APIResponseModel<IncomeDto>
+                if (Guid.TryParse(guidString, out Guid guid))
                 {
-                    StatusCode = 200,
-                    Success = true,
-                    Message = "Update Successful",
-                    Data = incomeUpdated,
-                    Errors = null,
-                    Timestamp = DateTime.UtcNow.ToString("o")
-                });
+                    var incomeUpdated = await _incomeBl.EditIncomeAsync(incomeDto, guid);
+                    return StatusCode(201, new APIResponseModel<IncomeDto>
+                    {
+                        StatusCode = 200,
+                        Success = true,
+                        Message = "Update Successful",
+                        Data = incomeUpdated,
+                        Errors = null,
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
+                }
+                else
+                {
+                    return Unauthorized(new APIResponseModel<object>
+                    {
+                        StatusCode = 401,
+                        Success = false,
+                        Message = "Invalid or missing NameIdentifier claim.",
+                        Data = null,
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
+                }
             }
             catch (Exception ex)
             {

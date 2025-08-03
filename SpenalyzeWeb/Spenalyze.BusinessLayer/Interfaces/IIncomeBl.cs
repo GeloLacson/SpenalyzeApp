@@ -6,6 +6,6 @@ namespace Spenalyze.BusinessLayer
     {
         Task<IncomeDto> AddIncomeAsync(IncomeDto incomeDto, Guid guiUserId);
         Task<List<IncomeDto>> GetUserIncomes(Guid userId);
-        Task<IncomeDto> EditIncomeAsync(IncomeDto incomeDto);
+        Task<IncomeDto> EditIncomeAsync(IncomeDto incomeDto, Guid guiUserId);
     }
 }

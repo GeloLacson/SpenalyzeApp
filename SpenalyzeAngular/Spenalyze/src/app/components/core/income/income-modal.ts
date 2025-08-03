@@ -145,7 +145,6 @@ export class IncomeDialogComponent extends BaseComponent {
           catchError((error: Error) => of(this.throwApiError(error)))
         )
         .subscribe();
-      console.log(params);
     } else {
       this.isProcessing$.set(false);
     }
