@@ -3,55 +3,29 @@ import { Subscription, pipe, map, catchError, finalize, Observable, of } from 'r
 import { ApiEndpointService } from '../../../services/common/api-endpoint.service';
 import { AuthenticateService } from '../../../services/authentication/authenticate.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { MaterialModule } from '../../../libraries/material.module';
+import { BaseComponent } from '../../base/base.component';
+import { Months, generateYears } from '../../../models/common/app.constants';
 
 @Component({
   selector: 'planner',
-  imports: [],
-  templateUrl: './planner.html'
+  imports: [MaterialModule],
+  templateUrl: './planner.html',
+   styleUrls: ['./planner.scss'],
 })
-export class PlannerComponent implements OnInit, OnDestroy {
-  apiEndPointService = inject(ApiEndpointService);
-  authService = inject(AuthenticateService)
-  private apiUrl = '';
-  public WelcomeHeader = '';
-  dataSubscription: Subscription | undefined;
-  firstName : any = '';
-  lastName: any = '';
+export class PlannerComponent extends BaseComponent implements OnInit  {
+  private apiGetIncomeAllocationUrl: string = '';
+  
+  
+  public months = Months;
+  public years = generateYears();
 
-  ngOnInit(): void {
-    this.apiUrl = this.apiEndPointService.getFullApiUrl('/Home/');
-    // this.dataSubscription = this.getWelcomeHeader().pipe(
-    //           map((res: {message: string}) => this.WelcomeHeader = res.message),
-    //           catchError((error: Error) => {
-                
-    //             if (error instanceof HttpErrorResponse) {
-    //               if (error.status === 401){
-    //                 this.authService.Logout();
-    //               }
-    //               else {
-    //                 alert(error.message);
-    //               }
-    //             }
-    //             else {
-    //               alert(error.message);
-    //             }
-    //             return of(error);
-    //           }),
-    //           finalize(() => this.cancelDataSubscription())
-    //         )
-    //         .subscribe();
 
+  constructor(){
+    super();
   }
 
-  private cancelDataSubscription(): void {
-    if (!this.dataSubscription) {
-      return;
-    }
-    this.dataSubscription.unsubscribe();
-    this.dataSubscription = undefined;
-  }
 
-  ngOnDestroy(): void {
-    this.cancelDataSubscription();
-  }
+
+
 }

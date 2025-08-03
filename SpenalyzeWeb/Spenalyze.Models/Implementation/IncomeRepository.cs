@@ -28,6 +28,7 @@ namespace Spenalyze.Models.Implementation
             incomeSelected.dtmIncomeDate = income.dtmIncomeDate;
             incomeSelected.strMonth = income.strMonth;
             incomeSelected.strYear = income.strYear;
+            incomeSelected.strCutOff = income.strCutoff;
             incomeSelected.dblAmount = income.dblAmount;
             await SaveAsync();
         }

@@ -1,0 +1,30 @@
+mat-card{
+    background-color: white;
+    border-color: black;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.allocation-container{
+    display: flex;
+    gap: 2%;
+}
+
+.allocation-container mat-card:first-child {
+  flex: 3;
+}
+
+.allocation-container mat-card:last-child {
+  flex: 7;
+}
+
+@media (max-width: 600px) {
+    .allocation-container {
+      flex-direction: column; 
+    }
+
+    mat-card{
+        margin-bottom: 20px;
+    }
+  }

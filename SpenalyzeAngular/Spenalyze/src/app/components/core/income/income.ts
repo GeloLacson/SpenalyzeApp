@@ -51,10 +51,10 @@ export class IncomeComponent extends BaseComponent {
   private loadIncomeTable(data: groupedIncome[]): void {
     this.incomeData = data.map(group => {
       // Transform group total amount
-      group.dblTotalAmount = this.currencyPipe.transform(group.dblTotalAmount, 'PHP', 'symbol', '1.0-2') || '';
+      group.dblTotalAmount = this.currencyPipe.transform(group.dblTotalAmount, 'PHP', 'symbol', '1.2-2') || '';
   
       group.Details.map(d => {
-        d.dblAmount = this.currencyPipe.transform(d.dblAmount, 'PHP', 'symbol', '1.0-2') || '';
+        d.dblAmount = this.currencyPipe.transform(d.dblAmount, 'PHP', 'symbol', '1.2-2') || '';
       });
   
       return group;
@@ -65,31 +65,6 @@ export class IncomeComponent extends BaseComponent {
     //   item.dblAmount = this.currencyPipe.transform(item.dblAmount, 'PHP', 'symbol', '1.0-2') || '';
     //   return item;
     // });
-  }
-
-  private groupData(data: income[]): any[] {
-    const grouped = data.reduce((acc: { [key: string]: any }, curr: income) => {
-      const key = `${curr.strMonth}-${curr.strYear}-${curr.strCutoff}`;
-  
-      // If the group doesn't exist yet, initialize it
-      if (!acc[key]) {
-        acc[key] = {
-          strMonth: curr.strMonth,
-          strYear: curr.strYear,
-          strCutoff: curr.strCutoff,
-          dblAmount: 0,
-          details: [] 
-        };
-      }
-  
-      const amount = parseFloat(curr.dblAmount?.toString() || '0');
-      acc[key].dblAmount += amount;
-      acc[key].details.push(curr); 
-  
-      return acc;
-    }, {});
-  
-    return Object.values(grouped);
   }
 
   private loadIncomeTableComplete(): void {

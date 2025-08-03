@@ -11,11 +11,10 @@ export const routes: Routes = [
     {
         path: '',
         component: MainLayoutComponent,
-        canActivate: [authChecker],
         children: [
-           { path: 'planner', component: PlannerComponent },
-           { path: 'income', component: IncomeComponent },
-           { path: 'settings', component: SettingsComponent },
+           { path: 'planner', component: PlannerComponent, canActivate: [authChecker] },
+           { path: 'income', component: IncomeComponent, canActivate: [authChecker] },
+           { path: 'settings', component: SettingsComponent, canActivate: [authChecker] },
            { path: '', redirectTo: 'income', pathMatch: 'full' },
         ]
       },
