@@ -3,7 +3,7 @@ import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { catchError, finalize, map, Observable, of, Subscription } from 'rxjs';
-import { user } from '../../../models/authentication/user.interface';
+import { userData } from '../../../models/authentication/user.interface';
 import { MaterialModule } from '../../../libraries/material.module';
 import { AuthenticateService } from '../../../services/authentication/authenticate.service';
 import { ErrorMessageComponent } from '../../../libraries/error.component';
@@ -36,9 +36,9 @@ export class LoginComponent extends BaseComponent {
 
   private apiLoginUrl: string = '';
 
-  private loadUserAuthentication(response: { user: user }): void {
+  private loadUserAuthentication(response: userData): void {
     if (response) {
-      this.authService.Login(<user>response);
+      this.authService.Login(<userData>response);
     } else {
       this.authService.Logout();
       alert('Error occured while trying to make an API Call');

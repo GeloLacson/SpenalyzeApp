@@ -63,7 +63,8 @@ namespace Spenalyze.BusinessLayer
                 strFirstname = user.tblUser.strFirstname,
                 strLastname = user.tblUser.strLastname,
                 guiUserId = user.guiUserId,
-                dtmCreatedDate = user.tblUser.dtmCreatedDate
+                dtmCreatedDate = user.tblUser.dtmCreatedDate,
+                strEmail = user.tblUser.strEmail
             };
         }
 
@@ -83,7 +84,8 @@ namespace Spenalyze.BusinessLayer
                 strFirstname = user.strFirstname,
                 strLastname = user.strLastname,
                 strUsername = user.tblUserCredentials.strUsername,
-                strToken = token
+                strToken = token,
+                strEmail = user.strEmail,
             };
         }
 
@@ -91,9 +93,10 @@ namespace Spenalyze.BusinessLayer
         {
             try
             {
+                cutoff.dtmDateCreated = DateTime.Now;
                 var tblUserCutoff = new tblUserCutoff
                 {
-                    dtmCreatedDate = DateTime.Now,
+                    dtmCreatedDate = cutoff.dtmDateCreated,
                     int1stCutoffDay = cutoff.intFirstCutOff,
                     int2ndCutoffDay = cutoff.intSecondCutOff,
                     guiUserId = guiUserId
@@ -105,6 +108,47 @@ namespace Spenalyze.BusinessLayer
             {
                 throw ex;
             }
+        }
+
+        public async Task<CutoffDto> GetLatestCutoff(Guid guiUserId)
+        {
+            try
+            {
+                var tblUserCutoff = await _userRepository.GetLatestCutoff(guiUserId);
+                if (tblUserCutoff == null)
+                    return new CutoffDto();
+
+                return new CutoffDto
+                {
+                    dtmDateCreated = tblUserCutoff.dtmCreatedDate,
+                    intFirstCutOff = tblUserCutoff.int1stCutoffDay,
+                    intSecondCutOff = tblUserCutoff.int2ndCutoffDay
+                };
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public async Task<UserDto> UpdateUserInfo(UserDto _user)
+        {
+
+            var user = await _userRepository.GetUserByGuid(_user.guiUserId);
+
+            user.strFirstname = _user.strFirstname;
+            user.strLastname = _user.strLastname;
+            user.strEmail = _user.strEmail;
+
+            await _userRepository.SaveAsync();
+
+            return new UserDto
+            {
+                guiUserId = _user.guiUserId,
+                strEmail = _user.strEmail,
+                strFirstname = _user.strFirstname,
+                strLastname = _user.strLastname
+            };
         }
 
     }

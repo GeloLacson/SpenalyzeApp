@@ -39,6 +39,7 @@ export class BaseComponent implements OnInit, OnDestroy {
         alert(error.message);
       }
     }
+    this.cancelDataSubscription();
     return null;
   }
 }

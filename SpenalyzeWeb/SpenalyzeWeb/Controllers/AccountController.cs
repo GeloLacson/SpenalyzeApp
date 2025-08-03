@@ -25,12 +25,13 @@ namespace SpenalyzeWeb.Controllers
             try
             {
                 var user = await _accountBl.LoginAsync(loginDto);
+                var cutoff = await _accountBl.GetLatestCutoff(user.guiUserId);
                 return Ok(new APIResponseModel<object>
                 {
                     StatusCode = 200,
                     Success = true,
                     Message = "Successfully Login",
-                    Data = user,
+                    Data = new { user, cutoff },
                     Timestamp = DateTime.UtcNow.ToString("o")
                 });
             }
@@ -71,12 +72,13 @@ namespace SpenalyzeWeb.Controllers
             try
             {
                 var user = await _accountBl.AuthenticateAsync(token);
+                var cutoff = await _accountBl.GetLatestCutoff(user.guiUserId);
                 return Ok(new APIResponseModel<object>
                 {
                     StatusCode = 200,
                     Success = true,
                     Message = "Successfully Login",
-                    Data = user,
+                    Data = new { user, cutoff },
                     Timestamp = DateTime.UtcNow.ToString("o")
                 });
             }
@@ -109,6 +111,57 @@ namespace SpenalyzeWeb.Controllers
                         Success = true,
                         Message = "Insert Successful",
                         Data = cutoffCreated,
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
+                }
+                else
+                {
+                    return Unauthorized(new APIResponseModel<object>
+                    {
+                        StatusCode = 401,
+                        Success = false,
+                        Message = "Invalid or missing NameIdentifier claim.",
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new APIResponseModel<object>
+                {
+                    StatusCode = 500,
+                    Success = false,
+                    Message = "Error",
+                    Errors = new List<string> { ex.Message, ex.StackTrace, ex.InnerException?.Message },
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                });
+            }
+        }
+
+        [HttpPut("saveuser")]
+        [Authorize]
+        public async Task<IActionResult> SaveUser([FromBody] UpdateUserDto _user)
+        {
+            try
+            {
+                string guidString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                if (Guid.TryParse(guidString, out Guid guid))
+                {
+                    var user = new UserDto
+                    {
+                        strEmail = _user.strEmail,
+                        strFirstname = _user.strFirstname,
+                        strLastname = _user.strLastname,
+                        guiUserId = guid
+                    };
+
+                    var updatedUser = await _accountBl.UpdateUserInfo(user);
+                    return Ok(new APIResponseModel<object>
+                    {
+                        StatusCode = 200,
+                        Success = true,
+                        Message = "Successfully Login",
+                        Data = user,
                         Timestamp = DateTime.UtcNow.ToString("o")
                     });
                 }

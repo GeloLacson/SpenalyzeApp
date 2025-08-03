@@ -13,7 +13,17 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
     display: flex;
     align-items: center;
+    position: fixed;
+    z-index: 1000;
   }
+
+.sidenav-menu {
+  position: fixed;
+  top: 64px; /* height ng toolbar, adjust if needed */
+  left: 0;
+  height: calc(100vh - 64px); /* full height minus toolbar height */
+  z-index: 999; /* sa ilalim ng toolbar */
+}
 
   .dashboard_toolbar_left {
     display: flex;
@@ -28,11 +38,6 @@
 .mat-toolbar-row,
 .mat-toolbar-single-row {
   box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -2px;
-}
-
-.mat-sidenav-container {
-  height: calc(100dvh - 64px);
-
 }
 
 .mat-sidenav {
@@ -52,6 +57,7 @@ mat-sidenav a.mat-list-item:hover {
     padding: 1.5rem;
     background-color: #ffffff;
     min-height: calc(100vh - 64px);
+    margin-top: 64px;
 }
 
 .mat-list-item {

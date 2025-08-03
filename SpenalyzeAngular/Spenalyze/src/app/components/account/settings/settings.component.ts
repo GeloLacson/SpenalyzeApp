@@ -6,10 +6,16 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ErrorMessageComponent } from '../../../libraries/error.component';
 import { Observable, map, of, finalize, catchError } from 'rxjs';
 import {
+  EmailValidator,
+  OrdinalFormat,
+} from '../../../models/common/app.constants';
+import {
   ApiResponse,
   HttpParamValueInterface,
 } from '../../../models/common/api.interface';
 import { BaseComponent } from '../../base/base.component';
+import { AuthenticateService } from '../../../services/authentication/authenticate.service';
+import { cutoff, user } from '../../../models/authentication/user.interface';
 
 @Component({
   selector: 'app-user-settings',
@@ -21,7 +27,7 @@ import { BaseComponent } from '../../base/base.component';
     ErrorMessageComponent,
   ],
   templateUrl: './settings.component.html',
-  // styleUrls: ['./login.component.scss'],
+  styleUrls: ['./settings.component.scss'],
 })
 export class SettingsComponent extends BaseComponent {
   constructor() {
@@ -29,7 +35,6 @@ export class SettingsComponent extends BaseComponent {
   }
   private fb = inject(FormBuilder);
   private snackbar = inject(MatSnackBar);
-
   private apiSaveUserUrl: string = '';
   private apiSaveCutoffUrl: string = '';
 
@@ -39,38 +44,44 @@ export class SettingsComponent extends BaseComponent {
     this.apiSaveCutoffUrl = this.apiEndpointService.getFullApiUrl(
       '/account/savecutoff'
     );
+
+    this.loadUser();
+    this.loadCutoff();
   }
 
   public userForm = this.fb.nonNullable.group({
     strFirstname: ['', Validators.required],
     strLastname: ['', Validators.required],
+    strEmail: ['', EmailValidator()],
   });
 
   public cutOffForm = this.fb.nonNullable.group({
     intFirstCutOff: [
-      '',
+      1,
       [Validators.required, Validators.min(1), Validators.max(15)],
     ],
     intSecondCutOff: [
-      '',
+      16,
       [Validators.required, Validators.min(16), Validators.max(31)],
     ],
   });
 
+  public isEditUserMode = false;
+  public isEditCutoffMode = false;
+  public authService = inject(AuthenticateService);
+  public ordinalFirstCutoff: string = '';
+  public ordinalSecondCutoff: string = '';
   public onSubmitUser() {
-    let params: HttpParamValueInterface = {};
-
     this.isProcessing$.set(true);
 
     this.userForm.markAllAsTouched();
     if (this.userForm.valid) {
-      const formData = this.userForm.value;
       this.dataSubscription = this.saveUserInfo(
         <HttpParamValueInterface>this.userForm.getRawValue()
       )
         .pipe(
-          map((res: ApiResponse) => this.saveSuccessful()),
-          finalize(() => this.saveUserComplete()),
+          map((res: ApiResponse<user>) => this.saveUserSuccessful(res.Data)),
+          finalize(() => this.apiComplete()),
           catchError((error: Error) => of(this.throwApiError(error)))
         )
         .subscribe();
@@ -80,19 +91,18 @@ export class SettingsComponent extends BaseComponent {
   }
 
   public onSubmitCutoff() {
-    let params: HttpParamValueInterface = {};
-
     this.isProcessing$.set(true);
 
     this.cutOffForm.markAllAsTouched();
     if (this.cutOffForm.valid) {
-      const formData = this.cutOffForm.value;
       this.dataSubscription = this.saveCutOff(
         <HttpParamValueInterface>this.cutOffForm.getRawValue()
       )
         .pipe(
-          map((res: ApiResponse) => this.saveSuccessful()),
-          finalize(() => this.saveCutoffComplete()),
+          map((res: ApiResponse<cutoff>) =>
+            this.saveCutoffSuccessful(res.Data)
+          ),
+          finalize(() => this.apiComplete()),
           catchError((error: Error) => of(this.throwApiError(error)))
         )
         .subscribe();
@@ -121,18 +131,64 @@ export class SettingsComponent extends BaseComponent {
     );
   }
 
-  private saveUserComplete(): void {
+  private apiComplete(): void {
     this.cancelDataSubscription();
   }
 
-  private saveCutoffComplete(): void {
-    this.cancelDataSubscription();
-  }
-
-  private saveSuccessful(): void {
+  private saveUserSuccessful(user: user): void {
     this.snackbar.open('Save Successful', '', {
       duration: 3000,
-      verticalPosition: 'top'
+      verticalPosition: 'top',
     });
+
+    this.isProcessing$.set(false);
+    this.authService._user.set(user);
+    this.loadUser();
+  }
+
+  private saveCutoffSuccessful(cutoff: cutoff): void {
+    this.snackbar.open('Save Successful', '', {
+      duration: 3000,
+      verticalPosition: 'top',
+    });
+
+    this.isProcessing$.set(false);
+    this.authService._cutoff.set(cutoff);
+    this.loadCutoff();
+  }
+
+  private loadUser() {
+    const user = this.authService._user();
+    if (user) {
+      this.userForm.patchValue({
+        strFirstname: user.strFirstname,
+        strLastname: user.strLastname,
+        strEmail: user.strEmail,
+      });
+      this.isEditUserMode = false;
+    }
+  }
+
+  private loadCutoff() {
+    const cutoff = this.authService._cutoff();
+    if (cutoff) {
+      this.cutOffForm.patchValue({
+        intFirstCutOff: cutoff.intFirstCutOff,
+        intSecondCutOff: cutoff.intSecondCutOff,
+      });
+      this.isEditCutoffMode = false;
+      this.ordinalFirstCutoff =
+        OrdinalFormat(cutoff.intFirstCutOff) ?? '';
+      this.ordinalSecondCutoff =
+        OrdinalFormat(cutoff.intSecondCutOff) ?? '';
+    }
+  }
+
+  public toggleEditUserMode() {
+    this.isEditUserMode = !this.isEditUserMode;
+  }
+
+  public toggleEditCutoffMode() {
+    this.isEditCutoffMode = !this.isEditCutoffMode;
   }
 }

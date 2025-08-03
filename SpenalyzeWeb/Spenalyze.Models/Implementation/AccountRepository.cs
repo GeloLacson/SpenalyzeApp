@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Spenalyze.Model
 {
@@ -48,6 +49,11 @@ namespace Spenalyze.Model
             await _context.tblUserCutOffs.AddAsync(userCutoff);
             await SaveAsync();
             
+        }
+
+        public async Task<tblUserCutoff> GetLatestCutoff(Guid guiUserGuid)
+        {
+            return await _context.tblUserCutOffs.OrderByDescending(co=>co.dtmCreatedDate).FirstOrDefaultAsync(co=>co.guiUserId == guiUserGuid) ?? new tblUserCutoff();
         }
 
         public async Task SaveAsync()

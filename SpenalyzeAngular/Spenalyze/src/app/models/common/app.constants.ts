@@ -1,3 +1,5 @@
+import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+
 export const Months: string[] = [
     'January', 'February', 'March', 'April', 'May', 'June', 
     'July', 'August', 'September', 'October', 'November', 'December'
@@ -18,3 +20,28 @@ export const Months: string[] = [
     return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
   }
   
+  
+export function EmailValidator(): ValidatorFn {
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+    if (!value) {
+      return null;
+    }
+    const valid = emailRegex.test(value);
+    return valid ? null : { invalidEmail: true };
+  };
+}
+
+export function OrdinalFormat(num: number | undefined): string {
+  if (num == null || isNaN(num)) return '';
+
+  const suffixes = ['th', 'st', 'nd', 'rd'];
+  const v = Math.abs(num);
+  const n = v % 100;
+
+  const suffix = (n >= 11 && n <= 13) ? 'th' :
+    suffixes[(n % 10)] || 'th';
+
+  return `${num}${suffix}`;
+}
