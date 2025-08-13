@@ -33,11 +33,17 @@ export class BaseComponent implements OnInit, OnDestroy {
   public throwApiError(error: Error): null {
     this.isProcessing$.set(false);
     if (error instanceof HttpErrorResponse) {
-      if (error.status === 401) {
-        alert(`${error.error.Message}`);
-      } else {
-        console.log(error.message);
-        alert("Unable to connect API Server network");
+      switch (error.status) {
+        case 401:
+        case 500:
+          alert(`${error.error.Message}`);
+          console.error(error.error.Errors);
+          (error.error.Errors);
+          break;
+        default:
+          console.log(error.message);
+          alert('Unable to connect API Server network');
+          break;
       }
     }
     this.cancelDataSubscription();

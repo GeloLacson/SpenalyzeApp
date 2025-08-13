@@ -1,45 +1,51 @@
-<section class="section_wrapper flex flex-col">
-  
-  <div class="form-wrapper">
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col">
-      
-      <mat-toolbar color="primary" class="flex flex-col toolbar-center" >
-        <img src="assets/main-logo-transparent.png" alt="Spenalyzer Logo" class="navigation__link__icon" />
-        
-      </mat-toolbar>
+<section class="login-section flex flex-col items-center justify-center min-h-screen">
+  <div class="login-card">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="form-container">
+      <div class="branding">
+        <img src="assets/main-logo-transparent-bold.png" alt="Spenalyze Logo" class="logo" />
+      </div>
+      <div class="form-fields">
+        <span class="form-title">Sign-in your credentials</span>
 
-      <mat-card-content>
-        <span>LOGIN</span>
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" class="full-width">
           <mat-label>Username</mat-label>
-          <input type="text" matInput formControlName="strUsername" placeholder="Enter Username" />
+          <input matInput type="text" formControlName="strUsername" placeholder="Enter Username" />
           <mat-error><app-error-message [control]="loginForm.get('strUsername')"></app-error-message></mat-error>
         </mat-form-field>
 
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" class="full-width">
           <mat-label>Password</mat-label>
-          <input type="password" matInput formControlName="strPassword" placeholder="Enter Password" />
+          <input matInput type="password" formControlName="strPassword" placeholder="Enter Password" />
           <mat-error><app-error-message [control]="loginForm.get('strPassword')"></app-error-message></mat-error>
         </mat-form-field>
-        
-        <mat-checkbox formControlName="ysnRememberMe">
-          Remember Me
-        </mat-checkbox>
-        <button mat-flat-button class="login_button" type="submit" [disabled]="isProcessing$()">
-          @if(isProcessing$()){
-            <mat-spinner diameter="20" [strokeWidth]="3"></mat-spinner>
-          }
-          @else{
-            Login
-          }          
-        </button>
-      </mat-card-content>
 
-      <mat-card-footer>
-        <p style="padding-top: 1rem; text-align: center;">Don't have an account? <a routerLink="/register">Register</a>
-        </p>
-      </mat-card-footer>
+        <div class="extras">
+          <mat-checkbox formControlName="ysnRememberMe">Remember Me</mat-checkbox>
+          <a class="forgot-password" href="#">Forgot Password?</a>
+        </div>
+
+        <button mat-flat-button color="primary" class="login-button" type="submit" [disabled]="isProcessing$()">
+          @if(isProcessing$()) {
+            <mat-spinner diameter="20" [strokeWidth]="3"></mat-spinner>
+          } @else {
+            LOGIN
+          }
+        </button>
+      </div>
+
+      <div class="login-footer">
+        <p>Don't have an account? <a routerLink="/register">Register</a></p>
+      </div>
+
     </form>
   </div>
 </section>
+
 <router-outlet />
+
+
+<footer class="footer">
+    <div class="footer-content">
+      <span>&copy; {{ currentYear }} Spenalyze - Gelo Lacson. All rights reserved.</span>
+    </div>
+  </footer>

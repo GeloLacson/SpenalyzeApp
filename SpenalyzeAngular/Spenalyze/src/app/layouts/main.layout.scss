@@ -10,20 +10,24 @@
 
   .dashboard_toolbar {
     height: 64px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
     display: flex;
     align-items: center;
     position: fixed;
     z-index: 1000;
+    background-color: #1e1e1e;
+    color: white;
   }
 
-.sidenav-menu {
-  position: fixed;
-  top: 64px;
-  left: 0;
-  height: calc(100vh - 64px); 
-  z-index: 999; 
-}
+  .sidenav-menu {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    height: calc(100vh - 64px);
+    z-index: 999;
+    background-color: #151515;
+    color: white;
+  }
 
   .dashboard_toolbar_left {
     display: flex;
@@ -54,11 +58,12 @@ mat-sidenav a.mat-list-item:hover {
 }
 
 .mat-sidenav-content {
-    padding: 1.5rem;
-    background-color: #ffffff;
-    min-height: calc(100vh - 64px);
-    margin-top: 64px;
-    margin-bottom: 45px;
+  padding: 1.5rem;
+  background-color: #121212;
+  min-height: calc(100vh - 64px);
+  margin-top: 64px;
+  margin-bottom: 45px;
+  color: #e0e0e0;
 }
 
 .mat-list-item {
@@ -74,33 +79,63 @@ mat-sidenav a.mat-list-item:hover {
   display: flex;
   align-items: center;
   padding: 12px;
+  background-color: #1a1a1a;
+  color: #9ed75b;
 }
 
 .user-profile-pic {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  object-fit: cover; /* Make sure the profile picture is well-cropped */
+  object-fit: cover;
   margin-right: 10px;
 }
 
 .user-name {
   font-size: 16px;
   font-weight: 500;
-  color: #333; /* You can adjust color to match your design */
+  color: #9ed75b;
 }
 
 .content-card {
   padding: 20px;
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+  border: 1px solid rgba(158, 215, 91, 0.1);
 }
 
 .mat-mdc-table {
-  background-color: white !important;
+  background-color: #333 !important;
 }
 
-.mat-mdc-snack-bar-container .mdc-snackbar__label {
-  text-align: center;      
-  display: flex;
-  justify-content: center;  
-  align-items: center;   
+.custom-snackbar {
+  background-color: #333 !important;
+  color: #9ed75b;
+}
+  .mat-mdc-snack-bar-label {
+    color: #9ed75b;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+a.mat-list-item.active-link {
+  background-color: rgba(158, 215, 91, 0.2); // subtle green bg
+  border-left: 4px solid #9ed75b;
+  color: #9ed75b;
+}
+
+.dashboard_toolbar button:hover mat-icon {
+  color: #9ed75b;
+}
+
+.mat-menu-content {
+  background-color: #1f1f1f;
+  color: white;
+}
+
+.mat-menu-item:hover {
+  background-color: rgba(158, 215, 91, 0.1);
+  color: #9ed75b;
 }

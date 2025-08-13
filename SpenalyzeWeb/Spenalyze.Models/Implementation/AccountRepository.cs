@@ -51,9 +51,9 @@ namespace Spenalyze.Model
             
         }
 
-        public async Task<tblUserCutoff> GetLatestCutoff(Guid guiUserGuid)
+        public async Task<tblUserCutoff> GetLatestCutoff(Guid guiUserGuid, DateTime dtmIncomeDate)
         {
-            return await _context.tblUserCutOffs.OrderByDescending(co=>co.dtmCreatedDate).FirstOrDefaultAsync(co=>co.guiUserId == guiUserGuid) ?? new tblUserCutoff();
+            return await _context.tblUserCutOffs.Where(co=>co.dtmCreatedDate <= dtmIncomeDate).OrderByDescending(co=>co.dtmCreatedDate).FirstOrDefaultAsync(co=>co.guiUserId == guiUserGuid) ?? new tblUserCutoff();
         }
 
         public async Task SaveAsync()

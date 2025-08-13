@@ -110,11 +110,11 @@ namespace Spenalyze.BusinessLayer
             }
         }
 
-        public async Task<CutoffDto> GetLatestCutoff(Guid guiUserId)
+        public async Task<CutoffDto> GetLatestCutoff(Guid guiUserId, DateTime dtmIncomeDate)
         {
             try
             {
-                var tblUserCutoff = await _userRepository.GetLatestCutoff(guiUserId);
+                var tblUserCutoff = await _userRepository.GetLatestCutoff(guiUserId, dtmIncomeDate);
                 if (tblUserCutoff == null)
                     return new CutoffDto();
 

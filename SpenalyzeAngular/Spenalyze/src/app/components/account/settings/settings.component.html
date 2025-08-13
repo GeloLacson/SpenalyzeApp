@@ -5,7 +5,7 @@
     <mat-accordion multi>
         <mat-expansion-panel>
             <mat-expansion-panel-header>
-                <mat-panel-title>User Settings</mat-panel-title>
+                <mat-panel-title><h4>User Settings</h4></mat-panel-title>
             </mat-expansion-panel-header>
             <div class="expansion-content">
                 @if(isEditUserMode){
@@ -56,20 +56,20 @@
 
         <mat-expansion-panel>
             <mat-expansion-panel-header>
-                <mat-panel-title>Cutoff Settings</mat-panel-title>
+                <mat-panel-title><h4>Cutoff Settings</h4></mat-panel-title>
             </mat-expansion-panel-header>
             <div class="expansion-content">
                 @if(isEditCutoffMode){
                 <form [formGroup]="cutOffForm" (ngSubmit)="onSubmitCutoff()" class="flex flex-col form-container">
                     <mat-form-field appearance="outline">
                         <mat-label>Day of First Cutoff</mat-label>
-                        <input type="number" min="1" max="30" matInput placeholder="Enter from 1st to 15th of the month"
+                        <input type="number" min="1" max="15" matInput placeholder="Enter from 1st to 15th of the month"
                             formControlName="intFirstCutOff" />
                         <!-- <mat-error><app-error-message [control]="loginForm.get('strUsername')"></app-error-message></mat-error> -->
                     </mat-form-field>
                     <mat-form-field appearance="outline">
                         <mat-label>Day of Second Cutoff</mat-label>
-                        <input type="number" min="1" max="30" matInput
+                        <input type="number" min="16" max="30" matInput
                             placeholder="Enter Day from 16th to last day of the month"
                             formControlName="intSecondCutOff" />
                     </mat-form-field>

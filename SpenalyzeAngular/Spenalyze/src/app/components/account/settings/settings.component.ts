@@ -139,6 +139,7 @@ export class SettingsComponent extends BaseComponent {
     this.snackbar.open('Save Successful', '', {
       duration: 3000,
       verticalPosition: 'top',
+      panelClass: 'custom-snackbar'
     });
 
     this.isProcessing$.set(false);

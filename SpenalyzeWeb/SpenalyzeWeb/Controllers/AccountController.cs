@@ -25,7 +25,7 @@ namespace SpenalyzeWeb.Controllers
             try
             {
                 var user = await _accountBl.LoginAsync(loginDto);
-                var cutoff = await _accountBl.GetLatestCutoff(user.guiUserId);
+                var cutoff = await _accountBl.GetLatestCutoff(user.guiUserId, DateTime.Now);
                 return Ok(new APIResponseModel<object>
                 {
                     StatusCode = 200,
@@ -72,7 +72,7 @@ namespace SpenalyzeWeb.Controllers
             try
             {
                 var user = await _accountBl.AuthenticateAsync(token);
-                var cutoff = await _accountBl.GetLatestCutoff(user.guiUserId);
+                var cutoff = await _accountBl.GetLatestCutoff(user.guiUserId, DateTime.Now);
                 return Ok(new APIResponseModel<object>
                 {
                     StatusCode = 200,
@@ -132,7 +132,7 @@ namespace SpenalyzeWeb.Controllers
                     StatusCode = 500,
                     Success = false,
                     Message = "Error",
-                    Errors = new List<string> { ex.Message, ex.StackTrace, ex.InnerException?.Message },
+                    Errors = $"{ex.Message} / {ex.StackTrace} / {ex.InnerException?.Message}",
                     Timestamp = DateTime.UtcNow.ToString("o")
                 });
             }
@@ -183,7 +183,7 @@ namespace SpenalyzeWeb.Controllers
                     StatusCode = 500,
                     Success = false,
                     Message = "Error",
-                    Errors = new List<string> { ex.Message, ex.StackTrace, ex.InnerException?.Message },
+                    Errors = $"{ex.Message} / {ex.StackTrace} / {ex.InnerException?.Message}",
                     Timestamp = DateTime.UtcNow.ToString("o")
                 });
             }

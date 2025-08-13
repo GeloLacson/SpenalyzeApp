@@ -18,3 +18,17 @@ mat-expansion-panel {
   display: flex;
   gap: 10px; /* space between buttons */
 }
+
+.custom-snackbar {
+  background-color: #333 !important;
+  color: #9ed75b;
+}
+
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type=number] {
+    -moz-appearance: textfield;
+  }

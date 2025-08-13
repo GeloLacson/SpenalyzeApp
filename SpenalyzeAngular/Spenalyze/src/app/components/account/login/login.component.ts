@@ -110,6 +110,8 @@ export class LoginComponent extends BaseComponent {
     }
   }
 
+  public currentYear: number = new Date().getFullYear();
+
   override ngOnInit(): void {
     this.apiLoginUrl = this.apiEndpointService.getFullApiUrl('/account/login');
     this.checkRememberMe();

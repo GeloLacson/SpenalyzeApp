@@ -7,7 +7,7 @@
             <!-- site logo here  -->
             <div class="site_logo">
                 <a href="/">
-                    <img src="assets/spenalyze-logo.png" alt="Spenalyzer Logo" class="navigation__link__icon" />
+                    <img src="assets/main-logo-transparent.png" alt="Spenalyzer Logo" class="navigation__link__icon" />
                 </a>
             </div>
         </div>
@@ -40,8 +40,8 @@
     <mat-sidenav-container class="pt-[64px] h-[calc(100vh-64px)]">
         <mat-sidenav #drawer [mode]="sidenavMode" [(opened)]="isSidenavOpen" class="w-50 sidenav-menu">
             <mat-nav-list>
-                <a mat-list-item routerLink="/planner" (click)="onMenuClick()">Financial Planner</a>
-                <a mat-list-item routerLink="/income" (click)="onMenuClick()">Income Tracker</a>
+                <a mat-list-item routerLink="/planner" routerLinkActive="active-link" (click)="onMenuClick()">Financial Planner</a>
+                <a mat-list-item routerLink="/income" routerLinkActive="active-link" (click)="onMenuClick()">Income Tracker</a>
             </mat-nav-list>
         </mat-sidenav>
         <mat-sidenav-content class="p-4">

@@ -68,9 +68,9 @@ namespace SpenalyzeWeb.Controllers
                 {
                     StatusCode = 500,
                     Success = false,
-                    Message = "Error in creating income",
+                    Message = "Error in income data",
                     Data = null,
-                    Errors = new List<string> { ex.Message, ex.StackTrace, ex.InnerException?.Message },
+                    Errors = $"{ex.Message} / {ex.StackTrace} / {ex.InnerException?.Message}",
                     Timestamp = DateTime.UtcNow.ToString("o")
                 });
             }
@@ -114,7 +114,7 @@ namespace SpenalyzeWeb.Controllers
                     Success = false,
                     Message = "Error",
                     Data = null,
-                    Errors = new List<string> { ex.Message, ex.StackTrace, ex.InnerException?.Message },
+                    Errors = $"{ex.Message} / {ex.StackTrace} / {ex.InnerException?.Message}",
                     Timestamp = DateTime.UtcNow.ToString("o")
                 });
             }
@@ -159,7 +159,7 @@ namespace SpenalyzeWeb.Controllers
                     Success = false,
                     Message = "Error",
                     Data = null,
-                    Errors = new List<string> { ex.Message, ex.StackTrace, ex.InnerException?.Message },
+                    Errors = $"{ex.Message} / {ex.StackTrace} / {ex.InnerException?.Message}",
                     Timestamp = DateTime.UtcNow.ToString("o")
                 });
             }

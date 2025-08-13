@@ -25,12 +25,12 @@ namespace Spenalyze.BusinessLayer.Implementation
                 string strMonth = incomeDto.strMonth;
                 string strYear = incomeDto.strYear;
                 decimal dblAmount = incomeDto.dblAmount;
-                var cutoff = await _accountRepository.GetLatestCutoff(guiUserId);
+                var cutoff = await _accountRepository.GetLatestCutoff(guiUserId, incomeDto.dtmIncomeDate.Date);
                 if (cutoff == null) {
-                    throw new Exception("Cutoff should be setup before adding income");
+                    throw new Exception("Cutoff date should be before the date of income");
                 }
 
-                string cutoffPeriod = incomeDto.dtmIncomeDate.Day >= 1 && incomeDto.dtmIncomeDate.Day <= cutoff.int1stCutoffDay ? "1st Cutoff" : "2nd Cutoff";
+                string cutoffPeriod = await strGenerateCutoff(incomeDto.dtmIncomeDate, guiUserId);
                 var income = new tblIncome()
                 {
                     guiUserId = guiUserId,
@@ -54,8 +54,8 @@ namespace Spenalyze.BusinessLayer.Implementation
         {
             try
             {
-                var cutoff = await _accountRepository.GetLatestCutoff(guiUserId);
-                string cutoffPeriod = incomeDto.dtmIncomeDate.Day >= 1 && incomeDto.dtmIncomeDate.Day <= cutoff.int1stCutoffDay ? "1st Cutoff" : "2nd Cutoff";
+
+                string cutoffPeriod = await strGenerateCutoff(incomeDto.dtmIncomeDate, guiUserId);
                 incomeDto.strCutoff = cutoffPeriod;
 
                 await _incomeRepository.EditIncomeAsync(incomeDto);
@@ -70,6 +70,32 @@ namespace Spenalyze.BusinessLayer.Implementation
         public async Task<List<IncomeDto>> GetUserIncomes(Guid userId)
         {
             return await _incomeRepository.GetIncomeByUser(userId);
+        }
+
+        private async Task<string> strGenerateCutoff(DateTime dtmIncomeDate, Guid guiUserId)
+        {
+            try
+            {
+                var cutoff = await _accountRepository.GetLatestCutoff(guiUserId, dtmIncomeDate);
+                var dtm1stCutoffDate = new DateTime(dtmIncomeDate.Year, dtmIncomeDate.Month, cutoff.int1stCutoffDay);
+                var dtm2ndCutoffDate = new DateTime(dtmIncomeDate.Year, dtmIncomeDate.Month, cutoff.int2ndCutoffDay);
+                if (dtmIncomeDate.Date >= dtm2ndCutoffDate.Date.AddMonths(-1) && dtmIncomeDate.Date <= dtm1stCutoffDate)
+                {
+                    return "1st";
+                }
+                else if (dtmIncomeDate.Date > dtm1stCutoffDate && dtmIncomeDate.Date <= dtm2ndCutoffDate)
+                {
+                    return "2nd";
+                }
+                else
+                {
+                    return "1st";
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
     }
 }

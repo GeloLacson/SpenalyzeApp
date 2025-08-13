@@ -35,6 +35,7 @@ namespace Spenalyze.Models.Implementation
 
         public async Task<List<IncomeDto>> GetIncomeByUser(Guid userId)
         {
+
             var cutoff = await _context.tblUserCutOffs.Where(c => c.guiUserId == userId)
                 .OrderByDescending(c => c.dtmCreatedDate).FirstOrDefaultAsync();
 
@@ -43,31 +44,16 @@ namespace Spenalyze.Models.Implementation
                 throw new Exception("Cutoff settings not found for user.");
             }
 
-            var incomes = await _context.tblIncomes.Where(i => i.guiUserId == userId)
-                .OrderBy(i => i.dtmIncomeDate).ToListAsync();
-
-            var result = incomes.Select(i =>
-            {
-                int day = i.dtmIncomeDate.Day;
-                string cutoffLabel;
-
-                if (day <= cutoff.int1stCutoffDay)
-                    cutoffLabel = "1st";
-                else if (day <= cutoff.int2ndCutoffDay)
-                    cutoffLabel = "2nd";
-                else
-                    cutoffLabel = "1st";
-
-                return new IncomeDto
+            var result = await _context.tblIncomes.Where(i => i.guiUserId == userId)
+                .OrderBy(i => i.dtmIncomeDate).Select(i => new IncomeDto
                 {
                     intIncomeId = i.intIncomeId,
-                    strMonth = i.strMonth,
+                    strMonth = i.dtmIncomeDate.Day > cutoff.int2ndCutoffDay ? i.dtmIncomeDate.AddMonths(1).ToString("MMMM") : i.strMonth,
                     strYear = i.strYear,
-                    strCutoff = cutoffLabel,
+                    strCutoff = i.strCutOff,
                     dblAmount = i.dblAmount,
                     dtmIncomeDate = i.dtmIncomeDate
-                };
-            }).ToList();
+                }).ToListAsync();
 
             return result;
         }
