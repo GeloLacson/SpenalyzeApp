@@ -5,7 +5,7 @@ namespace Spenalyze.Model
     public interface IIncomeRepository
     {
         Task AddIncomeAsync(tblIncome income);
-        Task<List<IncomeDto>> GetIncomeByUser(Guid userId);
+        Task<List<IncomeDto>> GetIncomeByUser(Guid guiUserId, string strMonth, string strYear);
         Task EditIncomeAsync(IncomeDto income);
         Task SaveAsync();
     }

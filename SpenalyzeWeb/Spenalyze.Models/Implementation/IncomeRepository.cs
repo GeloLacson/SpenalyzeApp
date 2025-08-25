@@ -33,29 +33,46 @@ namespace Spenalyze.Models.Implementation
             await SaveAsync();
         }
 
-        public async Task<List<IncomeDto>> GetIncomeByUser(Guid userId)
+        public async Task<List<IncomeDto>> GetIncomeByUser(Guid guiUserId, string strMonth, string strYear)
         {
-
-            var cutoff = await _context.tblUserCutOffs.Where(c => c.guiUserId == userId)
-                .OrderByDescending(c => c.dtmCreatedDate).FirstOrDefaultAsync();
-
-            if (cutoff == null)
+            if (string.IsNullOrEmpty(strMonth) && string.IsNullOrEmpty(strYear))
             {
-                throw new Exception("Cutoff settings not found for user.");
-            }
+                var cutoff = await _context.tblUserCutOffs.Where(c => c.guiUserId == guiUserId)
+                    .OrderByDescending(c => c.dtmCreatedDate).FirstOrDefaultAsync();
 
-            var result = await _context.tblIncomes.Where(i => i.guiUserId == userId)
-                .OrderBy(i => i.dtmIncomeDate).Select(i => new IncomeDto
+                if (cutoff == null)
                 {
-                    intIncomeId = i.intIncomeId,
-                    strMonth = i.dtmIncomeDate.Day > cutoff.int2ndCutoffDay ? i.dtmIncomeDate.AddMonths(1).ToString("MMMM") : i.strMonth,
-                    strYear = i.strYear,
-                    strCutoff = i.strCutOff,
-                    dblAmount = i.dblAmount,
-                    dtmIncomeDate = i.dtmIncomeDate
-                }).ToListAsync();
+                    throw new Exception("Cutoff settings not found for user.");
+                }
 
-            return result;
+                var result = await _context.tblIncomes.Where(i => i.guiUserId == guiUserId)
+                    .OrderBy(i => i.dtmIncomeDate).Select(i => new IncomeDto
+                    {
+                        intIncomeId = i.intIncomeId,
+                        strMonth = i.dtmIncomeDate.Day > cutoff.int2ndCutoffDay ? i.dtmIncomeDate.AddMonths(1).ToString("MMMM") : i.strMonth,
+                        strYear = i.strYear,
+                        strCutoff = i.strCutOff,
+                        dblAmount = i.dblAmount,
+                        dtmIncomeDate = i.dtmIncomeDate
+                    }).ToListAsync();
+
+                return result;
+            }
+            else
+            {
+                var result = await _context.tblIncomes.Where(i => i.guiUserId == guiUserId 
+                && i.strMonth == strMonth
+                && i.strYear == strYear).Select(i => new IncomeDto
+                    {
+                        intIncomeId = i.intIncomeId,
+                        strMonth = i.strMonth,
+                        strYear = i.strYear,
+                        strCutoff = i.strCutOff,
+                        dblAmount = i.dblAmount,
+                        dtmIncomeDate = i.dtmIncomeDate
+                    }).ToListAsync();
+                return result;
+            }
         }
 
         public async Task SaveAsync()

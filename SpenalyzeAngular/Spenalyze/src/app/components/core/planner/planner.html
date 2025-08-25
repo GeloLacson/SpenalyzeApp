@@ -1,23 +1,25 @@
 <div class="allocation-container">
     <mat-card>
-        <mat-card-title>Allocation for:</mat-card-title>
-        <hr/>
-        <mat-form-field appearance="fill">
-            <mat-label>Month</mat-label>
-            <mat-select>
-                @for(month of months; track month){
-                <mat-option>{{month}}</mat-option>
-                }
-            </mat-select>
-        </mat-form-field>
-        <mat-form-field appearance="fill">
-            <mat-label>Year</mat-label>
-            <mat-select>
-                @for(year of years; track year){
-                <mat-option>{{year}}</mat-option>
-                }
-            </mat-select>
-        </mat-form-field>
+        <form [formGroup]="plannerForm">
+            <mat-card-title>Allocation for:</mat-card-title>
+            <hr />
+            <mat-form-field appearance="fill">
+                <mat-label>Month</mat-label>
+                <mat-select formControlName="strMonth">
+                    @for(month of months; track month){
+                    <mat-option [value]="month">{{month}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Year</mat-label>
+                <mat-select formControlName="strYear">
+                    @for(year of years; track year){
+                    <mat-option [value]="year">{{year}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </form>
     </mat-card>
     <mat-card>
         test

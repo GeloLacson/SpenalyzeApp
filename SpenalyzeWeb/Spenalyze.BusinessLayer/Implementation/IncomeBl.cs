@@ -67,9 +67,9 @@ namespace Spenalyze.BusinessLayer.Implementation
             }
         }
 
-        public async Task<List<IncomeDto>> GetUserIncomes(Guid userId)
+        public async Task<List<IncomeDto>> GetIncomeByUser(Guid guiUserId, string strMonth, string strYear)
         {
-            return await _incomeRepository.GetIncomeByUser(userId);
+            return await _incomeRepository.GetIncomeByUser(guiUserId, strMonth, strYear);
         }
 
         private async Task<string> strGenerateCutoff(DateTime dtmIncomeDate, Guid guiUserId)
@@ -77,6 +77,10 @@ namespace Spenalyze.BusinessLayer.Implementation
             try
             {
                 var cutoff = await _accountRepository.GetLatestCutoff(guiUserId, dtmIncomeDate);
+                if (cutoff == null)
+                {
+                    throw new Exception("Cutoff date should be before the date of income");
+                }
                 var dtm1stCutoffDate = new DateTime(dtmIncomeDate.Year, dtmIncomeDate.Month, cutoff.int1stCutoffDay);
                 var dtm2ndCutoffDate = new DateTime(dtmIncomeDate.Year, dtmIncomeDate.Month, cutoff.int2ndCutoffDay);
                 if (dtmIncomeDate.Date >= dtm2ndCutoffDate.Date.AddMonths(-1) && dtmIncomeDate.Date <= dtm1stCutoffDate)

@@ -21,14 +21,14 @@ namespace SpenalyzeWeb.Controllers
             _incomeBl = incomeBl;
         }
         [HttpGet("getuserincome")]
-        public async Task<IActionResult> GetUserIncome()
+        public async Task<IActionResult> GetUserIncome([FromQuery] string? strMonth, [FromQuery] string? strYear)
         {
             try
             {
                 guidString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 if (Guid.TryParse(guidString, out Guid guid))
                 {
-                    var userIncomes = await _incomeBl.GetUserIncomes(guid);
+                    var userIncomes = await _incomeBl.GetIncomeByUser(guid, strMonth, strYear);
                     var groupedIncome = userIncomes.GroupBy(
                         income => new { income.strMonth, income.strYear, income.strCutoff },
                         income => income,
