@@ -21,7 +21,12 @@ import { AuthenticateService } from '../../../services/authentication/authentica
 import { HttpErrorResponse } from '@angular/common/http';
 import { MaterialModule } from '../../../libraries/material.module';
 import { BaseComponent } from '../../base/base.component';
-import { Months, generateYears } from '../../../models/common/app.constants';
+import { CurrencyPipe } from '@angular/common';
+import {
+  Months,
+  generateYears,
+  IncomeCategory,
+} from '../../../models/common/app.constants';
 import { groupedIncome } from '../../../models/core/income.interface';
 
 @Component({
@@ -29,18 +34,37 @@ import { groupedIncome } from '../../../models/core/income.interface';
   imports: [MaterialModule, ReactiveFormsModule],
   templateUrl: './planner.html',
   styleUrls: ['./planner.scss'],
+  providers: [CurrencyPipe]
 })
 export class PlannerComponent extends BaseComponent implements OnInit {
-  private apiGetIncomeAllocationUrl: string = '';
-
   public months = Months;
   public years = generateYears();
+  public currentIncome: groupedIncome[] | null = null;
+  public allocations = IncomeCategory;
+  public income1st: number = 0.0;
+  public income2nd: number = 0.0;
+
+  private apiIncomeGetUrl: string = '';
+  private fb = inject(FormBuilder);
+  private currencyPipe = inject(CurrencyPipe);
 
   constructor() {
     super();
   }
 
-  private apiIncomeGetUrl: string = '';
+  public CalculateAmount(percentage: number, base: number): string | null {
+    const amount = (percentage / 100) * base;
+    return this.currencyPipe.transform(amount, 'PHP', 'symbol', '1.2-2');
+  }
+
+  public GetTotalAmount(dblTotalAmount: string | undefined): number {
+    return Number(dblTotalAmount) ?? 0.0;
+  }
+
+  public plannerForm = this.fb.nonNullable.group({
+    strMonth: ['', Validators.required],
+    strYear: ['', Validators.required],
+  });
 
   public override ngOnInit(): void {
     this.apiIncomeGetUrl = this.apiEndpointService.getFullApiUrl(
@@ -63,13 +87,6 @@ export class PlannerComponent extends BaseComponent implements OnInit {
       .subscribe();
   }
 
-  private fb = inject(FormBuilder);
-
-  public plannerForm = this.fb.nonNullable.group({
-    strMonth: ['', Validators.required],
-    strYear: ['', Validators.required],
-  });
-
   private generateIncome(data: HttpParamValueInterface): Observable<any> {
     localStorage.getItem('auth_token');
     return this.apiEndpointService.executeQuery<{ income: groupedIncome[] }>(
@@ -82,10 +99,6 @@ export class PlannerComponent extends BaseComponent implements OnInit {
   }
 
   private loadIncome(data: groupedIncome[]) {
-    data.forEach((income, index) => {
-      alert(
-        `test ${income.strMonth} ${income.strYear} - ${income.dblTotalAmount}`
-      );
-    });
+    this.currentIncome = data;
   }
 }
