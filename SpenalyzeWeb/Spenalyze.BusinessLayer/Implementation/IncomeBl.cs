@@ -59,12 +59,19 @@ namespace Spenalyze.BusinessLayer.Implementation
                 incomeDto.strCutoff = cutoffPeriod;
 
                 await _incomeRepository.EditIncomeAsync(incomeDto);
+                await _incomeRepository.SaveAsync();
                 return incomeDto;
             }
             catch (Exception ex)
             {
                 throw ex;
             }
+        }
+
+        public async Task SaveIncomeAllocationAsync(List<IncomeAllocationDto> allocations)
+        {
+            await _incomeRepository.SaveIncomeAllocationAsync(allocations);
+            await _incomeRepository.SaveAsync();
         }
 
         public async Task<List<IncomeDto>> GetIncomeByUser(Guid guiUserId, string strMonth, string strYear)

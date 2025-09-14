@@ -22,12 +22,12 @@
         </form>
     </mat-card>
     <mat-card>
-        <table mat-table [dataSource]="allocations">
+        <table mat-table [dataSource]="allocations" [formGroup]="incomeAllocationForm">
             <ng-container matColumnDef="category">
                 <th mat-header-cell *matHeaderCellDef> Category </th>
                 <td mat-cell *matCellDef="let element"> {{element.category}} </td>
             </ng-container>
-                        <ng-container matColumnDef="percentage">
+            <ng-container matColumnDef="percentage">
                 <th mat-header-cell *matHeaderCellDef> Allocation (%) </th>
                 <td mat-cell *matCellDef="let element">
                     {{element.percentage}}%

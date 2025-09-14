@@ -1,17 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
-import { catchError, finalize, map, Observable, of, Subscription } from 'rxjs';
-import { userData } from '../../../models/authentication/user.interface';
+import { catchError, finalize, map, of } from 'rxjs';
 import { MaterialModule } from '../../../libraries/material.module';
-import { AuthenticateService } from '../../../services/authentication/authenticate.service';
 import { ErrorMessageComponent } from '../../../libraries/error.component';
-import {
-  ApiResponse,
-  HttpParamValueInterface,
-} from '../../../models/common/api.interface';
+import { ApiResponse } from '../../../models/common/api.interface';
 import { BaseComponent } from '../../base/base.component';
+import { LoginService } from '../../../services/login/login.service';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -31,48 +27,10 @@ export class LoginComponent extends BaseComponent {
     super();
   }
   private fb = inject(FormBuilder);
-  private authService = inject(AuthenticateService);
   private router = inject(Router);
+  private loginService = inject(LoginService);
 
   private apiLoginUrl: string = '';
-
-  private loadUserAuthentication(response: userData): void {
-    if (response) {
-      this.authService.Login(<userData>response);
-    } else {
-      this.authService.Logout();
-      alert('Error occured while trying to make an API Call');
-    }
-  }
-
-  private loadUserAuthenticationComplete(): void {
-    this.isProcessing$.set(false);
-    this.cancelDataSubscription();
-    this.router.navigate(['/']);
-  }
-
-  private authenticateUser(data: HttpParamValueInterface): Observable<any> {
-    return this.apiEndpointService.executeQuery<any>(
-      'post',
-      this.apiLoginUrl,
-      data
-    );
-  }
-
-  private checkRememberMe() {
-    const rememberedUsername = localStorage.getItem('strUsername');
-    const rememberedPassword = localStorage.getItem('strPassword');
-    const rememberMe = localStorage.getItem('ysnRememberMe') === 'true';
-
-    if (rememberMe && rememberedUsername) {
-      // Pre-fill the form with saved username and password
-      this.loginForm.patchValue({
-        strUsername: rememberedUsername,
-        strPassword: rememberedPassword ?? '',
-        ysnRememberMe: true,
-      });
-    }
-  }
 
   public loginForm = this.fb.nonNullable.group({
     strUsername: ['', Validators.required],
@@ -84,27 +42,19 @@ export class LoginComponent extends BaseComponent {
     this.isProcessing$.set(true);
     this.loginForm.markAllAsTouched();
     if (this.loginForm.valid) {
-      const formData = this.loginForm.value;
-      this.dataSubscription = this.authenticateUser(
-        <HttpParamValueInterface>this.loginForm.getRawValue()
-      )
+      this.dataSubscription = this.loginService
+        .validateUserLogin(this.loginForm, this.apiLoginUrl)
         .pipe(
-          map((res: ApiResponse) => this.loadUserAuthentication(res.Data)),
-          finalize(() => this.loadUserAuthenticationComplete()),
-          catchError((error: Error) =>
-            of(this.throwApiError(error))
-          )
-        )
-        .subscribe();
-      if (formData.ysnRememberMe) {
-        localStorage.setItem('strUsername', formData.strUsername ?? '');
-        localStorage.setItem('strPassword', formData.strPassword ?? '');
-        localStorage.setItem('ysnRememberMe', 'true');
-      } else {
-        localStorage.removeItem('strUsername');
-        localStorage.removeItem('strPassword');
-        localStorage.removeItem('ysnRememberMe');
-      }
+          map((res: ApiResponse) =>
+            this.loginService.authenticateUser(res.Data)
+          ),
+          finalize(() => {
+            this.isProcessing$.set(false);
+            this.cancelDataSubscription();
+            this.router.navigate(['/']);
+          }),
+          catchError((error: Error) => of(this.throwApiError(error)))
+        ).subscribe();
     } else {
       this.isProcessing$.set(false);
     }
@@ -114,6 +64,6 @@ export class LoginComponent extends BaseComponent {
 
   override ngOnInit(): void {
     this.apiLoginUrl = this.apiEndpointService.getFullApiUrl('/account/login');
-    this.checkRememberMe();
+    this.loginService.checkRememberMe(this.loginForm);
   }
 }

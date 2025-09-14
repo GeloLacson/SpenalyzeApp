@@ -14,3 +14,12 @@ export interface groupedIncome {
   dblTotalAmount: string;
   Details: income[];
 }
+
+export interface IncomeAllocation {
+  intIncomeAllocationId: number | null;
+  guiUserId: string;
+  strAllocationCategory: string;
+  intIncomeId: number;
+  strCutOff: string;
+  dblAmount: string;
+}

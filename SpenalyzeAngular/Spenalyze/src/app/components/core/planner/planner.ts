@@ -66,6 +66,10 @@ export class PlannerComponent extends BaseComponent implements OnInit {
     strYear: ['', Validators.required],
   });
 
+  public incomeAllocationForm = this.fb.nonNullable.group({
+    
+  })
+
   public override ngOnInit(): void {
     this.apiIncomeGetUrl = this.apiEndpointService.getFullApiUrl(
       '/income/getuserincome'

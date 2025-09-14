@@ -76,6 +76,37 @@ namespace SpenalyzeWeb.Controllers
             }
 
         }
+
+        [HttpPost("saveincomeallocation")]
+        public async Task<IActionResult> SaveIncomeAllocation(List<IncomeAllocationDto> allocations)
+        {
+            try
+            {
+                await _incomeBl.SaveIncomeAllocationAsync(allocations);
+                return Ok (new APIResponseModel<object>
+                {
+                    StatusCode = 200,
+                    Success = true,
+                    Message = "",
+                    Data = allocations,
+                    Errors = null,
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new APIResponseModel<object>
+                {
+                    StatusCode = 500,
+                    Success = false,
+                    Message = "Error",
+                    Data = null,
+                    Errors = $"{ex.Message} / {ex.StackTrace} / {ex.InnerException?.Message}",
+                    Timestamp = DateTime.UtcNow.ToString("o")
+                });
+            }
+        }
+
         [HttpPost("addincome")]
         public async Task<IActionResult> AddIncome(IncomeDto incomeDto)
         {

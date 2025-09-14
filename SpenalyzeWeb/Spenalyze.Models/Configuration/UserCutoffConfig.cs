@@ -12,7 +12,6 @@ namespace Spenalyze.Model
                 .WithMany(uc => uc.tblUserCutoffs)
                 .HasForeignKey(i => i.guiUserId)
                 .OnDelete(DeleteBehavior.Cascade);
-            builder.HasIndex(i => i.guiUserId).IsUnique();
             builder.HasKey(i => i.intUserCutoffId);
         }
     }

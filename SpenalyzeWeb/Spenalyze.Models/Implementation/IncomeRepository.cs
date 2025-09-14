@@ -1,7 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using Spenalyze.Model;
-using System;
-using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -30,7 +30,21 @@ namespace Spenalyze.Models.Implementation
             incomeSelected.strYear = income.strYear;
             incomeSelected.strCutOff = income.strCutoff;
             incomeSelected.dblAmount = income.dblAmount;
-            await SaveAsync();
+        }
+
+        public async Task SaveIncomeAllocationAsync(List<IncomeAllocationDto> allocations)
+        {
+            var dataTable = ToDataTable(allocations);
+
+            using var command = new SqlCommand("sp_SaveOrUpdateIncomeAllocations")
+            {
+                CommandType = CommandType.StoredProcedure,
+            };
+
+            var param = command.Parameters.AddWithValue("@Allocations", allocations);
+            param.SqlDbType = SqlDbType.Structured;
+            param.TypeName = "dbo.udt_Allocations";
+            await command.ExecuteNonQueryAsync();
         }
 
         public async Task<List<IncomeDto>> GetIncomeByUser(Guid guiUserId, string strMonth, string strYear)
@@ -78,6 +92,31 @@ namespace Spenalyze.Models.Implementation
         public async Task SaveAsync()
         {
             await _context.SaveChangesAsync();
+        }
+
+        private DataTable ToDataTable(List<IncomeAllocationDto> allocations)
+        {
+            var table = new DataTable();
+            table.Columns.Add("intIncomeAllocationId", typeof(int));
+            table.Columns.Add("guiUserId", typeof(Guid));
+            table.Columns.Add("strAllocationCategory", typeof(string));
+            table.Columns.Add("intIncomeId", typeof(int));
+            table.Columns.Add("strCutOff", typeof(string));
+            table.Columns.Add("dblPercentAllocation", typeof(string));
+
+            foreach (var item in allocations)
+            {
+                table.Rows.Add(
+                    item.intIncomeAllocationId ?? 0,
+                    item.guiUserId,
+                    item.strAllocationCategory,
+                    item.intIncomeId,
+                    item.strCutOff,
+                    item.dblPercentAllocation
+                );
+            }
+
+            return table;
         }
 
     }

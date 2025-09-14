@@ -13,6 +13,7 @@ namespace Spenalyze.Model
             modelBuilder.ApplyConfiguration(new UserConfig());
             modelBuilder.ApplyConfiguration(new IncomeConfig());
             modelBuilder.ApplyConfiguration(new UserCutoffConfig());
+            modelBuilder.ApplyConfiguration(new IncomeAllocationConfig());
 
             base.OnModelCreating(modelBuilder);
         }
@@ -20,6 +21,7 @@ namespace Spenalyze.Model
         public DbSet<tblUserCredentials> tblUserCredentials { get; set; }
         public DbSet<tblIncome> tblIncomes { get; set; }
         public DbSet<tblUserCutoff> tblUserCutOffs { get; set; }
+        public DbSet<tblIncomeAllocation> tblIncomeAllocations { get; set; }
 
     }
 }

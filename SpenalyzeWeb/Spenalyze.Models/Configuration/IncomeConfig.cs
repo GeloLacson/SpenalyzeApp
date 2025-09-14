@@ -12,7 +12,6 @@ namespace Spenalyze.Model
                 .WithMany(i => i.tblIncomes)
                 .HasForeignKey(i => i.guiUserId)
                 .OnDelete(DeleteBehavior.Cascade);
-            builder.HasIndex(i => i.guiUserId).IsUnique();
             builder.HasKey(i=>i.intIncomeId);
         }
     }

@@ -14,6 +14,7 @@ namespace Spenalyze.Model
 
         public virtual tblUserCredentials tblUserCredentials { get; set; }
         public virtual ICollection<tblIncome> tblIncomes { get; set; }
+        public virtual ICollection<tblIncomeAllocation> tblIncomeAllocations { get; set; }
         public virtual ICollection<tblUserCutoff> tblUserCutoffs { get; set; }
 
     }

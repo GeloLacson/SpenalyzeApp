@@ -11,5 +11,6 @@
         public DateTime dtmIncomeDate{ get; set; }
 
         public virtual tblUser tblUser { get; set; }
+        public virtual ICollection<tblIncomeAllocation> tblIncomeAllocations { get; set; }
     }
 }
