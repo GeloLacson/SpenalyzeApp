@@ -32,7 +32,7 @@ export class SettingsComponent extends BaseComponent {
     super();
   }
   private fb = inject(FormBuilder);
-  private settingsService = inject(SettingsService);
+  public settingsService = inject(SettingsService);
   private apiSaveUserUrl: string = '';
   private apiSaveCutoffUrl: string = '';
 
@@ -64,8 +64,6 @@ export class SettingsComponent extends BaseComponent {
     ],
   });
 
-  public isEditUserMode = false;
-  public isEditCutoffMode = false;
   public authService = inject(AuthenticateService);
   public ordinalFirstCutoff: string = '';
   public ordinalSecondCutoff: string = '';
@@ -128,7 +126,7 @@ export class SettingsComponent extends BaseComponent {
         strLastname: user.strLastname,
         strEmail: user.strEmail,
       });
-      this.isEditUserMode = false;
+      this.settingsService.isEditUserMode = false;
     }
   }
 
@@ -139,19 +137,11 @@ export class SettingsComponent extends BaseComponent {
         intFirstCutOff: cutoff.intFirstCutOff,
         intSecondCutOff: cutoff.intSecondCutOff,
       });
-      this.isEditCutoffMode = false;
+      this.settingsService.isEditCutoffMode = false;
       this.ordinalFirstCutoff =
         OrdinalFormat(cutoff.intFirstCutOff) ?? '';
       this.ordinalSecondCutoff =
         OrdinalFormat(cutoff.intSecondCutOff) ?? '';
     }
-  }
-
-  public toggleEditUserMode() {
-    this.isEditUserMode = !this.isEditUserMode;
-  }
-
-  public toggleEditCutoffMode() {
-    this.isEditCutoffMode = !this.isEditCutoffMode;
   }
 }

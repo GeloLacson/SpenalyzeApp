@@ -12,6 +12,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class SettingsService {
   public apiEndpointService = inject(ApiEndpointService);
   public authService = inject(AuthenticateService);
+  public isEditUserMode = false;
+  public isEditCutoffMode = false;
   private snackbar = inject(MatSnackBar);
 
   constructor() {}
@@ -59,5 +61,13 @@ export class SettingsService {
       panelClass: 'custom-snackbar',
     });
     this.authService._user.set(user);
+  }
+
+   public toggleEditUserMode() {
+    this.isEditUserMode = !this.isEditUserMode;
+  }
+
+  public toggleEditCutoffMode() {
+    this.isEditCutoffMode = !this.isEditCutoffMode;
   }
 }

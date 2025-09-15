@@ -8,7 +8,7 @@
                 <mat-panel-title><h4>User Settings</h4></mat-panel-title>
             </mat-expansion-panel-header>
             <div class="expansion-content">
-                @if(isEditUserMode){
+                @if(settingsService.isEditUserMode){
                 <form [formGroup]="userForm" (ngSubmit)="onSubmitUser()" class="flex flex-col form-container">
                     <mat-form-field appearance="outline">
                         <mat-label>First Name</mat-label>
@@ -32,7 +32,7 @@
                             Save
                             }
                         </button>
-                        <button mat-stroked-button type="button" (click)="toggleEditUserMode()">Cancel</button>
+                        <button mat-stroked-button type="button" (click)="settingsService.toggleEditUserMode()">Cancel</button>
                     </div>
                 </form>
                 }
@@ -45,7 +45,7 @@
                         <p>Lastname: {{ userForm.get('strLastname')?.value }}</p>
                         <p>Email: {{ userForm.get('strEmail')?.value }}</p>
                     </div>
-                    <div><button mat-icon-button (click)="toggleEditUserMode()">
+                    <div><button mat-icon-button (click)="settingsService.toggleEditUserMode()">
                             <mat-icon>edit</mat-icon>
                         </button>
                     </div>
@@ -59,7 +59,7 @@
                 <mat-panel-title><h4>Cutoff Settings</h4></mat-panel-title>
             </mat-expansion-panel-header>
             <div class="expansion-content">
-                @if(isEditCutoffMode){
+                @if(settingsService.isEditCutoffMode){
                 <form [formGroup]="cutOffForm" (ngSubmit)="onSubmitCutoff()" class="flex flex-col form-container">
                     <mat-form-field appearance="outline">
                         <mat-label>Day of First Cutoff</mat-label>
@@ -83,7 +83,7 @@
                             }
                         </button>
                         <button mat-stroked-button class="login_button" type="button"
-                            (click)="toggleEditCutoffMode()">Cancel</button>
+                            (click)="settingsService.toggleEditCutoffMode()">Cancel</button>
                     </div>
                 </form>
                 }
@@ -96,7 +96,7 @@
                         <p>1st Cutoff: {{ this.ordinalFirstCutoff }}</p>
                         <p>2nd Cutoff: {{ this.ordinalSecondCutoff }}</p>
                     </div>
-                    <div><button mat-icon-button (click)="toggleEditCutoffMode()">
+                    <div><button mat-icon-button (click)="settingsService.toggleEditCutoffMode()">
                             <mat-icon>edit</mat-icon>
                         </button>
                     </div>

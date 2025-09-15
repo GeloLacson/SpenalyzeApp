@@ -5,7 +5,6 @@ import {
 } from '../../models/common/api.interface';
 import { catchError, finalize, map, Observable, of, Subscription } from 'rxjs';
 import { ApiEndpointService } from '../common/api-endpoint.service';
-import { FormGroup } from '@angular/forms';
 import { AuthenticateService } from '../authentication/authenticate.service';
 import { userData } from '../../models/authentication/user.interface';
 
@@ -42,20 +41,6 @@ export class LoginService {
     apiLoginUrl: string
   ): Observable<any> {
     return this.apiEndpointService.executeQuery<any>('post', apiLoginUrl, data);
-  }
-
-  public checkRememberMe(loginForm: FormGroup) {
-    const rememberedUsername = localStorage.getItem('strUsername');
-    const rememberedPassword = localStorage.getItem('strPassword');
-    const rememberMe = localStorage.getItem('ysnRememberMe') === 'true';
-
-    if (rememberMe && rememberedUsername) {
-      loginForm.patchValue({
-        strUsername: rememberedUsername,
-        strPassword: rememberedPassword ?? '',
-        ysnRememberMe: true,
-      });
-    }
   }
 
   public authenticateUser(response: userData): void {

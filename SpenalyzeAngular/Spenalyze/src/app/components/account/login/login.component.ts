@@ -64,6 +64,20 @@ export class LoginComponent extends BaseComponent {
 
   override ngOnInit(): void {
     this.apiLoginUrl = this.apiEndpointService.getFullApiUrl('/account/login');
-    this.loginService.checkRememberMe(this.loginForm);
+    this.checkRememberMe();
+  }
+
+  public checkRememberMe() {
+    const rememberedUsername = localStorage.getItem('strUsername');
+    const rememberedPassword = localStorage.getItem('strPassword');
+    const rememberMe = localStorage.getItem('ysnRememberMe') === 'true';
+
+    if (rememberMe && rememberedUsername) {
+      this.loginForm.patchValue({
+        strUsername: rememberedUsername,
+        strPassword: rememberedPassword ?? '',
+        ysnRememberMe: true,
+      });
+    }
   }
 }
