@@ -19,14 +19,12 @@ export class LoginService {
   constructor() {}
 
   public validateUserLogin(
-    loginForm: FormGroup,
+    loginData: any,
     apiLoginUrl: string
   ): Observable<any> {
-    const formData = loginForm.value;
-
-    if (formData.ysnRememberMe) {
-      localStorage.setItem('strUsername', formData.strUsername ?? '');
-      localStorage.setItem('strPassword', formData.strPassword ?? '');
+    if (loginData.ysnRememberMe) {
+      localStorage.setItem('strUsername', loginData.strUsername ?? '');
+      localStorage.setItem('strPassword', loginData.strPassword ?? '');
       localStorage.setItem('ysnRememberMe', 'true');
     } else {
       localStorage.removeItem('strUsername');
@@ -34,7 +32,7 @@ export class LoginService {
       localStorage.removeItem('ysnRememberMe');
     }
     return this.login(
-      <HttpParamValueInterface>loginForm.getRawValue(),
+      <HttpParamValueInterface>loginData,
       apiLoginUrl
     );
   }

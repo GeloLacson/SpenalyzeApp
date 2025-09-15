@@ -2,8 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MaterialModule } from '../../../libraries/material.module';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { ErrorMessageComponent } from '../../../libraries/error.component';
 import { Observable, map, of, finalize, catchError } from 'rxjs';
 import {
   EmailValidator,
@@ -16,6 +14,7 @@ import {
 import { BaseComponent } from '../../base/base.component';
 import { AuthenticateService } from '../../../services/authentication/authenticate.service';
 import { cutoff, user } from '../../../models/authentication/user.interface';
+import { SettingsService } from '../../../services/account/settings.service';
 
 @Component({
   selector: 'app-user-settings',
@@ -23,8 +22,7 @@ import { cutoff, user } from '../../../models/authentication/user.interface';
   imports: [
     ReactiveFormsModule,
     MaterialModule,
-    CommonModule,
-    ErrorMessageComponent,
+    CommonModule
   ],
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.scss'],
@@ -34,7 +32,7 @@ export class SettingsComponent extends BaseComponent {
     super();
   }
   private fb = inject(FormBuilder);
-  private snackbar = inject(MatSnackBar);
+  private settingsService = inject(SettingsService);
   private apiSaveUserUrl: string = '';
   private apiSaveCutoffUrl: string = '';
 
@@ -76,12 +74,18 @@ export class SettingsComponent extends BaseComponent {
 
     this.userForm.markAllAsTouched();
     if (this.userForm.valid) {
-      this.dataSubscription = this.saveUserInfo(
-        <HttpParamValueInterface>this.userForm.getRawValue()
+      this.dataSubscription = this.settingsService.saveUserInfo(
+        <HttpParamValueInterface>this.userForm.getRawValue(),
+        this.apiSaveUserUrl,
+        this.authToken
       )
         .pipe(
-          map((res: ApiResponse<user>) => this.saveUserSuccessful(res.Data)),
-          finalize(() => this.apiComplete()),
+          map((res: ApiResponse<user>) => {
+            this.isProcessing$.set(false);
+            this.settingsService.saveUserSuccessful(res.Data);
+            this.loadUser();
+          }),
+          finalize(() => this.cancelDataSubscription()),
           catchError((error: Error) => of(this.throwApiError(error)))
         )
         .subscribe();
@@ -95,67 +99,25 @@ export class SettingsComponent extends BaseComponent {
 
     this.cutOffForm.markAllAsTouched();
     if (this.cutOffForm.valid) {
-      this.dataSubscription = this.saveCutOff(
-        <HttpParamValueInterface>this.cutOffForm.getRawValue()
+      this.dataSubscription = this.settingsService.saveCutOff(
+        <HttpParamValueInterface>this.cutOffForm.getRawValue(),
+        this.apiSaveCutoffUrl,
+        this.authToken
       )
         .pipe(
-          map((res: ApiResponse<cutoff>) =>
-            this.saveCutoffSuccessful(res.Data)
+          map((res: ApiResponse<cutoff>) => {
+            this.settingsService.saveCutoffSuccessful(res.Data)
+            this.isProcessing$.set(false);
+            this.loadCutoff();
+          }
           ),
-          finalize(() => this.apiComplete()),
+          finalize(() => this.cancelDataSubscription()),
           catchError((error: Error) => of(this.throwApiError(error)))
         )
         .subscribe();
     } else {
       this.isProcessing$.set(false);
     }
-  }
-
-  private saveUserInfo(data: HttpParamValueInterface): Observable<any> {
-    return this.apiEndpointService.executeQuery<any>(
-      'put',
-      this.apiSaveUserUrl,
-      data,
-      null,
-      this.authToken
-    );
-  }
-
-  private saveCutOff(data: HttpParamValueInterface): Observable<any> {
-    return this.apiEndpointService.executeQuery<any>(
-      'post',
-      this.apiSaveCutoffUrl,
-      data,
-      null,
-      this.authToken
-    );
-  }
-
-  private apiComplete(): void {
-    this.cancelDataSubscription();
-  }
-
-  private saveUserSuccessful(user: user): void {
-    this.snackbar.open('Save Successful', '', {
-      duration: 3000,
-      verticalPosition: 'top',
-      panelClass: 'custom-snackbar'
-    });
-
-    this.isProcessing$.set(false);
-    this.authService._user.set(user);
-    this.loadUser();
-  }
-
-  private saveCutoffSuccessful(cutoff: cutoff): void {
-    this.snackbar.open('Save Successful', '', {
-      duration: 3000,
-      verticalPosition: 'top',
-    });
-
-    this.isProcessing$.set(false);
-    this.authService._cutoff.set(cutoff);
-    this.loadCutoff();
   }
 
   private loadUser() {

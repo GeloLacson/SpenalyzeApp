@@ -7,7 +7,7 @@ import { MaterialModule } from '../../../libraries/material.module';
 import { ErrorMessageComponent } from '../../../libraries/error.component';
 import { ApiResponse } from '../../../models/common/api.interface';
 import { BaseComponent } from '../../base/base.component';
-import { LoginService } from '../../../services/login/login.service';
+import { LoginService } from '../../../services/account/login.service';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -43,7 +43,7 @@ export class LoginComponent extends BaseComponent {
     this.loginForm.markAllAsTouched();
     if (this.loginForm.valid) {
       this.dataSubscription = this.loginService
-        .validateUserLogin(this.loginForm, this.apiLoginUrl)
+        .validateUserLogin(this.loginForm.getRawValue(), this.apiLoginUrl)
         .pipe(
           map((res: ApiResponse) =>
             this.loginService.authenticateUser(res.Data)
