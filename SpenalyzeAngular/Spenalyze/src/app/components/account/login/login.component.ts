@@ -30,8 +30,6 @@ export class LoginComponent extends BaseComponent {
   private router = inject(Router);
   private loginService = inject(LoginService);
 
-  private apiLoginUrl: string = '';
-
   public loginForm = this.fb.nonNullable.group({
     strUsername: ['', Validators.required],
     strPassword: ['', Validators.required],
@@ -43,7 +41,7 @@ export class LoginComponent extends BaseComponent {
     this.loginForm.markAllAsTouched();
     if (this.loginForm.valid) {
       this.dataSubscription = this.loginService
-        .validateUserLogin(this.loginForm.getRawValue(), this.apiLoginUrl)
+        .validateUserLogin(this.loginForm.getRawValue())
         .pipe(
           map((res: ApiResponse) =>
             this.loginService.authenticateUser(res.Data)
@@ -63,7 +61,6 @@ export class LoginComponent extends BaseComponent {
   public currentYear: number = new Date().getFullYear();
 
   override ngOnInit(): void {
-    this.apiLoginUrl = this.apiEndpointService.getFullApiUrl('/account/login');
     this.checkRememberMe();
   }
 

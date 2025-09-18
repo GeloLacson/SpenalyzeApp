@@ -20,12 +20,11 @@ export class SettingsService {
 
   public saveCutOff(
     data: HttpParamValueInterface,
-    url: string,
     authToken: string | null
   ): Observable<any> {
     return this.apiEndpointService.executeQuery<any>(
       'post',
-      url,
+      this.apiEndpointService.getFullApiUrl('/account/savecutoff'),
       data,
       null,
       authToken
@@ -34,11 +33,10 @@ export class SettingsService {
 
   public saveUserInfo(
     data: HttpParamValueInterface,
-    url: string,
     authToken: string | null): Observable<any> {
     return this.apiEndpointService.executeQuery<any>(
       'put',
-      url,
+      this.apiEndpointService.getFullApiUrl('/account/saveuser'),
       data,
       null,
       authToken

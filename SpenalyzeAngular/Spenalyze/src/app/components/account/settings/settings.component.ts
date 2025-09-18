@@ -33,16 +33,8 @@ export class SettingsComponent extends BaseComponent {
   }
   private fb = inject(FormBuilder);
   public settingsService = inject(SettingsService);
-  private apiSaveUserUrl: string = '';
-  private apiSaveCutoffUrl: string = '';
 
   override ngOnInit(): void {
-    this.apiSaveUserUrl =
-      this.apiEndpointService.getFullApiUrl('/account/saveuser');
-    this.apiSaveCutoffUrl = this.apiEndpointService.getFullApiUrl(
-      '/account/savecutoff'
-    );
-
     this.loadUser();
     this.loadCutoff();
   }
@@ -74,7 +66,6 @@ export class SettingsComponent extends BaseComponent {
     if (this.userForm.valid) {
       this.dataSubscription = this.settingsService.saveUserInfo(
         <HttpParamValueInterface>this.userForm.getRawValue(),
-        this.apiSaveUserUrl,
         this.authToken
       )
         .pipe(
@@ -99,7 +90,6 @@ export class SettingsComponent extends BaseComponent {
     if (this.cutOffForm.valid) {
       this.dataSubscription = this.settingsService.saveCutOff(
         <HttpParamValueInterface>this.cutOffForm.getRawValue(),
-        this.apiSaveCutoffUrl,
         this.authToken
       )
         .pipe(

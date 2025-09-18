@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject} from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { MaterialModule } from '../../../libraries/material.module';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -11,8 +11,6 @@ import {
 import { income } from '../../../models/core/income.interface';
 import { convertToUTC } from '../../../models/common/app.constants';
 import {
-  Subscription,
-  pipe,
   map,
   catchError,
   finalize,
@@ -20,6 +18,7 @@ import {
   of,
 } from 'rxjs';
 import { BaseComponent } from '../../base/base.component';
+import { IncomeService } from '../../../services/core/income.service';
 
 @Component({
   selector: 'income-modal',
@@ -29,39 +28,27 @@ import { BaseComponent } from '../../base/base.component';
     CommonModule,
     ErrorMessageComponent,
   ],
-  templateUrl: './income-modal.html',
-  providers: [CurrencyPipe],
+  templateUrl: './income-modal.component.html',
+  providers: [CurrencyPipe, IncomeService],
 })
 export class IncomeDialogComponent extends BaseComponent {
   constructor() {
     super();
   }
-  private apiIncomeAddUrl: string = '';
-  private apiIncomeEditUrl: string = '';
 
   private dialogRef = inject(MatDialogRef<IncomeDialogComponent>);
   private fb = inject(FormBuilder);
+  private incomeService = inject(IncomeService);
 
   private currencyPipe = inject(CurrencyPipe);
 
   
   private ProcessIncomeSaving(response: { income: income }): void {
-    //reload table
   }
 
   private ProcessIncomeSavingComplete(): void {
     this.cancelDataSubscription();
     this.onClose();
-  }
-
-  private saveIncome(data: HttpParamValueInterface): Observable<any> {
-    return this.apiEndpointService.executeQuery<any>(
-      this.data ? 'put' : 'post',
-      this.data ? this.apiIncomeEditUrl : this.apiIncomeAddUrl,
-      data,
-      null,
-      this.authToken
-    );
   }
 
   public data = inject(MAT_DIALOG_DATA);
@@ -81,13 +68,6 @@ export class IncomeDialogComponent extends BaseComponent {
     ],
     intIncomeId: this.data ? this.data.intIncomeId : 0,
   });
-
-  public onAmountInput(event: any): void {
-    if (this.incomeForm.controls['dblAmount'].valid) {
-      let value = event.target.value;
-      const numericValue = parseFloat(value);
-    }
-  }
 
   public onAmountInputBlur(event: any): void {
     let value = event.target.value;
@@ -138,7 +118,7 @@ export class IncomeDialogComponent extends BaseComponent {
       params['dblAmount'] = origValue;
       params['dtmIncomeDate'] = convertToUTC(formData.dtmDateSelected);
       params['intIncomeId'] = formData.intIncomeId;
-      this.dataSubscription = this.saveIncome(params)
+      this.dataSubscription = this.incomeService.saveIncome(params, this.authToken, <number>formData.intIncomeId > 0)
         .pipe(
           map((res: ApiResponse<any>) => this.ProcessIncomeSaving(res.Data)),
           finalize(() => this.ProcessIncomeSavingComplete()),
@@ -148,12 +128,5 @@ export class IncomeDialogComponent extends BaseComponent {
     } else {
       this.isProcessing$.set(false);
     }
-  }
-
-  override ngOnInit(): void {
-    this.apiIncomeAddUrl =
-      this.apiEndpointService.getFullApiUrl('/income/AddIncome');
-    this.apiIncomeEditUrl =
-      this.apiEndpointService.getFullApiUrl('/income/EditIncome');
   }
 }

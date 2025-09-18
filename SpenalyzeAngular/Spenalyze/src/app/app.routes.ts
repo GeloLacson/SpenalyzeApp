@@ -3,7 +3,7 @@ import { LoginComponent } from  './components/account/login/login.component'
 import { MainLayoutComponent } from './layouts/main.layout'
 import { authChecker } from './services/authentication/auth.checker';
 import { PlannerComponent } from './components/core/planner/planner';
-import { IncomeComponent } from './components/core/income/income';
+import { IncomeComponent } from './components/core/income/income.component';
 import { SettingsComponent } from './components/account/settings/settings.component';
 
 export const routes: Routes = [

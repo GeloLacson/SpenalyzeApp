@@ -2,12 +2,12 @@
   <button mat-icon-button (click)="openDialog()">
     <mat-icon>add</mat-icon> 
   </button>
-  <table mat-table [dataSource]="incomeData" class="mat-elevation-z8" multiTemplateDataRows>
+  <table mat-table [dataSource]="incomeService.incomeData" class="mat-elevation-z8" multiTemplateDataRows>
     <ng-container matColumnDef="expand">
       <th mat-header-cell *matHeaderCellDef>&nbsp;</th>
       <td mat-cell *matCellDef="let row;">
-        <button mat-icon-button aria-label="expand row" (click)="toggleRow(row); $event.stopPropagation()"
-          class="income-toggle-button" [class.income-toggle-button-expanded]="isExpanded(row)">
+        <button mat-icon-button aria-label="expand row" (click)="incomeService.toggleRow(row); $event.stopPropagation()"
+          class="income-toggle-button" [class.income-toggle-button-expanded]="incomeService.isExpanded(row)">
           <mat-icon>keyboard_arrow_down</mat-icon>
         </button>
       </td>
@@ -34,8 +34,8 @@
     </ng-container>
 
     <ng-container matColumnDef="expandedDetail">
-      <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length">
-        <div class="income-detail-wrapper" [class.income-detail-wrapper-expanded]="isExpanded(element)">
+      <td mat-cell *matCellDef="let element" [attr.colspan]="incomeService.displayedColumns.length">
+        <div class="income-detail-wrapper" [class.income-detail-wrapper-expanded]="incomeService.isExpanded(element)">
           <div class="income-detail">
             <table mat-table [dataSource]="element.Details" class="mat-elevation-z8 inner-table" multiTemplateDataRows>
 
@@ -64,19 +64,19 @@
                 </button> -->
                 </td>
               </ng-container>
-              <tr mat-header-row *matHeaderRowDef="displayedColumnsDetails;"></tr>
-              <tr mat-row *matRowDef="let element; columns: displayedColumnsDetails"></tr>
+              <tr mat-header-row *matHeaderRowDef="incomeService.displayedColumnsDetails;"></tr>
+              <tr mat-row *matRowDef="let element; columns: incomeService.displayedColumnsDetails"></tr>
             </table>
           </div>
         </div>
       </td>
     </ng-container>
 
-    <tr mat-header-row *matHeaderRowDef="displayedColumns;"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns" class="income-row"
-      [class.income-expanded-row]="isExpanded(row)"></tr>
+    <tr mat-header-row *matHeaderRowDef="incomeService.displayedColumns;"></tr>
+    <tr mat-row *matRowDef="let row; columns: incomeService.displayedColumns" class="income-row"
+      [class.income-expanded-row]="incomeService.isExpanded(row)"></tr>
     <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="income-detail-row"
-      [class.income-detail-row-expanded]="isExpanded(row)"></tr>
+      [class.income-detail-row-expanded]="incomeService.isExpanded(row)"></tr>
 
   </table>
 </div>

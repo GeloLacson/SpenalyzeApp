@@ -12,7 +12,7 @@
 
     <mat-form-field>
       <mat-label>Amount</mat-label>
-      <input matInput formControlName="dblAmount" type="text" (input)="onAmountInput($event)"
+      <input matInput formControlName="dblAmount" type="text"
         (blur)="onAmountInputBlur($event)" (focus)="onAmountInputFocus()" />
         <mat-error><app-error-message [control]="incomeForm.get('dblAmount')"></app-error-message></mat-error>
     </mat-form-field>

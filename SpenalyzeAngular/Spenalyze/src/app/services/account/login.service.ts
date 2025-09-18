@@ -18,8 +18,7 @@ export class LoginService {
   constructor() {}
 
   public validateUserLogin(
-    loginData: any,
-    apiLoginUrl: string
+    loginData: any
   ): Observable<any> {
     if (loginData.ysnRememberMe) {
       localStorage.setItem('strUsername', loginData.strUsername ?? '');
@@ -32,7 +31,7 @@ export class LoginService {
     }
     return this.login(
       <HttpParamValueInterface>loginData,
-      apiLoginUrl
+      this.apiEndpointService.getFullApiUrl('/account/login')
     );
   }
 
