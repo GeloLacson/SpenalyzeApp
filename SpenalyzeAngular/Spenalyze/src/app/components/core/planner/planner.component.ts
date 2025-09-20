@@ -28,13 +28,14 @@ import {
   IncomeCategory,
 } from '../../../models/common/app.constants';
 import { groupedIncome } from '../../../models/core/income.interface';
+import { PlannerService } from '../../../services/core/planner.service';
 
 @Component({
   selector: 'planner',
   imports: [MaterialModule, ReactiveFormsModule],
-  templateUrl: './planner.html',
-  styleUrls: ['./planner.scss'],
-  providers: [CurrencyPipe]
+  templateUrl: './planner.component.html',
+  styleUrls: ['./planner.component.scss'],
+  providers: [CurrencyPipe, PlannerService]
 })
 export class PlannerComponent extends BaseComponent implements OnInit {
   public months = Months;
@@ -44,21 +45,11 @@ export class PlannerComponent extends BaseComponent implements OnInit {
   public income1st: number = 0.0;
   public income2nd: number = 0.0;
 
-  private apiIncomeGetUrl: string = '';
   private fb = inject(FormBuilder);
-  private currencyPipe = inject(CurrencyPipe);
+  public plannerService = inject(PlannerService);
 
   constructor() {
     super();
-  }
-
-  public CalculateAmount(percentage: number, base: number): string | null {
-    const amount = (percentage / 100) * base;
-    return this.currencyPipe.transform(amount, 'PHP', 'symbol', '1.2-2');
-  }
-
-  public GetTotalAmount(dblTotalAmount: string | undefined): number {
-    return Number(dblTotalAmount) ?? 0.0;
   }
 
   public plannerForm = this.fb.nonNullable.group({
@@ -71,9 +62,6 @@ export class PlannerComponent extends BaseComponent implements OnInit {
   })
 
   public override ngOnInit(): void {
-    this.apiIncomeGetUrl = this.apiEndpointService.getFullApiUrl(
-      '/income/getuserincome'
-    );
     this.dataSubscription = this.plannerForm.valueChanges
       .pipe(
         debounceTime(300),
@@ -82,27 +70,13 @@ export class PlannerComponent extends BaseComponent implements OnInit {
           let params: HttpParamValueInterface = {};
           params['strMonth'] = formValues.strMonth;
           params['strYear'] = formValues.strYear;
-          return this.generateIncome(params).pipe(
-            map((res: ApiResponse<any>) => this.loadIncome(res.Data)),
+          return this.plannerService.generateIncome(params).pipe(
+            map((res: ApiResponse<any>) => {
+              this.currentIncome = <groupedIncome[] | null>res.Data }),
             catchError((error: Error) => of(this.throwApiError(error)))
           );
         })
       )
       .subscribe();
-  }
-
-  private generateIncome(data: HttpParamValueInterface): Observable<any> {
-    localStorage.getItem('auth_token');
-    return this.apiEndpointService.executeQuery<{ income: groupedIncome[] }>(
-      'get',
-      this.apiIncomeGetUrl,
-      null,
-      data,
-      this.authToken
-    );
-  }
-
-  private loadIncome(data: groupedIncome[]) {
-    this.currentIncome = data;
   }
 }

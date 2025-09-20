@@ -37,13 +37,13 @@
             <ng-container matColumnDef="cutoff1">
                 <th mat-header-cell *matHeaderCellDef> 1st </th>
                 <td mat-cell *matCellDef="let element">
-                    {{ CalculateAmount(element.percentage, GetTotalAmount(currentIncome?.[0]?.dblTotalAmount)) }}
+                    {{ plannerService.CalculateAmount(element.percentage, plannerService.GetTotalAmount(currentIncome?.[0]?.dblTotalAmount)) }}
                 </td>
             </ng-container>
             <ng-container matColumnDef="cutoff2">
                 <th mat-header-cell *matHeaderCellDef> 2nd </th>
                 <td mat-cell *matCellDef="let element">
-                    {{ CalculateAmount(element.percentage, GetTotalAmount(currentIncome?.[1]?.dblTotalAmount)) }}
+                    {{ plannerService.CalculateAmount(element.percentage, plannerService.GetTotalAmount(currentIncome?.[1]?.dblTotalAmount)) }}
                 </td>
             </ng-container>
 

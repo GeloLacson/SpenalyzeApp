@@ -14,7 +14,6 @@ import {
   map,
   catchError,
   finalize,
-  Observable,
   of,
 } from 'rxjs';
 import { BaseComponent } from '../../base/base.component';
@@ -39,7 +38,6 @@ export class IncomeDialogComponent extends BaseComponent {
   private dialogRef = inject(MatDialogRef<IncomeDialogComponent>);
   private fb = inject(FormBuilder);
   private incomeService = inject(IncomeService);
-
   private currencyPipe = inject(CurrencyPipe);
 
   
@@ -118,7 +116,7 @@ export class IncomeDialogComponent extends BaseComponent {
       params['dblAmount'] = origValue;
       params['dtmIncomeDate'] = convertToUTC(formData.dtmDateSelected);
       params['intIncomeId'] = formData.intIncomeId;
-      this.dataSubscription = this.incomeService.saveIncome(params, this.authToken, <number>formData.intIncomeId > 0)
+      this.dataSubscription = this.incomeService.saveIncome(params, <number>formData.intIncomeId > 0)
         .pipe(
           map((res: ApiResponse<any>) => this.ProcessIncomeSaving(res.Data)),
           finalize(() => this.ProcessIncomeSavingComplete()),

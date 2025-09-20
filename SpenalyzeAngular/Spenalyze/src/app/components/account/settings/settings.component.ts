@@ -65,8 +65,7 @@ export class SettingsComponent extends BaseComponent {
     this.userForm.markAllAsTouched();
     if (this.userForm.valid) {
       this.dataSubscription = this.settingsService.saveUserInfo(
-        <HttpParamValueInterface>this.userForm.getRawValue(),
-        this.authToken
+        <HttpParamValueInterface>this.userForm.getRawValue()
       )
         .pipe(
           map((res: ApiResponse<user>) => {
@@ -89,8 +88,7 @@ export class SettingsComponent extends BaseComponent {
     this.cutOffForm.markAllAsTouched();
     if (this.cutOffForm.valid) {
       this.dataSubscription = this.settingsService.saveCutOff(
-        <HttpParamValueInterface>this.cutOffForm.getRawValue(),
-        this.authToken
+        <HttpParamValueInterface>this.cutOffForm.getRawValue()
       )
         .pipe(
           map((res: ApiResponse<cutoff>) => {

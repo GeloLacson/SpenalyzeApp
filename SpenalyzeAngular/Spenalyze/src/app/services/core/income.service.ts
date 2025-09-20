@@ -5,6 +5,7 @@ import { groupedIncome, income } from '../../models/core/income.interface';
 import { ApiResponse, HttpParamValueInterface } from '../../models/common/api.interface';
 import { Observable } from 'rxjs';
 import { CurrencyPipe } from '@angular/common';
+import { COLUMN_DEFINITIONS } from '../../models/common/column.definitions';
 
 
 @Injectable({
@@ -15,26 +16,15 @@ export class IncomeService {
   public apiEndpointService = inject(ApiEndpointService);
   public authService = inject(AuthenticateService);
   public currencyPipe = inject(CurrencyPipe);
-
-
+  
+  private readonly authToken = localStorage.getItem('auth_token');
   public incomeData: groupedIncome[] = [];
-  public displayedColumnsDetails: string[] = [ 
-      'strDate',
-      'strCutoff',
-      'dblAmount',
-      'actions'
-    ];
-  
-    public displayedColumns = [
-      'expand',
-      'strMonth',
-      'strYear',
-      'strCutoff',
-      'dblTotalAmount'
-     ];
-  
 
+  public displayedColumnsDetails = COLUMN_DEFINITIONS.incomeColumnsDetails;
+  public displayedColumns = COLUMN_DEFINITIONS.incomeColumns;
+  
   public expandedElement: groupedIncome | null = null;
+  
   constructor() {}
 
   public toggleRow(row: groupedIncome): void {
@@ -45,14 +35,13 @@ export class IncomeService {
     return this.expandedElement === row;
   }
 
-  public getUserIncome(data: HttpParamValueInterface | null, authtoken: string | null): Observable<ApiResponse<any>> {
-    localStorage.getItem('auth_token');
+  public getUserIncome(data: HttpParamValueInterface | null): Observable<ApiResponse<any>> {
     return this.apiEndpointService.executeQuery<{ income: income[] }>(
       'get',
       this.apiEndpointService.getFullApiUrl('/income/getuserincome'),
       data,
       null,
-      authtoken
+      this.authToken
     );
   }
 
@@ -68,13 +57,13 @@ export class IncomeService {
       });
   }
 
-  public saveIncome(data: HttpParamValueInterface, authToken: string | null, isEdit: Boolean): Observable<any> {
+  public saveIncome(data: HttpParamValueInterface, isEdit: Boolean): Observable<any> {
     return this.apiEndpointService.executeQuery<any>(
       isEdit ? 'put' : 'post',
       isEdit ? this.apiEndpointService.getFullApiUrl('/income/EditIncome') : this.apiEndpointService.getFullApiUrl('/income/AddIncome'),
       data,
       null,
-      authToken
+      this.authToken
     );
   }
 }

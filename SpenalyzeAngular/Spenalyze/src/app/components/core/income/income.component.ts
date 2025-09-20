@@ -33,7 +33,7 @@ export class IncomeComponent extends BaseComponent {
   public incomeService = inject(IncomeService);
 
   private loadData(): void {
-    this.dataSubscription = this.incomeService.getUserIncome(null, this.authToken)
+    this.dataSubscription = this.incomeService.getUserIncome(null)
       .pipe(
         map((res: ApiResponse<any>) => this.incomeService.loadIncomeTable(res.Data)),
         finalize(() => this.cancelDataSubscription()),

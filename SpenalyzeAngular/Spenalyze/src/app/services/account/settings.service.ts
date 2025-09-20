@@ -15,31 +15,30 @@ export class SettingsService {
   public isEditUserMode = false;
   public isEditCutoffMode = false;
   private snackbar = inject(MatSnackBar);
+  private readonly authToken = localStorage.getItem('auth_token');
 
   constructor() {}
 
   public saveCutOff(
-    data: HttpParamValueInterface,
-    authToken: string | null
+    data: HttpParamValueInterface
   ): Observable<any> {
     return this.apiEndpointService.executeQuery<any>(
       'post',
       this.apiEndpointService.getFullApiUrl('/account/savecutoff'),
       data,
       null,
-      authToken
+      this.authToken
     );
   }
 
   public saveUserInfo(
-    data: HttpParamValueInterface,
-    authToken: string | null): Observable<any> {
+    data: HttpParamValueInterface): Observable<any> {
     return this.apiEndpointService.executeQuery<any>(
       'put',
       this.apiEndpointService.getFullApiUrl('/account/saveuser'),
       data,
       null,
-      authToken
+      this.authToken
     );
   }
 
