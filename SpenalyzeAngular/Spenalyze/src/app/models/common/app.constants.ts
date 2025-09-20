@@ -6,13 +6,12 @@ export const Months: string[] = [
   ];
 
 export const IncomeCategory: Record<string, any>[] =[
-  { category: 'Net Amount', percentage: 100 },
-  { category: 'FFA', percentage: 5 },
-  { category: 'LTSS', percentage: 5 },
+  { category: 'FFA', percentage: 0 },
+  { category: 'LTSS', percentage: 0 },
   { category: 'EDUC', percentage: 0 },
-  { category: 'GIVE', percentage: 18 },
-  { category: 'PLAY', percentage: 5 },
-  { category: 'NEC', percentage: 67 }
+  { category: 'GIVE', percentage: 0 },
+  { category: 'PLAY', percentage: 0 },
+  { category: 'NEC', percentage: 0 }
 ];
 
 

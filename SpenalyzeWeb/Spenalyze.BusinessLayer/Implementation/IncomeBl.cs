@@ -1,12 +1,6 @@
-﻿using Spenalyze.BusinessLayer;
-using Spenalyze.Model;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Spenalyze.Model;
 
-namespace Spenalyze.BusinessLayer.Implementation
+namespace Spenalyze.BusinessLayer
 {
     public class IncomeBl : IIncomeBl
     {

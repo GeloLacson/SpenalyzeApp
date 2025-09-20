@@ -1,12 +1,8 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using Spenalyze.Model;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Spenalyze.Models.Implementation
+namespace Spenalyze.Model
 {
     public class IncomeRepository : IIncomeRepository
     {
@@ -101,7 +97,6 @@ namespace Spenalyze.Models.Implementation
             table.Columns.Add("guiUserId", typeof(Guid));
             table.Columns.Add("strAllocationCategory", typeof(string));
             table.Columns.Add("intIncomeId", typeof(int));
-            table.Columns.Add("strCutOff", typeof(string));
             table.Columns.Add("dblPercentAllocation", typeof(string));
 
             foreach (var item in allocations)
@@ -111,7 +106,6 @@ namespace Spenalyze.Models.Implementation
                     item.guiUserId,
                     item.strAllocationCategory,
                     item.intIncomeId,
-                    item.strCutOff,
                     item.dblPercentAllocation
                 );
             }

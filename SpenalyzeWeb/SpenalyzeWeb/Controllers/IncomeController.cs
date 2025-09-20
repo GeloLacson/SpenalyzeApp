@@ -20,6 +20,7 @@ namespace SpenalyzeWeb.Controllers
         {
             _incomeBl = incomeBl;
         }
+
         [HttpGet("getuserincome")]
         public async Task<IActionResult> GetUserIncome([FromQuery] string? strMonth, [FromQuery] string? strYear)
         {
