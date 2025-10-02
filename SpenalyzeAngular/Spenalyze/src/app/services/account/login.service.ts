@@ -1,9 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import {
-  ApiResponse,
   HttpParamValueInterface,
 } from '../../models/common/api.interface';
-import { catchError, finalize, map, Observable, of, Subscription } from 'rxjs';
+import { Observable } from 'rxjs';
 import { AuthenticateService } from '../common/authenticate.service';
 import { userData } from '../../models/authentication/user.interface';
 import { BaseService } from '../common/base.service';
