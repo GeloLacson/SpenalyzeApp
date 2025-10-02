@@ -62,9 +62,9 @@ namespace Spenalyze.BusinessLayer
             }
         }
 
-        public async Task SaveIncomeAllocationAsync(List<IncomeAllocationDto> allocations)
+        public async Task SaveIncomeAllocationAsync(Guid guiUserId, List<IncomeAllocationDto> allocations)
         {
-            await _incomeRepository.SaveIncomeAllocationAsync(allocations);
+            await _incomeRepository.SaveIncomeAllocationAsync(guiUserId, allocations);
             await _incomeRepository.SaveAsync();
         }
 

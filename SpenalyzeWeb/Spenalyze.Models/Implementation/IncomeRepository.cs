@@ -1,5 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using System.Data;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
@@ -29,23 +30,26 @@ namespace Spenalyze.Model
             incomeSelected.dblAmount = income.dblAmount;
         }
 
-        public async Task SaveIncomeAllocationAsync(List<IncomeAllocationDto> allocations)
+        public async Task SaveIncomeAllocationAsync(Guid guiUserId, List<IncomeAllocationDto> allocations)
         {
-            var dataTable = ToDataTable(allocations);
+            var dataTable = ToDataTable(allocations, guiUserId);
 
+            using (SqlConnection connection = new SqlConnection(_context.Database.GetConnectionString()))
+            {
+                using (SqlCommand command = new SqlCommand("sp_SaveIncomeAllocations", connection))
+                {
 
-            //using(SqlConnection connection = new SqlConnection(_context.Database.GetConnectionString()))
-            //{
-            //    using (SqlCommand command = new SqlCommand("sp_SaveOrUpdateIncomeAllocations", connection))
-            //    {
-
-            //        command.CommandType = CommandType.StoredProcedure;
-            //        var param = command.Parameters.AddWithValue("@Allocations", allocations);
-            //        param.SqlDbType = SqlDbType.Structured;
-            //        param.TypeName = "dbo.udt_Allocations";
-            //        await command.ExecuteNonQueryAsync();
-            //    }
-            //}
+                    command.CommandType = CommandType.StoredProcedure;
+                    SqlParameter param = new SqlParameter("@Allocations", SqlDbType.Structured)
+                    {
+                        TypeName = "dbo.udt_Allocations",
+                        Value = dataTable
+                    };
+                    command.Parameters.Add(param);
+                    await connection.OpenAsync();
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
         }
 
         public async Task<List<IncomeDto>> GetIncomeByUser(Guid guiUserId, string strMonth, string strYear)
@@ -95,7 +99,7 @@ namespace Spenalyze.Model
             await _context.SaveChangesAsync();
         }
 
-        private DataTable ToDataTable(List<IncomeAllocationDto> allocations)
+        private DataTable ToDataTable(List<IncomeAllocationDto> allocations, Guid guiUserId)
         {
             var table = new DataTable();
             table.Columns.Add("intIncomeAllocationId", typeof(int));
@@ -109,7 +113,7 @@ namespace Spenalyze.Model
             {
                 table.Rows.Add(
                     item.intIncomeAllocationId ?? 0,
-                    item.guiUserId,
+                    guiUserId,
                     item.strAllocationCategory,
                     item.strMonth,
                     item.strYear,

@@ -83,17 +83,31 @@ namespace SpenalyzeWeb.Controllers
         {
             try
             {
-
-                await _incomeBl.SaveIncomeAllocationAsync(allocations.ToList());
-                return Ok (new APIResponseModel<object>
+                guidString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                if (Guid.TryParse(guidString, out Guid guid))
                 {
-                    StatusCode = 200,
-                    Success = true,
-                    Message = "",
-                    Data = allocations,
-                    Errors = null,
-                    Timestamp = DateTime.UtcNow.ToString("o")
-                });
+                    await _incomeBl.SaveIncomeAllocationAsync(guid, allocations.ToList());
+                    return Ok(new APIResponseModel<object>
+                    {
+                        StatusCode = 200,
+                        Success = true,
+                        Message = "",
+                        Data = allocations,
+                        Errors = null,
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
+                }
+                else
+                {
+                    return Unauthorized(new APIResponseModel<object>
+                    {
+                        StatusCode = 401,
+                        Success = false,
+                        Message = "Invalid or missing NameIdentifier claim.",
+                        Data = null,
+                        Timestamp = DateTime.UtcNow.ToString("o")
+                    });
+                }
             }
             catch (Exception ex)
             {
