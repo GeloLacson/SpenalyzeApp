@@ -4,7 +4,7 @@ import { HttpParamValueInterface } from '../../models/common/api.interface';
 import { cutoff, user } from '../../models/authentication/user.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BaseService } from '../common/base.service';
-import { AuthenticateService } from '../base/authenticate.service';
+import { AuthenticateService } from '../common/authenticate.service';
 
 @Injectable({
   providedIn: 'root',
@@ -13,9 +13,8 @@ export class SettingsService extends BaseService {
   public isEditUserMode = false;
   public isEditCutoffMode = false;
   private snackbar = inject(MatSnackBar);
-  private authService = inject(AuthenticateService);
-  private readonly authToken = localStorage.getItem('auth_token');
-
+  private authService = inject(AuthenticateService)
+  
   constructor() {
     super();
   }
@@ -26,9 +25,7 @@ export class SettingsService extends BaseService {
     return this.executeQuery<any>(
       'post',
       this.getFullApiUrl('/account/savecutoff'),
-      data,
-      null,
-      this.authToken
+      data
     );
   }
 
@@ -37,9 +34,7 @@ export class SettingsService extends BaseService {
     return this.executeQuery<any>(
       'put',
       this.getFullApiUrl('/account/saveuser'),
-      data,
-      null,
-      this.authToken
+      data
     );
   }
 

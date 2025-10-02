@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { AuthenticateService } from '../base/authenticate.service';
+import { AuthenticateService } from '../common/authenticate.service';
 import { groupedIncome, income } from '../../models/core/income.interface';
 import { ApiResponse, HttpParamValueInterface } from '../../models/common/api.interface';
 import { Observable } from 'rxjs';
@@ -16,7 +16,6 @@ export class IncomeService extends BaseService {
   public authService = inject(AuthenticateService);
   public currencyPipe = inject(CurrencyPipe);
   
-  private readonly authToken = localStorage.getItem('auth_token');
   public incomeData: groupedIncome[] = [];
 
   public displayedColumnsDetails = COLUMN_DEFINITIONS.incomeColumnsDetails;
@@ -41,7 +40,6 @@ export class IncomeService extends BaseService {
       'get',
       this.getFullApiUrl('/income/getuserincome'),
       data,
-      null,
       this.authToken
     );
   }
@@ -63,7 +61,6 @@ export class IncomeService extends BaseService {
       isEdit ? 'put' : 'post',
       isEdit ? this.getFullApiUrl('/income/EditIncome') : this.getFullApiUrl('/income/AddIncome'),
       data,
-      null,
       this.authToken
     );
   }

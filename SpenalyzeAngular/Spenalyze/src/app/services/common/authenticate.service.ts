@@ -2,7 +2,7 @@ import { Injectable, inject, signal, computed } from '@angular/core';
 import { user, cutoff, userData } from '../../models/authentication/user.interface';
 import { catchError, map, of } from 'rxjs';
 import { ApiResponse } from '../../models/common/api.interface';
-import { BaseService } from '../common/base.service';
+import { BaseService } from './base.service';
 
 @Injectable({
   providedIn: 'root',
@@ -24,14 +24,13 @@ export class AuthenticateService extends BaseService {
   }
 
   public CheckTokenValidity() {
-    const token = localStorage.getItem('auth_token');
 
-    if (!token) {
+    if (!this.authToken) {
       return of(null);
     }
 
     const apiValidateUrl = this.getFullApiUrl(
-      `/account/tokenvalidate?token=${token}`
+      `/account/tokenvalidate?token=${this.authToken}`
     );
 
     return this.executeQuery<any>('get', apiValidateUrl, null)

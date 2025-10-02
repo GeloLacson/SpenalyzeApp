@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from  './components/account/login/login.component'
 import { MainLayoutComponent } from './layouts/main.layout'
-import { authChecker } from './services/base/auth.checker';
+import { authChecker } from './services/common/auth.checker';
 import { IncomeTrackerComponent } from './components/core/planner/income-tracker.component';
 import { IncomeComponent } from './components/core/income/income.component';
 import { SettingsComponent } from './components/account/settings/settings.component';

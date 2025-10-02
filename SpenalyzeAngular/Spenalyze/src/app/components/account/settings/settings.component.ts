@@ -11,7 +11,7 @@ import { BaseComponent } from '../../base/base.component';
 import { cutoff, user } from '../../../models/authentication/user.interface';
 import { SettingsService } from '../../../services/account/settings.service';
 import { OrdinalFormat, EmailValidator } from '../../../models/common/app.functions';
-import { AuthenticateService } from '../../../services/base/authenticate.service';
+import { AuthenticateService } from '../../../services/common/authenticate.service';
 
 @Component({
   selector: 'app-user-settings',

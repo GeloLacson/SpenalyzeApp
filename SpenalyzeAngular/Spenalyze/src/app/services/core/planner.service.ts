@@ -16,7 +16,6 @@ import { BaseService } from '../common/base.service';
 export class PlannerService extends BaseService {
   public currencyPipe = inject(CurrencyPipe);
   public incomeRefColumns = COLUMN_DEFINITIONS.plannerColumns;
-  private readonly authToken = localStorage.getItem('auth_token');
   public allocations = IncomeCategory;
   public totalPercentage: number = 0.0;
   public totalCutoff1: string | null = '';
@@ -36,8 +35,7 @@ export class PlannerService extends BaseService {
       'get',
       this.getFullApiUrl('/income/getuserincome'),
       null,
-      data,
-      this.authToken
+      data
     );
   }
 
@@ -102,9 +100,7 @@ export class PlannerService extends BaseService {
     }>(
       'post',
       this.getFullApiUrl('/income/saveincomeallocation'),
-      data,
-      null,
-      this.authToken
+      data
     );
   }
 }

@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { map, Subscription } from 'rxjs';
 import { BreadcrumbComponent } from './breadcrumbs/breadcrumb';
-import { AuthenticateService } from '../services/base/authenticate.service';
+import { AuthenticateService } from '../services/common/authenticate.service';
 
 @Component({
   selector: 'app-main',
