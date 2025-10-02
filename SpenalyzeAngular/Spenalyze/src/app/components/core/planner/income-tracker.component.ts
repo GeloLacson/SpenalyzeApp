@@ -15,9 +15,10 @@ import {
 import { MaterialModule } from '../../../libraries/material.module';
 import { BaseComponent } from '../../base/base.component';
 import { CurrencyPipe } from '@angular/common';
-import { Months, generateYears } from '../../../models/common/app.constants';
+import { Months } from '../../../models/common/app.constants';
 import { groupedIncome } from '../../../models/core/income.interface';
 import { PlannerService } from '../../../services/core/planner.service';
+import { generateYears } from '../../../models/common/app.functions';
 
 @Component({
   selector: 'income-tracker',
@@ -32,6 +33,8 @@ export class IncomeTrackerComponent extends BaseComponent implements OnInit {
   public currentIncome: groupedIncome[] | null = null;
   public income1st: number = 0.0;
   public income2nd: number = 0.0;
+  private strMonth: string = "";
+  private strYear: string = ""
 
   private fb = inject(FormBuilder);
   public plannerService = inject(PlannerService);
@@ -65,6 +68,8 @@ export class IncomeTrackerComponent extends BaseComponent implements OnInit {
         debounceTime(300),
         filter(() => this.cutoffFilterForm.valid),
         switchMap((formValues) => {
+          this.strMonth = <string>formValues.strMonth;
+          this.strYear = <string>formValues.strYear;
           let params: HttpParamValueInterface = {};
           params['strMonth'] = formValues.strMonth;
           params['strYear'] = formValues.strYear;
@@ -145,7 +150,10 @@ export class IncomeTrackerComponent extends BaseComponent implements OnInit {
 
   public LoadPlanner() {
     this.isProcessing$.set(true);
-    this.plannerService.validateAllocation();
+    const allocationsToSave = this.plannerService.validateAllocation(this.strMonth, this.strYear);
+    this.dataSubscription = this.plannerService.saveAllocationForCutOff(allocationsToSave).pipe(
+      catchError((error: Error) => of(this.throwApiError(error)))
+    ).subscribe();
 
     this.setAllocations(this.plannerService.allocations);
     this.updateTotalPercentage();

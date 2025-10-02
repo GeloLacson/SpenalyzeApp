@@ -16,7 +16,7 @@ import {
 @Injectable({
   providedIn: 'root',
 })
-export class ApiEndpointService {
+export class BaseService {
   public readonly API_URL = 'https://localhost:7034/api';
 
   http = inject(HttpClient);

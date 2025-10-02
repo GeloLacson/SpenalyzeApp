@@ -1,11 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { MaterialModule } from '../libraries/material.module';
 import { RouterModule } from '@angular/router';
-import { AuthenticateService } from '../services/authentication/authenticate.service';
 import { Router } from '@angular/router';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { map, Subscription } from 'rxjs';
 import { BreadcrumbComponent } from './breadcrumbs/breadcrumb';
+import { AuthenticateService } from '../services/base/authenticate.service';
 
 @Component({
   selector: 'app-main',

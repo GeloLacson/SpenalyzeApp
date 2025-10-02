@@ -1,17 +1,15 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { user, cutoff, userData } from '../../models/authentication/user.interface';
-import { ApiEndpointService } from '../../services/common/api-endpoint.service';
 import { catchError, map, of } from 'rxjs';
 import { ApiResponse } from '../../models/common/api.interface';
+import { BaseService } from '../common/base.service';
 
 @Injectable({
   providedIn: 'root',
 })
-export class AuthenticateService {
+export class AuthenticateService extends BaseService {
   public _user = signal<user | null>(null);
   public _cutoff = signal<cutoff | null>(null);
-
-  apiEndPointService = inject(ApiEndpointService);
 
   public Login(userData: userData) {
     localStorage.setItem('auth_token', userData.user.strToken ?? '');
@@ -32,12 +30,11 @@ export class AuthenticateService {
       return of(null);
     }
 
-    const apiValidateUrl = this.apiEndPointService.getFullApiUrl(
+    const apiValidateUrl = this.getFullApiUrl(
       `/account/tokenvalidate?token=${token}`
     );
 
-    return this.apiEndPointService
-      .executeQuery<any>('get', apiValidateUrl, null)
+    return this.executeQuery<any>('get', apiValidateUrl, null)
       .pipe(
         map((res) => {
           this._user.set(res.Data.user);

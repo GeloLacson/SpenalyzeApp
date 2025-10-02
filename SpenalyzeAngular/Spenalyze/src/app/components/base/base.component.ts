@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
-import { Subscription, Observable, map, of, finalize, catchError } from 'rxjs';
-import { ApiEndpointService } from '../../services/common/api-endpoint.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { BaseService } from '../../services/common/base.service';
 
 @Component({
   selector: 'base-component',
@@ -13,7 +13,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 export class BaseComponent implements OnInit, OnDestroy {
   public dataSubscription: Subscription | undefined;
   public isProcessing$ = signal(false);
-  public apiEndpointService = inject(ApiEndpointService);
+  public baseService = inject(BaseService);
   public readonly authToken = localStorage.getItem('auth_token');
 
   ngOnInit(): void {}

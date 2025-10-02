@@ -1,6 +1,4 @@
-﻿using Spenalyze.Model;
-
-namespace Spenalyze.Model
+﻿namespace Spenalyze.Model
 {
     public interface IIncomeRepository
     {

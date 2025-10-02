@@ -4,18 +4,19 @@ import {
   HttpParamValueInterface,
 } from '../../models/common/api.interface';
 import { catchError, finalize, map, Observable, of, Subscription } from 'rxjs';
-import { ApiEndpointService } from '../common/api-endpoint.service';
-import { AuthenticateService } from '../authentication/authenticate.service';
+import { AuthenticateService } from '../base/authenticate.service';
 import { userData } from '../../models/authentication/user.interface';
+import { BaseService } from '../common/base.service';
 
 @Injectable({
   providedIn: 'root',
 })
-export class LoginService {
-  public apiEndpointService = inject(ApiEndpointService);
+export class LoginService extends BaseService {
   public authService = inject(AuthenticateService);
 
-  constructor() {}
+  constructor() {
+    super();
+  }
 
   public validateUserLogin(
     loginData: any
@@ -31,7 +32,7 @@ export class LoginService {
     }
     return this.login(
       <HttpParamValueInterface>loginData,
-      this.apiEndpointService.getFullApiUrl('/account/login')
+      this.getFullApiUrl('/account/login')
     );
   }
 
@@ -39,7 +40,7 @@ export class LoginService {
     data: HttpParamValueInterface,
     apiLoginUrl: string
   ): Observable<any> {
-    return this.apiEndpointService.executeQuery<any>('post', apiLoginUrl, data);
+    return this.executeQuery<any>('post', apiLoginUrl, data);
   }
 
   public authenticateUser(response: userData): void {

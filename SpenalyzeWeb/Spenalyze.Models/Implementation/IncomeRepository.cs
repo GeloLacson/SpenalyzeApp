@@ -1,6 +1,7 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Spenalyze.Model
 {
@@ -32,15 +33,19 @@ namespace Spenalyze.Model
         {
             var dataTable = ToDataTable(allocations);
 
-            using var command = new SqlCommand("sp_SaveOrUpdateIncomeAllocations")
-            {
-                CommandType = CommandType.StoredProcedure,
-            };
 
-            var param = command.Parameters.AddWithValue("@Allocations", allocations);
-            param.SqlDbType = SqlDbType.Structured;
-            param.TypeName = "dbo.udt_Allocations";
-            await command.ExecuteNonQueryAsync();
+            //using(SqlConnection connection = new SqlConnection(_context.Database.GetConnectionString()))
+            //{
+            //    using (SqlCommand command = new SqlCommand("sp_SaveOrUpdateIncomeAllocations", connection))
+            //    {
+
+            //        command.CommandType = CommandType.StoredProcedure;
+            //        var param = command.Parameters.AddWithValue("@Allocations", allocations);
+            //        param.SqlDbType = SqlDbType.Structured;
+            //        param.TypeName = "dbo.udt_Allocations";
+            //        await command.ExecuteNonQueryAsync();
+            //    }
+            //}
         }
 
         public async Task<List<IncomeDto>> GetIncomeByUser(Guid guiUserId, string strMonth, string strYear)
@@ -70,17 +75,17 @@ namespace Spenalyze.Model
             }
             else
             {
-                var result = await _context.tblIncomes.Where(i => i.guiUserId == guiUserId 
+                var result = await _context.tblIncomes.Where(i => i.guiUserId == guiUserId
                 && i.strMonth == strMonth
                 && i.strYear == strYear).Select(i => new IncomeDto
-                    {
-                        intIncomeId = i.intIncomeId,
-                        strMonth = i.strMonth,
-                        strYear = i.strYear,
-                        strCutoff = i.strCutOff,
-                        dblAmount = i.dblAmount,
-                        dtmIncomeDate = i.dtmIncomeDate
-                    }).ToListAsync();
+                {
+                    intIncomeId = i.intIncomeId,
+                    strMonth = i.strMonth,
+                    strYear = i.strYear,
+                    strCutoff = i.strCutOff,
+                    dblAmount = i.dblAmount,
+                    dtmIncomeDate = i.dtmIncomeDate
+                }).ToListAsync();
                 return result;
             }
         }
@@ -96,7 +101,8 @@ namespace Spenalyze.Model
             table.Columns.Add("intIncomeAllocationId", typeof(int));
             table.Columns.Add("guiUserId", typeof(Guid));
             table.Columns.Add("strAllocationCategory", typeof(string));
-            table.Columns.Add("intIncomeId", typeof(int));
+            table.Columns.Add("strMonth", typeof(string));
+            table.Columns.Add("strYear", typeof(string));
             table.Columns.Add("dblPercentAllocation", typeof(string));
 
             foreach (var item in allocations)
@@ -105,7 +111,8 @@ namespace Spenalyze.Model
                     item.intIncomeAllocationId ?? 0,
                     item.guiUserId,
                     item.strAllocationCategory,
-                    item.intIncomeId,
+                    item.strMonth,
+                    item.strYear,
                     item.dblPercentAllocation
                 );
             }

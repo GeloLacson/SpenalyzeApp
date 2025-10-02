@@ -4,17 +4,14 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MaterialModule } from '../../../libraries/material.module';
 import { Observable, map, of, finalize, catchError } from 'rxjs';
 import {
-  EmailValidator,
-  OrdinalFormat,
-} from '../../../models/common/app.constants';
-import {
   ApiResponse,
   HttpParamValueInterface,
 } from '../../../models/common/api.interface';
 import { BaseComponent } from '../../base/base.component';
-import { AuthenticateService } from '../../../services/authentication/authenticate.service';
 import { cutoff, user } from '../../../models/authentication/user.interface';
 import { SettingsService } from '../../../services/account/settings.service';
+import { OrdinalFormat, EmailValidator } from '../../../models/common/app.functions';
+import { AuthenticateService } from '../../../services/base/authenticate.service';
 
 @Component({
   selector: 'app-user-settings',

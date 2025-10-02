@@ -20,6 +20,5 @@ export interface IncomeAllocation {
   guiUserId: string;
   strAllocationCategory: string;
   intIncomeId: number;
-  strCutOff: string;
   dblAmount: string;
 }

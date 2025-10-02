@@ -3,8 +3,8 @@ import {
   CanActivateFn,
   Router
 } from '@angular/router';
-import { AuthenticateService } from './authenticate.service';
 import { map, catchError, EMPTY, of } from 'rxjs';
+import { AuthenticateService } from './authenticate.service';
 
 export const authChecker: CanActivateFn = () => {
   const authService = inject(AuthenticateService);
@@ -19,7 +19,7 @@ export const authChecker: CanActivateFn = () => {
         return false;
       }
     }),
-    catchError((error) => {
+    catchError(() => {
       alert('Session Expired. Please login again');
       router.navigate(['/login']);
       return of(false);

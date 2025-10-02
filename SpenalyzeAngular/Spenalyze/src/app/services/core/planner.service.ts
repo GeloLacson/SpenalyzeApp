@@ -2,17 +2,19 @@ import { CurrencyPipe } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
 import { HttpParamValueInterface } from '../../models/common/api.interface';
 import { Observable } from 'rxjs';
-import { groupedIncome } from '../../models/core/income.interface';
-import { ApiEndpointService } from '../common/api-endpoint.service';
+import {
+  groupedIncome,
+  IncomeAllocation,
+} from '../../models/core/income.interface';
 import { COLUMN_DEFINITIONS } from '../../models/common/column.definitions';
 import { IncomeCategory } from '../../models/common/app.constants';
+import { BaseService } from '../common/base.service';
 
 @Injectable({
   providedIn: 'root',
 })
-export class PlannerService {
+export class PlannerService extends BaseService {
   public currencyPipe = inject(CurrencyPipe);
-  public apiEndpointService = inject(ApiEndpointService);
   public incomeRefColumns = COLUMN_DEFINITIONS.plannerColumns;
   private readonly authToken = localStorage.getItem('auth_token');
   public allocations = IncomeCategory;
@@ -30,9 +32,9 @@ export class PlannerService {
   }
 
   public generateIncome(data: HttpParamValueInterface): Observable<any> {
-    return this.apiEndpointService.executeQuery<{ income: groupedIncome[] }>(
+    return this.executeQuery<{ income: groupedIncome[] }>(
       'get',
-      this.apiEndpointService.getFullApiUrl('/income/getuserincome'),
+      this.getFullApiUrl('/income/getuserincome'),
       null,
       data,
       this.authToken
@@ -76,10 +78,33 @@ export class PlannerService {
     return this.currencyPipe.transform(totalCutoff, 'PHP', 'symbol', '1.2-2');
   }
 
-  public validateAllocation() {
+  public validateAllocation(strMonth?: string, strYear?: string) : any {
     if (this.totalPercentage !== 100) {
       this.allocations = IncomeCategory; // replace this with DB values
-      alert("Allocation total should be equal to 100%");
+      alert('Allocation total should be equal to 100%');
+      return this.allocations;
+    } else {
+      const allocationsToSave = this.allocations.map((allocation) => ({
+        intIncomeAllocationId: null,
+        guiUserId: null,
+        strAllocationCategory: allocation['category'],
+        strMonth: strMonth,
+        strYear: strYear,
+        dblPercentAllocation: allocation['percentage'].toString(),
+      }));
+      return allocationsToSave;
     }
+  }
+
+  public saveAllocationForCutOff(data: HttpParamValueInterface) {
+    return this.executeQuery<{
+      incomeAllocation: IncomeAllocation;
+    }>(
+      'post',
+      this.getFullApiUrl('/income/saveincomeallocation'),
+      data,
+      null,
+      this.authToken
+    );
   }
 }

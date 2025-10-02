@@ -9,7 +9,6 @@ import {
   HttpParamValueInterface,
 } from '../../../models/common/api.interface';
 import { income } from '../../../models/core/income.interface';
-import { convertToUTC } from '../../../models/common/app.constants';
 import {
   map,
   catchError,
@@ -18,6 +17,7 @@ import {
 } from 'rxjs';
 import { BaseComponent } from '../../base/base.component';
 import { IncomeService } from '../../../services/core/income.service';
+import { convertToUTC } from '../../../models/common/app.functions';
 
 @Component({
   selector: 'income-modal',

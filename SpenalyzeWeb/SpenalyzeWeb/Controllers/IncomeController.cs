@@ -79,11 +79,12 @@ namespace SpenalyzeWeb.Controllers
         }
 
         [HttpPost("saveincomeallocation")]
-        public async Task<IActionResult> SaveIncomeAllocation(List<IncomeAllocationDto> allocations)
+        public async Task<IActionResult> SaveIncomeAllocation([FromBody]IncomeAllocationDto[] allocations)
         {
             try
             {
-                await _incomeBl.SaveIncomeAllocationAsync(allocations);
+
+                await _incomeBl.SaveIncomeAllocationAsync(allocations.ToList());
                 return Ok (new APIResponseModel<object>
                 {
                     StatusCode = 200,

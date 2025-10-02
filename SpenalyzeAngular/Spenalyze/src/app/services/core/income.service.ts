@@ -1,19 +1,18 @@
 import { inject, Injectable } from '@angular/core';
-import { ApiEndpointService } from '../common/api-endpoint.service';
-import { AuthenticateService } from '../authentication/authenticate.service';
+import { AuthenticateService } from '../base/authenticate.service';
 import { groupedIncome, income } from '../../models/core/income.interface';
 import { ApiResponse, HttpParamValueInterface } from '../../models/common/api.interface';
 import { Observable } from 'rxjs';
 import { CurrencyPipe } from '@angular/common';
 import { COLUMN_DEFINITIONS } from '../../models/common/column.definitions';
+import { BaseService } from '../common/base.service';
 
 
 @Injectable({
   providedIn: 'root',
 })
 
-export class IncomeService {
-  public apiEndpointService = inject(ApiEndpointService);
+export class IncomeService extends BaseService {
   public authService = inject(AuthenticateService);
   public currencyPipe = inject(CurrencyPipe);
   
@@ -25,7 +24,9 @@ export class IncomeService {
   
   public expandedElement: groupedIncome | null = null;
   
-  constructor() {}
+  constructor() {
+    super();
+  }
 
   public toggleRow(row: groupedIncome): void {
     this.expandedElement = this.isExpanded(row) ? null : row;
@@ -36,9 +37,9 @@ export class IncomeService {
   }
 
   public getUserIncome(data: HttpParamValueInterface | null): Observable<ApiResponse<any>> {
-    return this.apiEndpointService.executeQuery<{ income: income[] }>(
+    return this.executeQuery<{ income: income[] }>(
       'get',
-      this.apiEndpointService.getFullApiUrl('/income/getuserincome'),
+      this.getFullApiUrl('/income/getuserincome'),
       data,
       null,
       this.authToken
@@ -58,9 +59,9 @@ export class IncomeService {
   }
 
   public saveIncome(data: HttpParamValueInterface, isEdit: Boolean): Observable<any> {
-    return this.apiEndpointService.executeQuery<any>(
+    return this.executeQuery<any>(
       isEdit ? 'put' : 'post',
-      isEdit ? this.apiEndpointService.getFullApiUrl('/income/EditIncome') : this.apiEndpointService.getFullApiUrl('/income/AddIncome'),
+      isEdit ? this.getFullApiUrl('/income/EditIncome') : this.getFullApiUrl('/income/AddIncome'),
       data,
       null,
       this.authToken

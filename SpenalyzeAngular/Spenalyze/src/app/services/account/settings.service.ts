@@ -1,30 +1,31 @@
 import { inject, Injectable } from '@angular/core';
-import { ApiEndpointService } from '../common/api-endpoint.service';
-import { AuthenticateService } from '../authentication/authenticate.service';
 import { Observable } from 'rxjs';
 import { HttpParamValueInterface } from '../../models/common/api.interface';
 import { cutoff, user } from '../../models/authentication/user.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { BaseService } from '../common/base.service';
+import { AuthenticateService } from '../base/authenticate.service';
 
 @Injectable({
   providedIn: 'root',
 })
-export class SettingsService {
-  public apiEndpointService = inject(ApiEndpointService);
-  public authService = inject(AuthenticateService);
+export class SettingsService extends BaseService {
   public isEditUserMode = false;
   public isEditCutoffMode = false;
   private snackbar = inject(MatSnackBar);
+  private authService = inject(AuthenticateService);
   private readonly authToken = localStorage.getItem('auth_token');
 
-  constructor() {}
+  constructor() {
+    super();
+  }
 
   public saveCutOff(
     data: HttpParamValueInterface
   ): Observable<any> {
-    return this.apiEndpointService.executeQuery<any>(
+    return this.executeQuery<any>(
       'post',
-      this.apiEndpointService.getFullApiUrl('/account/savecutoff'),
+      this.getFullApiUrl('/account/savecutoff'),
       data,
       null,
       this.authToken
@@ -33,9 +34,9 @@ export class SettingsService {
 
   public saveUserInfo(
     data: HttpParamValueInterface): Observable<any> {
-    return this.apiEndpointService.executeQuery<any>(
+    return this.executeQuery<any>(
       'put',
-      this.apiEndpointService.getFullApiUrl('/account/saveuser'),
+      this.getFullApiUrl('/account/saveuser'),
       data,
       null,
       this.authToken
