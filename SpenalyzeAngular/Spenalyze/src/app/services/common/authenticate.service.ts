@@ -1,7 +1,6 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { user, cutoff, userData } from '../../models/authentication/user.interface';
 import { catchError, map, of } from 'rxjs';
-import { ApiResponse } from '../../models/common/api.interface';
 import { BaseService } from './base.service';
 
 @Injectable({
@@ -12,6 +11,7 @@ export class AuthenticateService extends BaseService {
   public _cutoff = signal<cutoff | null>(null);
 
   public Login(userData: userData) {
+    localStorage.removeItem('auth_token');
     localStorage.setItem('auth_token', userData.user.strToken ?? '');
     this._user.set(userData.user);
     this._cutoff.set(userData.cutoff);
@@ -24,13 +24,13 @@ export class AuthenticateService extends BaseService {
   }
 
   public CheckTokenValidity() {
-
-    if (!this.authToken) {
+    let authToken = localStorage.getItem('auth_token');
+    if (!authToken) {
       return of(null);
     }
 
     const apiValidateUrl = this.getFullApiUrl(
-      `/account/tokenvalidate?token=${this.authToken}`
+      `/account/tokenvalidate?token=${authToken}`
     );
 
     return this.executeQuery<any>('get', apiValidateUrl, null)
@@ -43,6 +43,7 @@ export class AuthenticateService extends BaseService {
         catchError((error) => {
           this._user.set(null);
           this._cutoff.set(null);
+          localStorage.removeItem('auth_token');
           return of(null);
         })
       );

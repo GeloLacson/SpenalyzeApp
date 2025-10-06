@@ -38,7 +38,6 @@ namespace Spenalyze.Model
             {
                 using (SqlCommand command = new SqlCommand("sp_SaveIncomeAllocations", connection))
                 {
-
                     command.CommandType = CommandType.StoredProcedure;
                     SqlParameter param = new SqlParameter("@Allocations", SqlDbType.Structured)
                     {

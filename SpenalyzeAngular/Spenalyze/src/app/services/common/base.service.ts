@@ -18,7 +18,6 @@ import {
 })
 export class BaseService {
   public readonly API_URL = 'https://localhost:7034/api';
-  public readonly authToken = localStorage.getItem('auth_token');
 
   http = inject(HttpClient);
 
@@ -33,9 +32,10 @@ export class BaseService {
     requestBody: any = null,
     filter: any = null
   ): Observable<ApiResponse<T>> {
+    const authToken = localStorage.getItem('auth_token');
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      Authorization: this.authToken ? `Bearer ${this.authToken}` : '',
+      Authorization: authToken ? `Bearer ${authToken}` : '',
     });
 
     const params = new HttpParams(<HttpParamsOptions>{

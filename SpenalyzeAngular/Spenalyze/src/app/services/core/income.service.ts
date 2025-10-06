@@ -39,8 +39,7 @@ export class IncomeService extends BaseService {
     return this.executeQuery<{ income: income[] }>(
       'get',
       this.getFullApiUrl('/income/getuserincome'),
-      data,
-      this.authToken
+      data
     );
   }
 
@@ -60,8 +59,7 @@ export class IncomeService extends BaseService {
     return this.executeQuery<any>(
       isEdit ? 'put' : 'post',
       isEdit ? this.getFullApiUrl('/income/EditIncome') : this.getFullApiUrl('/income/AddIncome'),
-      data,
-      this.authToken
+      data
     );
   }
 }

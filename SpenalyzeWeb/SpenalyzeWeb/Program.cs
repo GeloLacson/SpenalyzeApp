@@ -58,10 +58,10 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngularApp",
-        policy => policy.WithOrigins("http://localhost:4200")  // Replace with your Angular app's URL
+        policy => policy.WithOrigins("http://localhost:4200")
                         .AllowAnyHeader()
                         .AllowAnyMethod()
-                        .AllowCredentials());  // Allow cookies, if needed
+                        .AllowCredentials());
 });
 #endregion
 
@@ -122,10 +122,11 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseCors("AllowAngularApp");
+
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.UseCors("AllowAngularApp");
 
 app.MapControllers();
 
