@@ -15,13 +15,13 @@ export const authChecker: CanActivateFn = () => {
       if (user) {
         return true;
       } else {
-        router.navigate(['/login']);
+        router.navigate(['/welcome']);
         return false;
       }
     }),
     catchError(() => {
       alert('Session Expired. Please login again');
-      router.navigate(['/login']);
+      router.navigate(['/welcome']);
       return of(false);
     })
   );
