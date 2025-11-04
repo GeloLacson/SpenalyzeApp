@@ -2,7 +2,9 @@
   <div class="login-card">
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="form-container">
       <div class="branding">
-        <img src="assets/main-logo-transparent-bold.png" alt="Spenalyze Logo" class="logo" />
+        <a href="/">
+          <img src="assets/main-logo-transparent-bold.png" alt="Spenalyze Logo" class="logo" />
+        </a>
       </div>
       <div class="form-fields">
         <span class="form-title">Sign-in your credentials</span>
@@ -26,9 +28,9 @@
 
         <button mat-flat-button color="primary" class="login-button" type="submit" [disabled]="isProcessing$()">
           @if(isProcessing$()) {
-            <mat-spinner diameter="20" [strokeWidth]="3"></mat-spinner>
+          <mat-spinner diameter="20" [strokeWidth]="3"></mat-spinner>
           } @else {
-            LOGIN
+          LOGIN
           }
         </button>
       </div>
@@ -45,7 +47,7 @@
 
 
 <footer class="footer">
-    <div class="footer-content">
-      <span>&copy; {{ currentYear }} Spenalyze - Gelo Lacson. All rights reserved.</span>
-    </div>
-  </footer>
+  <div class="footer-content">
+    <span>&copy; {{ currentYear }} Spenalyze - Gelo Lacson. All rights reserved.</span>
+  </div>
+</footer>

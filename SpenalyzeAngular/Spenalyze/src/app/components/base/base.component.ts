@@ -38,7 +38,6 @@ export class BaseComponent implements OnInit, OnDestroy {
         case 500:
           alert(`${error.error.Message}`);
           console.error(error.error.Errors);
-          (error.error.Errors);
           break;
         default:
           console.log(error.message);
