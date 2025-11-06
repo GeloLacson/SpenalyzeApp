@@ -1,1 +1,94 @@
-<p>welcome works!</p>
+<div class="welcome-container">
+  <mat-toolbar color="primary" class="toolbar">
+    <img src="assets/spenalyze-logo.png" alt="Spenalyze Logo" class="logo" />
+    <span class="spacer"></span>
+    <button mat-stroked-button color="primary" routerLink="/login" routerLinkActive="active-link">Login</button>
+  </mat-toolbar>
+
+  <section class="hero-section">
+    <h1>Smart. Simple. Financial Clarity.</h1>
+    <p>
+      Take control of your money with <strong>Spenalyze</strong> —
+      the smarter way to track, plan, and grow your finances.
+    </p>
+    <button mat-raised-button color="primary" routerLink="/login">
+      Get Started
+    </button>
+  </section>
+
+   <section class="features-section">
+    <mat-card class="feature-card">
+      <mat-icon>analytics</mat-icon>
+      <h3>Track Expenses</h3>
+      <p>Automatically categorize and visualize where your money goes.</p>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-icon>account_balance_wallet</mat-icon>
+      <h3>Plan Smarter</h3>
+      <p>Use your insights to plan budgets and financial goals with ease.</p>
+    </mat-card>
+
+    <mat-card class="feature-card">
+      <mat-icon>trending_up</mat-icon>
+      <h3>Grow Faster</h3>
+      <p>
+        Understand your spending habits and take action toward financial
+        freedom.
+      </p>
+    </mat-card>
+  </section>
+
+  <section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <mat-icon>person_add</mat-icon>
+        <h4>Create an Account</h4>
+        <p>Sign up and personalize your profile with your financial goals.</p>
+      </div>
+      <div class="step">
+        <mat-icon>input</mat-icon>
+        <h4>Connect or Add Data</h4>
+        <p>Log income and expenses easily or import from your records.</p>
+      </div>
+      <div class="step">
+        <mat-icon>insights</mat-icon>
+        <h4>Analyze and Grow</h4>
+        <p>Visualize your habits and use data-backed insights to improve.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-section">
+    <h2>Why Choose Spenalyze?</h2>
+    <div class="reasons">
+      <mat-card class="reason-card">
+        <mat-icon>lock</mat-icon>
+        <h4>Secure & Private</h4>
+        <p>Your financial data is encrypted and safe — always.</p>
+      </mat-card>
+      <mat-card class="reason-card">
+        <mat-icon>smart_toy</mat-icon>
+        <h4>AI-Powered Insights</h4>
+        <p>We analyze your spending and suggest smarter saving methods.</p>
+      </mat-card>
+      <mat-card class="reason-card">
+        <mat-icon>lightbulb</mat-icon>
+        <h4>Designed for You</h4>
+        <p>Minimalist interface built for clarity and focus.</p>
+      </mat-card>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to take control of your finances?</h2>
+    <button mat-raised-button color="primary" routerLink="/login">
+      Start Using Spenalyze
+    </button>
+  </section>
+
+  <footer class="footer">
+    <p>© {{ currentYear }} Spenalyze. All rights reserved.</p>
+  </footer>
+</div>

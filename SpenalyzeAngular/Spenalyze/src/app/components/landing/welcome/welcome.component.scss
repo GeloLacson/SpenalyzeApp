@@ -1,0 +1,131 @@
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8ffe9;
+  color: #1e1e1e;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  .logo {
+    height: 36px;
+  }
+  .spacer {
+    flex: 1;
+  }
+}
+
+section {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.hero-section {
+  margin-top: 5rem;
+  h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #2e4f00;
+  }
+  p {
+    max-width: 600px;
+    margin: 1rem auto;
+    font-size: 1.2rem;
+    color: #3b3b3b;
+  }
+}
+
+.features-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+
+  .feature-card {
+    flex: 1 1 280px;
+    max-width: 320px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.2s ease;
+    mat-icon {
+      font-size: 40px;
+      color: #8bc34a;
+      margin-bottom: 0.5rem;
+    }
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+.how-it-works {
+  background-color: #ffffff;
+  h2 {
+    margin-bottom: 2rem;
+    color: #2e4f00;
+  }
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    .step {
+      max-width: 280px;
+      text-align: center;
+      mat-icon {
+        font-size: 40px;
+        color: #8bc34a;
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+}
+
+.why-section {
+  background-color: #f0ffd8;
+  h2 {
+    color: #365c00;
+    margin-bottom: 2rem;
+  }
+  .reasons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    .reason-card {
+      flex: 1 1 280px;
+      max-width: 320px;
+      text-align: center;
+      padding: 1.5rem;
+      mat-icon {
+        font-size: 40px;
+        color: #83bb43;
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+}
+
+.cta-section {
+  background-color: #9ed75b;
+  color: #1e1e1e;
+  h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+  }
+  button {
+    font-weight: 600;
+  }
+}
+
+.footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  color: #555;
+}

@@ -15,6 +15,7 @@ export class BaseComponent implements OnInit, OnDestroy {
   public isProcessing$ = signal(false);
   public baseService = inject(BaseService);
   public readonly authToken = localStorage.getItem('auth_token');
+  public readonly currentYear: number = new Date().getFullYear();
 
   ngOnInit(): void {}
 

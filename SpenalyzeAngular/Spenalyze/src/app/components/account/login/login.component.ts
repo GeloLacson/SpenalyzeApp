@@ -58,8 +58,6 @@ export class LoginComponent extends BaseComponent {
     }
   }
 
-  public currentYear: number = new Date().getFullYear();
-
   override ngOnInit(): void {
     this.checkRememberMe();
   }
