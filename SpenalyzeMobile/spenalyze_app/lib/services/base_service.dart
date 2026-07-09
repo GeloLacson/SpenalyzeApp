@@ -9,18 +9,28 @@ class BaseService {
   Future<ApiResponse<T>> executeQuery<T>({
     required String method,
     required String endpoint,
+     bool requiresAuth = true,
     Map<String, dynamic>? requestBody,
     Map<String, dynamic>? filter,
     required T Function(Map<String, dynamic>) parser,
+
   }) async {
     final url = Uri.parse("$apiUrl$endpoint").replace(queryParameters: filter);
 
-    final token = await TokenStorage.getToken();
+    String? token = await TokenStorage.getToken();
 
     final headers = {
       "Content-Type": "application/json",
-      if (token != null) "Authorization": "Bearer $token"
+      "Keep-Alive": "timeout=5, max=1"
     };
+
+    if (requiresAuth) {
+      final token = await TokenStorage.getToken();
+
+      if (token != null && token.isNotEmpty) {
+        headers["Authorization"] = "Bearer $token";
+      }
+    }
 
     http.Response response;
 

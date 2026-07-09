@@ -13,6 +13,7 @@ class AuthService {
       final response = await baseService.executeQuery<UserData>(
         method: 'post',
         endpoint: 'account/login',
+        requiresAuth: false,
         requestBody: {"strUsername": username, "strPassword": password},
         parser: (json) => UserData.fromJson(json),
       );
