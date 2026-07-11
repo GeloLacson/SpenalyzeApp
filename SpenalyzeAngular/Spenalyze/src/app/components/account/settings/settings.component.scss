@@ -1,22 +1,81 @@
+.settings-page {
+  max-width: 850px;
+}
+
+.settings-page h1 {
+  margin-bottom: 24px;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.settings-card {
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.card-header p {
+  margin-top: 4px;
+  opacity: .7;
+  font-size: 14px;
+}
+
+.profile-view {
+  padding: 0 24px;
+}
+
+.profile-item {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.profile-item:last-child {
+  border-bottom: none;
+}
+
+.profile-label {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: .65;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.profile-value {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
 .form-container {
   display: flex;
   flex-direction: column;
-  gap: 16px; /* spacing between form fields */
+  gap: 18px;
+  padding: 24px;
 }
 
 mat-form-field {
-  display: block;
-}
-
-mat-expansion-panel {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 16px;
+  width: 100%;
 }
 
 .buttons-container {
   display: flex;
-  gap: 10px; /* space between buttons */
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
 }
 
 .custom-snackbar {
@@ -24,11 +83,12 @@ mat-expansion-panel {
   color: #9ed75b;
 }
 
-  input::-webkit-outer-spin-button,
-  input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  input[type=number] {
-    -moz-appearance: textfield;
-  }
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}

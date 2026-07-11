@@ -1,0 +1,87 @@
+<h2 mat-dialog-title>{{ data ? 'Edit' : 'Add' }} Category</h2>
+
+<mat-dialog-content>
+
+  <form [formGroup]="categoryForm">
+
+    <input type="hidden" formControlName="intCategoryId">
+
+    <mat-form-field>
+
+      <mat-label>Category Name</mat-label>
+
+      <input
+        matInput
+        formControlName="strCategoryName">
+
+    </mat-form-field>
+
+    <mat-form-field>
+
+      <mat-label>Category Icon</mat-label>
+
+      <mat-select formControlName="strIcon">
+
+        @for(icon of categoryIcons; track icon.value){
+
+          <mat-option [value]="icon.value">
+
+            <mat-icon>{{ icon.value }}</mat-icon>
+
+            {{ icon.label }}
+
+          </mat-option>
+
+        }
+
+      </mat-select>
+
+    </mat-form-field>
+
+    <div style="margin-top:16px;">
+
+      <label style="display:block;margin-bottom:8px;">
+        Category Color
+      </label>
+
+      <input
+        type="color"
+        formControlName="strColor"
+        style="width:60px;height:40px;cursor:pointer;">
+
+    </div>
+
+  </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions>
+
+  <button
+    mat-button
+    (click)="onClose()">
+
+    Cancel
+
+  </button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="onSubmit()"
+    [disabled]="isProcessing$()">
+
+    @if(isProcessing$()){
+
+      <mat-spinner diameter="20" [strokeWidth]="3"></mat-spinner>
+
+    }
+    @else{
+
+      Save
+
+    }
+
+  </button>
+
+</mat-dialog-actions>

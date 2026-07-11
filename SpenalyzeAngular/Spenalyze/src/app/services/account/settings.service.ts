@@ -1,8 +1,10 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { HttpParamValueInterface } from '../../models/common/api.interface';
-import { cutoff, user } from '../../models/authentication/user.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
+
+import { HttpParamValueInterface } from '../../models/common/api.interface';
+import { user } from '../../models/authentication/user.interface';
+
 import { BaseService } from '../common/base.service';
 import { AuthenticateService } from '../common/authenticate.service';
 
@@ -11,56 +13,37 @@ import { AuthenticateService } from '../common/authenticate.service';
 })
 export class SettingsService extends BaseService {
   public isEditUserMode = false;
-  public isEditCutoffMode = false;
+
   private snackbar = inject(MatSnackBar);
-  private authService = inject(AuthenticateService)
-  
+  private authService = inject(AuthenticateService);
+
   constructor() {
     super();
   }
 
-  public saveCutOff(
+  public saveUserInfo(
     data: HttpParamValueInterface
   ): Observable<any> {
     return this.executeQuery<any>(
-      'post',
-      this.getFullApiUrl('/account/savecutoff'),
-      data
-    );
-  }
-
-  public saveUserInfo(
-    data: HttpParamValueInterface): Observable<any> {
-    return this.executeQuery<any>(
       'put',
-      this.getFullApiUrl('/account/saveuser'),
+      this.getFullApiUrl('/account/me'),
       data
     );
-  }
-
-  public saveCutoffSuccessful(cutoff: cutoff): void {
-    this.snackbar.open('Save Successful', '', {
-      duration: 3000,
-      verticalPosition: 'top',
-    });
-
-    this.authService._cutoff.set(cutoff);
   }
 
   public saveUserSuccessful(user: user): void {
-    this.snackbar.open('Save Successful', '', {
+    this.authService._user.set(user);
+
+    this.snackbar.open('Profile updated successfully.', '', {
       duration: 3000,
       verticalPosition: 'top',
       panelClass: 'custom-snackbar',
     });
-    this.authService._user.set(user);
+
+    this.isEditUserMode = false;
   }
 
-   public toggleEditUserMode() {
+  public toggleEditUserMode(): void {
     this.isEditUserMode = !this.isEditUserMode;
-  }
-
-  public toggleEditCutoffMode() {
-    this.isEditCutoffMode = !this.isEditCutoffMode;
   }
 }

@@ -1,0 +1,123 @@
+<div class="page-header">
+
+    <div>
+
+        <h1>Category Management</h1>
+        <p>Manage your spending categories.</p>
+
+    </div>
+
+    <button
+        mat-flat-button
+        color="primary"
+        (click)="openAddDialog()">
+
+        <mat-icon>add</mat-icon>
+        Add Category
+
+    </button>
+
+</div>
+
+<mat-divider></mat-divider>
+
+<br>
+
+@if(isProcessing$()) {
+
+<div class="loading-container">
+
+    <mat-spinner diameter="40"></mat-spinner>
+
+</div>
+
+}
+@else {
+
+    @if(categories.length > 0){
+
+        <div class="category-grid">
+
+            @for(category of categories; track category.intCategoryId){
+
+                <mat-card class="category-card">
+
+                    <mat-card-content>
+
+                        <div class="category-content">
+
+                            <div class="category-left">
+
+                                <div
+                                    class="category-icon"
+                                    [style.background]="category.strColor">
+
+                                    <mat-icon>
+                                        {{ category.strIcon }}
+                                    </mat-icon>
+
+                                </div>
+
+                                <div>
+
+                                    <div class="category-title">
+                                        {{ category.strCategoryName }}
+                                    </div>
+
+                                    <div class="category-subtitle">
+                                        {{ category.strColor }}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="category-actions">
+
+                                <button
+                                    mat-icon-button
+                                    (click)="openEditDialog(category)">
+
+                                    <mat-icon>edit</mat-icon>
+
+                                </button>
+
+                                <button
+                                    mat-icon-button
+                                    color="warn"
+                                    (click)="deleteCategory(category)">
+
+                                    <mat-icon>delete</mat-icon>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </mat-card-content>
+
+                </mat-card>
+
+            }
+
+        </div>
+
+    }
+    @else{
+
+        <div class="empty-state">
+
+            <mat-icon>folder_open</mat-icon>
+
+            <h2>No Categories Yet</h2>
+
+            <p>
+                Click <strong>Add Category</strong> above to create your first category.
+            </p>
+
+        </div>
+
+    }
+
+}

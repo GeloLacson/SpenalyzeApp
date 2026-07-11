@@ -12,9 +12,10 @@ export class AuthenticateService extends BaseService {
 
   public Login(userData: userData) {
     localStorage.removeItem('auth_token');
-    localStorage.setItem('auth_token', userData.user.strToken ?? '');
-    this._user.set(userData.user);
-    this._cutoff.set(userData.cutoff);
+    localStorage.setItem('auth_token', userData.strToken ?? '');
+    this._user.set(userData);
+
+    // this._cutoff.set(userData.cutoff);
   }
 
   public Logout() {
@@ -29,15 +30,13 @@ export class AuthenticateService extends BaseService {
       return of(null);
     }
 
-    const apiValidateUrl = this.getFullApiUrl(
-      `/account/tokenvalidate?token=${authToken}`
-    );
+    const apiValidateUrl = this.getFullApiUrl('/account/me');
 
     return this.executeQuery<any>('get', apiValidateUrl, null)
       .pipe(
         map((res) => {
-          this._user.set(res.Data.user);
-          this._cutoff.set(<cutoff>res.Data.cutoff);
+          this._user.set(res.Data);
+          // this._cutoff.set(<cutoff>res.Data.cutoff);
           return <userData>res.Data;
         }),
         catchError((error) => {

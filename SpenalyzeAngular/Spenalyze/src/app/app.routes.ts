@@ -7,6 +7,7 @@ import { IncomeComponent } from './components/core/income/income.component';
 import { SettingsComponent } from './components/account/settings/settings.component';
 import { DashboardComponent } from './components/landing/dashboard/dashboard.component';
 import { WelcomeComponent } from './components/landing/welcome/welcome.component';
+import { CategoryComponent } from './components/core/category/category.component';
 
 export const routes: Routes = [
     {path: 'login', component: LoginComponent},
@@ -16,6 +17,7 @@ export const routes: Routes = [
         component: MainLayoutComponent,
         children: [
            { path: 'planner', component: IncomeTrackerComponent, canActivate: [authChecker] },
+           { path: 'category', component: CategoryComponent, canActivate: [authChecker] },
            { path: 'income', component: IncomeComponent, canActivate: [authChecker] },
            { path: 'settings', component: SettingsComponent, canActivate: [authChecker] },
            { path: 'dashboard', component: DashboardComponent, canActivate: [authChecker] },

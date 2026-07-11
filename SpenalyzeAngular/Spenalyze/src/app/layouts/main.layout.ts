@@ -17,7 +17,7 @@ export class MainLayoutComponent implements OnInit {
     authService = inject(AuthenticateService);
     router = inject(Router);
     breakpointObserver = inject(BreakpointObserver);
-    isSidenavOpen = true;
+    isSidenavOpen = false;
     sidenavMode: 'over' | 'side' = 'side';
     private dataSubscription: Subscription | undefined;
 
@@ -60,7 +60,7 @@ export class MainLayoutComponent implements OnInit {
           this.isSidenavOpen = false;
         } else {
           this.sidenavMode = 'side';
-          this.isSidenavOpen = true;
+          this.isSidenavOpen = false;
         }
       })
       ).subscribe();

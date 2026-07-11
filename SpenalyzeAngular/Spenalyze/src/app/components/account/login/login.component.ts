@@ -48,7 +48,6 @@ export class LoginComponent extends BaseComponent {
           ),
           finalize(() => {
             this.isProcessing$.set(false);
-            this.cancelDataSubscription();
             this.router.navigate(['/']);
           }),
           catchError((error: Error) => of(this.throwApiError(error)))

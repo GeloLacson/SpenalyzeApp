@@ -14,6 +14,12 @@ export interface cutoff {
 }
 
 export interface userData {
-  user: user;
-  cutoff: cutoff;
+  // user: user;
+  // cutoff: cutoff;
+  strUsername?: string;
+  strToken?: string;
+  strFirstname?: string;
+  strLastname?: string;
+  strEmail?: string;
+  guiUserId?: string;
 }
