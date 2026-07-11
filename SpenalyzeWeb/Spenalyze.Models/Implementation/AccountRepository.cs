@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System.Security.Cryptography.X509Certificates;
 
 namespace Spenalyze.Model
 {
@@ -27,33 +26,26 @@ namespace Spenalyze.Model
         public async Task<tblUserCredentials> GetByUsernameAsync(string username)
         {
             var user = await _context.tblUserCredentials
-                                 .Include(u=>u.tblUser)
-                                 .FirstOrDefaultAsync(uc => uc.strUsername == username);
-            if (user != null)
-            {
-                user.dtmLastLoginDate = DateTime.Now;
-                await SaveAsync();
-            }
+                .AsTracking()
+                .Include(u => u.tblUser)
+                .FirstOrDefaultAsync(uc => uc.strUsername == username);
+
+            if (user == null)
+                return null;
+
+            user.dtmLastLoginDate = DateTime.Now;
+
+            await SaveAsync();
+
             return user;
         }
 
         public async Task<tblUser> GetUserByGuid(Guid guiUserId)
         {
-            var user = await _context.tblUsers.Include(uc => uc.tblUserCredentials)
-                                 .FirstOrDefaultAsync(u => u.guiUserId == guiUserId);
-            return user;
-        }
-
-        public async Task AddUserCutoff(tblUserCutoff userCutoff)
-        {
-            await _context.tblUserCutOffs.AddAsync(userCutoff);
-            await SaveAsync();
-            
-        }
-
-        public async Task<tblUserCutoff> GetLatestCutoff(Guid guiUserGuid, DateTime dtmIncomeDate)
-        {
-            return await _context.tblUserCutOffs.Where(co=>co.dtmCreatedDate <= dtmIncomeDate).OrderByDescending(co=>co.dtmCreatedDate).FirstOrDefaultAsync(co=>co.guiUserId == guiUserGuid) ?? null;
+            return await _context.tblUsers
+                .AsNoTracking()
+                .Include(u => u.tblUserCredentials)
+                .FirstOrDefaultAsync(u => u.guiUserId == guiUserId);
         }
 
         public async Task SaveAsync()

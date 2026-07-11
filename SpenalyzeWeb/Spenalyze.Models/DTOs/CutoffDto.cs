@@ -2,8 +2,12 @@
 {
     public class CutoffDto
     {
-        public int intFirstCutOff { get; set; }
-        public int intSecondCutOff { get; set; }
-        public DateTime dtmDateCreated { get; set; }
+        public int? intCutoffId { get; set; }
+
+        public string strCutoffName { get; set; }
+
+        public DateTime dtmStartDate { get; set; }
+
+        public DateTime dtmEndDate { get; set; }
     }
 }

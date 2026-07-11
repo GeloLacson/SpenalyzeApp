@@ -7,12 +7,19 @@ namespace Spenalyze.Model
     {
         public void Configure(EntityTypeBuilder<tblIncome> builder)
         {
-            builder.ToTable("tblIncome");   
+            builder.ToTable("tblIncome");
+
+            builder.HasKey(i => i.intIncomeId);
+
             builder.HasOne(i => i.tblUser)
-                .WithMany(i => i.tblIncomes)
+                .WithMany(u => u.tblIncomes)
                 .HasForeignKey(i => i.guiUserId)
                 .OnDelete(DeleteBehavior.Cascade);
-            builder.HasKey(i=>i.intIncomeId);
+
+            builder.HasOne(i => i.tblCutoff)
+                .WithMany(c => c.tblIncomes)
+                .HasForeignKey(i => i.intCutoffId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

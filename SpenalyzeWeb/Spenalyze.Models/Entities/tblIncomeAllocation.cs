@@ -1,20 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Spenalyze.Model
+﻿namespace Spenalyze.Model
 {
     public class tblIncomeAllocation
     {
         public int intIncomeAllocationId { get; set; }
-        public Guid guiUserId { get; set; }
-        public string strAllocationCategory { get; set; }
-        public string strMonth { get; set; }
-        public string strYear { get; set; }
-        public string dblAmount { get; set; }
 
-        public virtual tblUser tblUser { get; set; }
+        public int intIncomeId { get; set; }
+
+        public int intCutoffId { get; set; }
+
+        public int intCategoryId { get; set; }
+
+        public decimal dblAllocationPercent { get; set; }
+
+        public decimal dblAllocatedAmount { get; set; }
+
+        public virtual tblIncome tblIncome { get; set; }
+
+        public virtual tblCutoff tblCutoff { get; set; }
+
+        public virtual tblCategory tblCategory { get; set; }
     }
 }

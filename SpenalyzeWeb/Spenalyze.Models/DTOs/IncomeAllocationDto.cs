@@ -3,10 +3,15 @@
     public class IncomeAllocationDto
     {
         public int? intIncomeAllocationId { get; set; }
-        public Guid? guiUserId { get; set; }
-        public string strAllocationCategory { get; set; }
-        public string strMonth { get; set; }
-        public string strYear { get; set; }
-        public string dblPercentAllocation { get; set; }
+
+        public int intIncomeId { get; set; }
+
+        public int intCutoffId { get; set; }
+
+        public int intCategoryId { get; set; }
+
+        public decimal dblAllocationPercent { get; set; }
+
+        public decimal dblAllocatedAmount { get; set; }
     }
 }

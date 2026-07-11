@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Spenalyze.Model
 {
@@ -7,15 +6,23 @@ namespace Spenalyze.Model
     {
         [Key]
         public Guid guiUserId { get; set; }
+
         public string strFirstname { get; set; }
+
         public string strLastname { get; set; }
+
         public string strEmail { get; set; }
+
         public DateTime dtmCreatedDate { get; set; }
 
         public virtual tblUserCredentials tblUserCredentials { get; set; }
-        public virtual ICollection<tblIncome> tblIncomes { get; set; }
-        public virtual ICollection<tblIncomeAllocation> tblIncomeAllocations { get; set; }
-        public virtual ICollection<tblUserCutoff> tblUserCutoffs { get; set; }
 
+        public virtual ICollection<tblIncome> tblIncomes { get; set; }
+
+        public virtual ICollection<tblCategory> tblCategories { get; set; }
+
+        public virtual ICollection<tblFinancialPlanner> tblFinancialPlanners { get; set; }
+
+        public virtual ICollection<tblExpense> tblExpenses { get; set; }
     }
 }

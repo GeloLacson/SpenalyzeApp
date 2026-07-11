@@ -6,8 +6,6 @@
         Task AddUserCredentialsAsync(tblUserCredentials userCredentials);
         Task<tblUserCredentials> GetByUsernameAsync(string username);
         Task<tblUser> GetUserByGuid(Guid guiUserId);
-        Task AddUserCutoff(tblUserCutoff userCutoff);
-        Task<tblUserCutoff> GetLatestCutoff(Guid guiUserGuid, DateTime dtmIncomeDate);
         Task SaveAsync();
     }
 }

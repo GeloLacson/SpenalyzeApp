@@ -5,19 +5,31 @@ using Microsoft.OpenApi.Models;
 using Newtonsoft.Json;
 using Spenalyze.BusinessLayer;
 using Spenalyze.Model;
+using SpenalyzeWeb.Helpers;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-#region Default
-builder.Services.AddControllers();
+#region Controllers
+
+builder.Services
+    .AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = null;
+    });
+
 builder.Services.AddEndpointsApiExplorer();
+
+#endregion
+
+#region Swagger
+
 builder.Services.AddSwaggerGen(options =>
 {
-    // Add Bearer Token Authorization to Swagger UI
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
-        Description = "JWT Authorization header using the Bearer scheme. Example: \"Bearer {your_token}\"",
+        Description = "JWT Authorization using Bearer Token",
         Name = "Authorization",
         In = ParameterLocation.Header,
         Type = SecuritySchemeType.ApiKey
@@ -30,57 +42,77 @@ builder.Services.AddSwaggerGen(options =>
             {
                 Reference = new OpenApiReference
                 {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "Bearer"
+                    Id = "Bearer",
+                    Type = ReferenceType.SecurityScheme
                 }
             },
-            new string[] { }
+            Array.Empty<string>()
         }
     });
 });
-builder.Services.AddLogging(builder => builder.AddConsole());
 
 #endregion
 
-#region DBContext
-builder.Services.AddDbContext<ApplicationDbContext>(option =>
+#region Logging
+
+builder.Services.AddLogging(logging =>
 {
-    option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+    logging.AddConsole();
 });
+
 #endregion
 
-#region Additional Configurations
-builder.Services.AddControllers().AddJsonOptions(options =>
+#region Database
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
-    options.JsonSerializerOptions.PropertyNamingPolicy = null;
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"));
 });
+
+#endregion
+
+#region CORS
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAngularApp",
-        policy => policy.WithOrigins("http://localhost:4200")
-                        .AllowAnyHeader()
-                        .AllowAnyMethod()
-                        .AllowCredentials());
+    options.AddPolicy("AllowAngularApp", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
 });
+
 #endregion
 
 #region Dependency Injection
+
 builder.Services.AddScoped<IAccountRepository, AccountRepository>();
 builder.Services.AddScoped<IIncomeRepository, IncomeRepository>();
-builder.Services.AddScoped<IPlannerRepository, PlannerRepository>();
+builder.Services.AddScoped<IFinancialPlannerRepository, FinancialPlannerRepository>(); 
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 
 builder.Services.AddScoped<IAccountBl, AccountBl>();
 builder.Services.AddScoped<IIncomeBl, IncomeBl>();
-builder.Services.AddScoped<IPlannerBl, PlannerBl>();
+builder.Services.AddScoped<IFinancialPlannerBl, FinancialPlannerBl>();
+builder.Services.AddScoped<ICategoryBl, CategoryBl>();
 
-builder.Services.AddScoped<JwtService>(provider =>
-    new JwtService(builder.Configuration["Jwt:SecretKey"] ?? string.Empty, builder.Configuration["Jwt:Issuer"] ?? string.Empty, builder.Configuration["Jwt:Audience"] ?? string.Empty));
+builder.Services.AddScoped(provider =>
+    new JwtService(
+        builder.Configuration["Jwt:SecretKey"]!,
+        builder.Configuration["Jwt:Issuer"]!,
+        builder.Configuration["Jwt:Audience"]!));
+
 builder.Services.AddHttpContextAccessor();
+
 #endregion
 
-#region Authorization
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+#region Authentication
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
         options.TokenValidationParameters = new TokenValidationParameters
@@ -89,31 +121,41 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
+
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"]))
+
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"]!))
         };
 
         options.Events = new JwtBearerEvents
         {
-            OnAuthenticationFailed = context =>
+            OnAuthenticationFailed = async context =>
             {
                 if (context.Exception is SecurityTokenExpiredException)
                 {
-                    context.Response.StatusCode = 401;
+                    context.Response.StatusCode = StatusCodes.Status401Unauthorized;
                     context.Response.ContentType = "application/json";
-                    var result = JsonConvert.SerializeObject(new { message = "Token has expired" });
-                    return context.Response.WriteAsync(result);
+
+                    await context.Response.WriteAsync(
+                        JsonConvert.SerializeObject(new
+                        {
+                            message = "Token has expired."
+                        }));
                 }
-                return Task.CompletedTask;
             }
         };
     });
+
+builder.Services.AddAuthorization();
+
 #endregion
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+#region Middleware
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -124,13 +166,16 @@ else
     app.UseHttpsRedirection();
 }
 
-
 app.UseCors("AllowAngularApp");
 
+app.UseGlobalException();
+
 app.UseAuthentication();
+
 app.UseAuthorization();
 
-
 app.MapControllers();
+
+#endregion
 
 app.Run();
