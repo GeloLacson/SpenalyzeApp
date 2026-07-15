@@ -15,7 +15,7 @@ class ApiResponse<T> {
 
   factory ApiResponse.fromJson(
     Map<String, dynamic> json,
-    T Function(Map<String, dynamic>) parseData,
+    T Function(dynamic) parseData,
   ) {
     return ApiResponse(
       statusCode: json['StatusCode'],

@@ -3,40 +3,43 @@ import 'package:Spenalyze/services/base_service.dart';
 import 'package:Spenalyze/services/token_service.dart';
 
 class AuthService {
-  final baseService = BaseService();
+  final BaseService baseService = BaseService();
 
-  Future<UserData> login({
+  Future<UserModel> login({
     required String username,
     required String password,
   }) async {
     try {
-      final response = await baseService.executeQuery<UserData>(
+      final response = await baseService.executeQuery<UserModel>(
         method: 'post',
         endpoint: 'account/login',
         requiresAuth: false,
-        requestBody: {"strUsername": username, "strPassword": password},
-        parser: (json) => UserData.fromJson(json),
+        requestBody: {
+          'strUsername': username,
+          'strPassword': password,
+        },
+        parser: UserModel.fromJson,
       );
 
-      if (response.statusCode == 200) {
-        final token = response.data.user.strToken ?? '';
-        if (!token.isEmpty) {
-          await TokenStorage.saveToken(token);
-          return response.data;
-        } else {
-          throw Exception('Session token invalid. Please login again');
-        }
-      } else {
-        throw Exception(
-          'Login failed (status: ${response.statusCode}) - ${response.message}',
-        );
+      if (response.statusCode != 200) {
+        throw Exception(response.message);
       }
+
+      final token = response.data.strToken;
+
+      if (token == null) {
+        throw Exception('Session token is invalid.');
+      }
+
+      await TokenStorage.saveToken(token);
+
+      return response.data;
     } catch (e) {
-      throw Exception(e);
+      throw Exception(e.toString());
     }
   }
 
   Future<void> logout() async {
-    TokenStorage.clearToken();
+    await TokenStorage.clearToken();
   }
 }

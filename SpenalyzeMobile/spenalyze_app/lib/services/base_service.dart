@@ -12,7 +12,7 @@ class BaseService {
      bool requiresAuth = true,
     Map<String, dynamic>? requestBody,
     Map<String, dynamic>? filter,
-    required T Function(Map<String, dynamic>) parser,
+    required T Function(dynamic) parser,
 
   }) async {
     final url = Uri.parse("$apiUrl$endpoint").replace(queryParameters: filter);
