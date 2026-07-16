@@ -34,3 +34,19 @@ export const CATEGORY_ICONS = [
     { label: 'Pet', value: 'pets' },
     { label: 'Others', value: 'category' }
 ];
+
+export const CATEGORY_COLORS = [
+  { name: 'Red', value: '#EF5350' },
+  { name: 'Deep Orange', value: '#FF7043' },
+  { name: 'Orange', value: '#FFA726' },
+  { name: 'Yellow', value: '#FBC02D' },
+  { name: 'Green', value: '#66BB6A' },
+  { name: 'Teal', value: '#26A69A' },
+  { name: 'Blue', value: '#42A5F5' },
+  { name: 'Indigo', value: '#5C6BC0' },
+  { name: 'Purple', value: '#7E57C2' },
+  { name: 'Pink', value: '#EC407A' },
+  { name: 'Brown', value: '#8D6E63' },
+  { name: 'Blue Grey', value: '#78909C' },
+];
+

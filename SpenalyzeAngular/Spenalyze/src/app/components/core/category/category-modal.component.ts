@@ -14,23 +14,18 @@ import {
 
 import { Category } from '../../../models/core/category.interface';
 import { CategoryService } from '../../../services/core/category.service';
-import { CATEGORY_ICONS } from '../../../models/common/app.constants';
+import { CATEGORY_COLORS, CATEGORY_ICONS } from '../../../models/common/app.constants';
 
 @Component({
   selector: 'category-modal',
   standalone: true,
-  imports: [
-    CommonModule,
-    MaterialModule,
-    ReactiveFormsModule,
-  ],
+  imports: [CommonModule, MaterialModule, ReactiveFormsModule],
   templateUrl: './category-modal.component.html',
   providers: [CategoryService],
-  
-  styleUrls: ['./category-modal.component.scss']
+
+  styleUrls: ['./category-modal.component.scss'],
 })
 export class CategoryModalComponent extends BaseComponent {
-
   constructor() {
     super();
   }
@@ -42,20 +37,12 @@ export class CategoryModalComponent extends BaseComponent {
   public data: Category | null = inject(MAT_DIALOG_DATA);
 
   public categoryIcons = CATEGORY_ICONS;
+  public categoryColors = CATEGORY_COLORS;
 
   public categoryForm = this.fb.nonNullable.group({
-    strCategoryName: [
-      this.data?.strCategoryName ?? '',
-      Validators.required,
-    ],
-    strIcon: [
-      this.data?.strIcon ?? 'category',
-      Validators.required,
-    ],
-    strColor: [
-      this.data?.strColor ?? '#0ad74e',
-      Validators.required,
-    ],
+    strCategoryName: [this.data?.strCategoryName ?? '', Validators.required],
+    strIcon: [this.data?.strIcon ?? 'category', Validators.required],
+    strColor: [this.data?.strColor ?? '#0ad74e', Validators.required],
   });
 
   public onClose(): void {
@@ -63,7 +50,6 @@ export class CategoryModalComponent extends BaseComponent {
   }
 
   public onSubmit(): void {
-
     this.categoryForm.markAllAsTouched();
 
     if (!this.categoryForm.valid) {
@@ -78,10 +64,7 @@ export class CategoryModalComponent extends BaseComponent {
     };
 
     this.dataSubscription = this.categoryService
-      .saveCategory(
-        params as HttpParamValueInterface,
-        !!this.data
-      )
+      .saveCategory(params as HttpParamValueInterface, !!this.data)
       .pipe(
         map((res: ApiResponse<Category>) => {
           this.dialogRef.close(res.Data);
@@ -89,8 +72,12 @@ export class CategoryModalComponent extends BaseComponent {
         finalize(() => {
           this.isProcessing$.set(false);
         }),
-        catchError((error: Error) => of(this.throwApiError(error)))
+        catchError((error: Error) => of(this.throwApiError(error))),
       )
       .subscribe();
+  }
+
+  public selectColor(color: string): void {
+    this.categoryForm.controls.strColor.setValue(color);
   }
 }
