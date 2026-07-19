@@ -1,10 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Spenalyze.BusinessLayer;
 using Spenalyze.Model;
 
 namespace SpenalyzeWeb.Controllers
 {
-    [Route("api/financial-planner")]
+    [Authorize]
+    [Route("api/[controller]")]
+    [ApiController]
     public class FinancialPlannerController : BaseController
     {
         private readonly IFinancialPlannerBl _plannerBl;
@@ -22,10 +25,10 @@ namespace SpenalyzeWeb.Controllers
             return Success(planners);
         }
 
-        [HttpGet("{plannerId:int}")]
-        public async Task<IActionResult> Get(int plannerId)
+        [HttpGet("{intFinancialPlannerId:int}")]
+        public async Task<IActionResult> Get(int intFinancialPlannerId)
         {
-            var planner = await _plannerBl.GetByIdAsync(plannerId);
+            var planner = await _plannerBl.GetByIdAsync(CurrentUserId, intFinancialPlannerId);
 
             return Success(planner);
         }
@@ -35,25 +38,31 @@ namespace SpenalyzeWeb.Controllers
         {
             var planner = await _plannerBl.SaveAsync(CurrentUserId, dto);
 
-            return Created(planner, "Financial planner created successfully.");
+            return Created(planner);
         }
 
-        [HttpPut("{plannerId:int}")]
-        public async Task<IActionResult> Put(int plannerId, [FromBody] FinancialPlannerDto dto)
+        [HttpPut]
+        public async Task<IActionResult> Put([FromBody] FinancialPlannerDto dto)
         {
-            dto.intFinancialPlannerId = plannerId;
-
             var planner = await _plannerBl.UpdateAsync(CurrentUserId, dto);
 
-            return Success(planner, "Financial planner updated successfully.");
+            return Success(planner, "Planner updated successfully.");
         }
 
-        [HttpDelete("{plannerId:int}")]
-        public async Task<IActionResult> Delete(int plannerId)
+        [HttpDelete("{intFinancialPlannerId:int}")]
+        public async Task<IActionResult> Delete(int intFinancialPlannerId)
         {
-            await _plannerBl.DeleteAsync(CurrentUserId, plannerId);
+            await _plannerBl.DeleteAsync(CurrentUserId, intFinancialPlannerId);
 
-            return NoContentResult("Financial planner deleted successfully.");
+            return NoContentResult("Planner deleted successfully.");
+        }
+
+        [HttpGet("active")]
+        public async Task<IActionResult> GetActive([FromQuery] DateTime dtmIncomeDate)
+        {
+            var planner = await _plannerBl.GetActivePlannerAsync(CurrentUserId, dtmIncomeDate);
+
+            return Success(planner);
         }
     }
 }

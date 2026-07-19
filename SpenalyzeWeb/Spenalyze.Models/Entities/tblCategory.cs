@@ -22,7 +22,7 @@
 
         public virtual tblUser? tblUser { get; set; }
 
-        public virtual ICollection<tblFinancialPlannerDetail> tblFinancialPlannerDetails { get; set; }
+        public virtual ICollection<tblPlannerAllocation> tblPlannerAllocations { get; set; }
 
         public virtual ICollection<tblIncomeAllocation> tblIncomeAllocations { get; set; }
 

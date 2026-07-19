@@ -2,22 +2,30 @@
 {
     public interface IFinancialPlannerRepository
     {
-        Task AddFinancialPlannerAsync(tblFinancialPlanner planner);
-
-        Task UpdateFinancialPlannerAsync(tblFinancialPlanner planner);
-
-        Task DeleteFinancialPlannerAsync(tblFinancialPlanner planner);
-
-        Task<tblFinancialPlanner?> GetByIdAsync(int intFinancialPlannerId);
-
         Task<List<tblFinancialPlanner>> GetByUserAsync(Guid guiUserId);
 
-        Task<bool> HasOverlappingPlannerAsync(
+        Task<tblFinancialPlanner?> GetByIdAsync(Guid guiUserId, int intFinancialPlannerId);
+
+        Task<bool> HasDateOverlapAsync(
             Guid guiUserId,
             DateTime dtmEffectiveFrom,
             DateTime dtmEffectiveTo,
             int? intFinancialPlannerId = null);
 
+        Task AddAsync(tblFinancialPlanner planner);
+
+        Task UpdateAsync(tblFinancialPlanner planner);
+
+        Task DeleteAsync(tblFinancialPlanner planner);
+
         Task SaveAsync();
+
+        Task AddPlannerAllocationsAsync(List<tblPlannerAllocation> allocations);
+
+        Task DeletePlannerAllocationsAsync(int intFinancialPlannerId);
+
+        Task<List<tblPlannerAllocation>> GetPlannerAllocationsAsync(int intFinancialPlannerId);
+
+        Task<tblFinancialPlanner?> GetActivePlannerAsync(Guid guiUserId, DateTime dtmIncomeDate);
     }
 }

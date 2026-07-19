@@ -1,0 +1,201 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 4px 0 0;
+    opacity: 0.7;
+  }
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 64px 0;
+}
+
+.planner-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.planner-table {
+  width: 100%;
+  min-width: 760px;
+  table-layout: fixed;
+
+  .mat-mdc-header-cell,
+  .mat-mdc-cell {
+    padding: 14px 16px;
+    vertical-align: middle;
+  }
+
+  .mat-mdc-header-cell {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .mat-mdc-cell {
+    word-break: break-word;
+  }
+
+  .mat-column-allocation,
+  .mat-column-status,
+  .mat-column-actions {
+    text-align: center;
+  }
+
+  .mat-column-actions {
+    white-space: nowrap;
+
+    button {
+      margin: 0 2px;
+    }
+  }
+
+  /* Adjustable Columns */
+
+  col.col-period {
+    width: 52%;
+  }
+
+  col.col-allocation {
+    width: 16%;
+  }
+
+  col.col-status {
+    width: 14%;
+  }
+
+  col.col-actions {
+    width: 18%;
+  }
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+
+  strong {
+    font-weight: 600;
+  }
+
+  span {
+    opacity: .6;
+  }
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 80px;
+
+  padding: 4px 12px;
+
+  border-radius: 16px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-transform: capitalize;
+
+  &.active {
+    background: rgba(46, 204, 113, .15);
+    color: #1f7a42;
+  }
+
+  &.future {
+    background: rgba(52, 152, 219, .15);
+    color: #21618c;
+  }
+
+  &.expired {
+    background: rgba(127, 127, 127, .15);
+    color: #555;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 64px 24px;
+
+  text-align: center;
+
+  mat-icon {
+    width: 72px;
+    height: 72px;
+
+    font-size: 72px;
+
+    opacity: .35;
+
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    opacity: .7;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .planner-table {
+    min-width: 700px;
+
+    .mat-mdc-header-cell,
+    .mat-mdc-cell {
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    col.col-period {
+      width: 48%;
+    }
+
+    col.col-allocation {
+      width: 17%;
+    }
+
+    col.col-status {
+      width: 15%;
+    }
+
+    col.col-actions {
+      width: 20%;
+    }
+  }
+
+}

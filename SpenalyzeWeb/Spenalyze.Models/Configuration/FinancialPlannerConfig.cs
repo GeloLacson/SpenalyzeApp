@@ -9,11 +9,11 @@ namespace Spenalyze.Model
         {
             builder.ToTable("tblFinancialPlanner");
 
-            builder.HasKey(p => p.intFinancialPlannerId);
+            builder.HasKey(x => x.intFinancialPlannerId);
 
-            builder.HasOne(p => p.tblUser)
-                .WithMany(u => u.tblFinancialPlanners)
-                .HasForeignKey(p => p.guiUserId)
+            builder.HasOne(x => x.tblUser)
+                .WithMany(x => x.tblFinancialPlanners)
+                .HasForeignKey(x => x.guiUserId)
                 .OnDelete(DeleteBehavior.Cascade);
         }
     }

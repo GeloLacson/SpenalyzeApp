@@ -1,14 +1,17 @@
-﻿namespace Spenalyze.Model
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Spenalyze.Model
 {
-    public class tblFinancialPlannerDetail
+    public class tblPlannerAllocation
     {
-        public int intFinancialPlannerDetailId { get; set; }
+        [Key]
+        public int intPlannerAllocationId { get; set; }
 
         public int intFinancialPlannerId { get; set; }
 
         public int intCategoryId { get; set; }
 
-        public decimal dblAllocationPercent { get; set; }
+        public decimal dblAllocationPercentage { get; set; }
 
         public virtual tblFinancialPlanner tblFinancialPlanner { get; set; }
 

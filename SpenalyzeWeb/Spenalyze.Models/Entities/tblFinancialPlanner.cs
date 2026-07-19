@@ -1,12 +1,13 @@
-﻿namespace Spenalyze.Model
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Spenalyze.Model
 {
     public class tblFinancialPlanner
     {
+        [Key]
         public int intFinancialPlannerId { get; set; }
 
         public Guid guiUserId { get; set; }
-
-        public string strPlannerName { get; set; }
 
         public DateTime dtmEffectiveFrom { get; set; }
 
@@ -14,12 +15,8 @@
 
         public DateTime dtmCreatedDate { get; set; }
 
-        public DateTime? dtmUpdatedDate { get; set; }
-
         public virtual tblUser tblUser { get; set; }
 
-        public virtual ICollection<tblFinancialPlannerDetail> tblFinancialPlannerDetails { get; set; }
-
-        public virtual ICollection<tblCutoff> tblCutoffs { get; set; }
+        public virtual ICollection<tblPlannerAllocation> tblPlannerAllocations { get; set; }
     }
 }

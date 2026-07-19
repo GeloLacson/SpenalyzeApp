@@ -1,0 +1,354 @@
+<h2 mat-dialog-title>
+    {{ data ? 'Edit' : 'Add' }} Financial Planner
+</h2>
+
+
+<mat-dialog-content>
+
+    <form [formGroup]="plannerForm">
+
+
+        <div class="date-row">
+
+
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+
+                <mat-label>
+                    Effective From
+                </mat-label>
+
+                <input matInput [matDatepicker]="fromPicker" formControlName="dtmEffectiveFrom">
+
+
+                <mat-datepicker-toggle matSuffix [for]="fromPicker">
+                </mat-datepicker-toggle>
+
+
+                <mat-datepicker #fromPicker>
+                </mat-datepicker>
+
+
+            </mat-form-field>
+
+
+
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+
+                <mat-label>
+                    Effective To
+                </mat-label>
+
+
+                <input matInput [matDatepicker]="toPicker" formControlName="dtmEffectiveTo">
+
+
+                <mat-datepicker-toggle matSuffix [for]="toPicker">
+                </mat-datepicker-toggle>
+
+
+                <mat-datepicker #toPicker>
+                </mat-datepicker>
+
+
+            </mat-form-field>
+
+
+        </div>
+
+
+
+
+
+        <div class="allocation-header">
+
+
+            <h3>
+                Allocation Breakdown
+            </h3>
+
+
+            <button mat-stroked-button color="primary" type="button" (click)="addAllocation()"
+                [disabled]="!canAddAllocation">
+
+
+                <mat-icon>
+                    add
+                </mat-icon>
+
+
+                Add Category
+
+
+            </button>
+
+
+        </div>
+
+
+
+
+
+        @if(isCategoryLimitReached){
+
+        <div class="validation-message">
+
+
+            <mat-icon>
+                info
+            </mat-icon>
+
+
+            All categories have been added.
+
+
+        </div>
+
+        }
+
+
+
+
+
+        <div class="allocation-container">
+
+
+            <div class="allocation-table-header">
+
+
+                <div>
+                    Category
+                </div>
+
+
+                <div>
+                    Allocation
+                </div>
+
+
+                <div>
+                    Action
+                </div>
+
+
+            </div>
+
+
+
+
+
+            <div class="allocation-scroll" formArrayName="allocations">
+
+
+
+                @for(
+                allocation of allocations.controls;
+                track $index;
+                let i = $index
+                ){
+
+
+
+                <div class="allocation-row" [formGroupName]="i">
+
+
+
+                    <mat-form-field appearance="outline" class="compact-field">
+
+
+                        <mat-label>
+                            Category
+                        </mat-label>
+
+
+
+                        <mat-select formControlName="intCategoryId">
+
+
+
+                            @for(
+                            category of categories;
+                            track category.intCategoryId
+                            ){
+
+
+                            <mat-option [value]="category.intCategoryId" [disabled]="
+                      isCategorySelected(
+                        category.intCategoryId,
+                        i
+                      )
+                    ">
+
+
+                                {{ category.strCategoryName }}
+
+
+                            </mat-option>
+
+
+                            }
+
+
+
+                        </mat-select>
+
+
+                    </mat-form-field>
+
+
+
+
+
+                    <mat-form-field appearance="outline" class="compact-field">
+
+
+                        <mat-label>
+                            %
+                        </mat-label>
+
+
+
+                        <input matInput type="number" min="0" max="100" inputmode="decimal"
+                            formControlName="dblAllocationPercentage" (input)="calculateTotal()">
+
+
+
+                    </mat-form-field>
+
+
+
+
+
+                    <button mat-icon-button color="warn" type="button" (click)="removeAllocation(i)">
+
+
+
+                        <mat-icon>
+                            delete
+                        </mat-icon>
+
+
+
+                    </button>
+
+
+
+                </div>
+
+
+
+                }
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+        <div class="total-container">
+
+
+            <span>
+                Total Allocation
+            </span>
+
+
+            <strong [class.invalid]="totalAllocation !== 100">
+
+                {{ totalAllocation }}%
+
+            </strong>
+
+
+
+
+
+            <span>
+                Remaining
+            </span>
+
+
+            <strong [class.invalid]="remainingAllocation !== 0">
+
+                {{ remainingAllocation }}%
+
+            </strong>
+
+
+
+        </div>
+
+        @let errorMessage = getAllocationError();
+
+        @if(errorMessage) {
+
+        <div class="validation-message">
+
+            <mat-icon>
+                warning
+            </mat-icon>
+
+            {{ errorMessage }}
+
+        </div>
+
+        }
+    </form>
+
+
+</mat-dialog-content>
+
+
+
+
+
+<mat-dialog-actions align="end">
+
+
+    <button mat-button (click)="onClose()">
+
+
+        Cancel
+
+
+    </button>
+
+
+
+
+
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="
+      isProcessing$() ||
+      !isFormValid
+    ">
+
+
+        @if(isProcessing$()){
+
+
+        <mat-spinner diameter="20" [strokeWidth]="3">
+        </mat-spinner>
+
+
+        }
+        @else {
+
+
+        Save
+
+
+        }
+
+
+
+    </button>
+
+
+
+</mat-dialog-actions>
